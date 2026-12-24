@@ -1,0 +1,21 @@
+# Generated files
+bin/
+data/
+exports/
+reports/
+
+# Test binary, build with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Emacs
+*~
+
+# Local files
+.fleet/
+.idea/
+.vscode/
+.DS_Store
+.venv/
