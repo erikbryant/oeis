@@ -111,17 +111,17 @@ denote its average over both angles. For the Fourier weight of a walk, this aver
 \end{equation}
 So $\E_{\theta,\varphi}$ of the Fourier weight is $1$ for the closed walks and $0$ for all others.
 
-\paragraph{Orientation: the character identity.} For a finite group $G$ with irreducible representations $\rho$ (over $\mathbb C$), the character of the regular representation is $|G|$ at the identity and $0$ elsewhere, and it decomposes as $\sum_\rho(\dim\rho)\,\chi_\rho$. Hence
-\[
-\mathbf 1_{g=e}=\frac1{|G|}\sum_\rho(\dim\rho)\,\tr\rho(g)\qquad(g\in G).
-\]
+\paragraph{Orientation: the character identity.} For a finite group $G$ with irreducible representations $\rho$ (over $\mathbb C$) and characters $\chi_\rho=\tr\rho$, the character of the regular representation is $|G|$ at the identity and $0$ elsewhere, and it decomposes as $\sum_\rho(\dim\rho)\,\chi_\rho$. Hence
+\begin{equation}\label{eq:orientation}
+\frac1{|G|}\sum_\rho(\dim\rho)\,\tr\rho(g)=\begin{cases}1&g=e,\\0&\text{otherwise,}\end{cases}\qquad(g\in G).
+\end{equation}
 Here $G=S_4$ and $|G|=24$. Applying this to $g=g_w$ for each walk selects exactly those walks whose final orientation is the identity.
 
 \paragraph{Putting them together.} For each $\rho$ define
 \[
 M_\rho(\theta,\varphi)=e^{i\theta}\rho(E)+e^{-i\theta}\rho(W)+e^{i\varphi}\rho(N)+e^{-i\varphi}\rho(S).
 \]
-Expanding the $2n$-th power, $M_\rho^{\,2n}$ is the sum over all $4^{2n}$ words $w$ of the Fourier weight $e^{ik_1\theta}\,e^{ik_2\varphi}$ of $w$, with $k_1$ and $k_2$ the net displacements of that word, times a product of the matrices $\rho(R_s)$. Written in the usual matrix order, the term for the word $s_1s_2\cdots s_{2n}$ is $\rho(R_{s_1})\rho(R_{s_2})\cdots\rho(R_{s_{2n}})$, with the first letter leftmost. A walk whose steps in time order are $t_1,\dots,t_{2n}$ has orientation $g_w=R_{t_{2n}}\cdots R_{t_1}$, with the latest step leftmost. So the term for the word $s_1\cdots s_{2n}$ equals $\rho(g_w)$ for the walk $w$ that takes these steps in the reverse order, $t_i=s_{2n+1-i}$. Reversing the order of the letters is a bijection on the set of words, and it does not change the Fourier weight, which depends only on how many times each letter occurs. So the sum over words is the sum over walks, and the term of each walk $w$ is (its Fourier weight)$\,\times\,\rho(g_w)$. Now take the trace and apply $\E_{\theta,\varphi}$: by \eqref{eq:position}, the terms of the closed walks keep the value $\tr\rho(g_w)$ and all other terms vanish. Summing over $\rho$ with the weights $\dim\rho/24$ then counts, by the character identity, the words that are closed on the lattice and have $g_w=e$:
+Expanding the $2n$-th power, $M_\rho^{\,2n}$ is the sum over all $4^{2n}$ words $w$ of the Fourier weight $e^{ik_1\theta}\,e^{ik_2\varphi}$ of $w$, with $k_1$ and $k_2$ the net displacements of that word, times a product of the matrices $\rho(R_s)$. Written in the usual matrix order, the term for the word $s_1s_2\cdots s_{2n}$ is $\rho(R_{s_1})\rho(R_{s_2})\cdots\rho(R_{s_{2n}})$, with the first letter leftmost. A walk whose steps in time order are $t_1,\dots,t_{2n}$ has orientation $g_w=R_{t_{2n}}\cdots R_{t_1}$, with the latest step leftmost. So the term for the word $s_1\cdots s_{2n}$ equals $\rho(g_w)$ for the walk $w$ that takes these steps in the reverse order, $t_i=s_{2n+1-i}$. Reversing the order of the letters is a bijection on the set of words, and it does not change the Fourier weight, which depends only on how many times each letter occurs. So the sum over words is the sum over walks, and the term of each walk $w$ is (its Fourier weight)$\,\times\,\rho(g_w)$. Now take the trace and apply $\E_{\theta,\varphi}$: by \eqref{eq:position}, the terms of the closed walks keep the value $\tr\rho(g_w)$ and all other terms vanish. Summing over $\rho$ with the weights $\dim\rho/24$ then counts, by \eqref{eq:orientation}, the words that are closed on the lattice and have $g_w=e$:
 \begin{equation}\label{eq:character}
 a(n)=\frac1{24}\sum_\rho(\dim\rho)\;\E_{\theta,\varphi}\,\tr\bigl(M_\rho(\theta,\varphi)^{2n}\bigr).
 \end{equation}
