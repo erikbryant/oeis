@@ -101,11 +101,15 @@ A walk on the lattice with the die's orientation attached is a walk on $\Z^2\tim
 \]
 so the average is $1$ if the walk has no net east--west displacement and $0$ otherwise.
 
-We now treat both directions together, using a second, independent angle $\varphi$ for north--south: each north step has weight $e^{i\varphi}$ and each south step $e^{-i\varphi}$, while east and west steps keep the weights above. A walk $w$ with net displacements $k_1=\#E-\#W$ and $k_2=\#N-\#S$ then has weight $e^{ik_1\theta}\,e^{ik_2\varphi}$, which we call its \emph{Fourier weight}. Averaging over $\theta$ and $\varphi$ independently applies the identity above twice, once with $k=k_1$ and once with $k=k_2$:
+We now treat both directions together, using a second, independent angle $\varphi$ for north--south: each north step has weight $e^{i\varphi}$ and each south step $e^{-i\varphi}$, while east and west steps keep the weights above. A walk $w$ with net displacements $k_1=\#E-\#W$ and $k_2=\#N-\#S$ then has weight $e^{ik_1\theta}\,e^{ik_2\varphi}$, which we call its \emph{Fourier weight}. For any function $h(\theta,\varphi)$, let
 \[
-\left(\frac1{2\pi}\int_0^{2\pi}e^{ik_1\theta}\,d\theta\right)\left(\frac1{2\pi}\int_0^{2\pi}e^{ik_2\varphi}\,d\varphi\right)=\begin{cases}1&k_1=k_2=0,\\0&\text{otherwise.}\end{cases}
+\E_{\theta,\varphi}\,h=\frac1{(2\pi)^2}\int_0^{2\pi}\!\!\int_0^{2\pi}h(\theta,\varphi)\,d\theta\,d\varphi
 \]
-So the average is $1$ for the closed walks and $0$ for all others.
+denote its average over both angles. For the Fourier weight of a walk, this average is a product of two integrals of the kind above, one with $k=k_1$ and one with $k=k_2$:
+\begin{equation}\label{eq:position}
+\E_{\theta,\varphi}\bigl[e^{ik_1\theta}\,e^{ik_2\varphi}\bigr]=\left(\frac1{2\pi}\int_0^{2\pi}e^{ik_1\theta}\,d\theta\right)\left(\frac1{2\pi}\int_0^{2\pi}e^{ik_2\varphi}\,d\varphi\right)=\begin{cases}1&k_1=k_2=0,\\0&\text{otherwise.}\end{cases}
+\end{equation}
+So $\E_{\theta,\varphi}$ of the Fourier weight is $1$ for the closed walks and $0$ for all others.
 
 \paragraph{Orientation: the character identity.} For a finite group $G$ with irreducible representations $\rho$ (over $\mathbb C$), the character of the regular representation is $|G|$ at the identity and $0$ elsewhere, and it decomposes as $\sum_\rho(\dim\rho)\,\chi_\rho$. Hence
 \[
@@ -117,11 +121,11 @@ Here $G=S_4$ and $|G|=24$. Applying this to $g=g_w$ for each walk selects exactl
 \[
 M_\rho(\theta,\varphi)=e^{i\theta}\rho(E)+e^{-i\theta}\rho(W)+e^{i\varphi}\rho(N)+e^{-i\varphi}\rho(S).
 \]
-Expanding the $2n$-th power, $M_\rho^{\,2n}$ is the sum over all $4^{2n}$ words $w$ of (the Fourier weight of a word) times a product of the matrices $\rho(R_s)$. Written in the usual matrix order, the term for the word $s_1s_2\cdots s_{2n}$ is $\rho(R_{s_1})\rho(R_{s_2})\cdots\rho(R_{s_{2n}})$, with the first letter leftmost. A walk whose steps in time order are $t_1,\dots,t_{2n}$ has orientation $g_w=R_{t_{2n}}\cdots R_{t_1}$, with the latest step leftmost. So the term for the word $s_1\cdots s_{2n}$ equals $\rho(g_w)$ for the walk $w$ that takes these steps in the reverse order, $t_i=s_{2n+1-i}$. Reversing the order of the letters is a bijection on the set of words, and it does not change the Fourier weight, which depends only on how many times each letter occurs. So the sum over words is the sum over walks, and the term of each walk $w$ is (its Fourier weight)$\,\times\,\rho(g_w)$. Taking the trace, averaging over $(\theta,\varphi)$ and summing over $\rho$ with the weights $\dim\rho/24$ therefore counts the words that are closed on the lattice and have $g_w=e$:
+Expanding the $2n$-th power, $M_\rho^{\,2n}$ is the sum over all $4^{2n}$ words $w$ of the Fourier weight $e^{ik_1\theta}\,e^{ik_2\varphi}$ of $w$, with $k_1$ and $k_2$ the net displacements of that word, times a product of the matrices $\rho(R_s)$. Written in the usual matrix order, the term for the word $s_1s_2\cdots s_{2n}$ is $\rho(R_{s_1})\rho(R_{s_2})\cdots\rho(R_{s_{2n}})$, with the first letter leftmost. A walk whose steps in time order are $t_1,\dots,t_{2n}$ has orientation $g_w=R_{t_{2n}}\cdots R_{t_1}$, with the latest step leftmost. So the term for the word $s_1\cdots s_{2n}$ equals $\rho(g_w)$ for the walk $w$ that takes these steps in the reverse order, $t_i=s_{2n+1-i}$. Reversing the order of the letters is a bijection on the set of words, and it does not change the Fourier weight, which depends only on how many times each letter occurs. So the sum over words is the sum over walks, and the term of each walk $w$ is (its Fourier weight)$\,\times\,\rho(g_w)$. Now take the trace and apply $\E_{\theta,\varphi}$: by \eqref{eq:position}, the terms of the closed walks keep the value $\tr\rho(g_w)$ and all other terms vanish. Summing over $\rho$ with the weights $\dim\rho/24$ then counts, by the character identity, the words that are closed on the lattice and have $g_w=e$:
 \begin{equation}\label{eq:character}
-a(n)=\frac1{24}\sum_\rho(\dim\rho)\;\E_{\theta,\varphi}\,\tr\bigl(M_\rho(\theta,\varphi)^{2n}\bigr),
+a(n)=\frac1{24}\sum_\rho(\dim\rho)\;\E_{\theta,\varphi}\,\tr\bigl(M_\rho(\theta,\varphi)^{2n}\bigr).
 \end{equation}
-where $\E$ is the average over $(\theta,\varphi)$ uniform on $[0,2\pi]^2$. The group $S_4$ has five irreducible representations, of dimensions $1,1,2,3,3$.
+We abbreviate $\E_{\theta,\varphi}$ to $\E$ where no confusion can arise. The group $S_4$ has five irreducible representations, of dimensions $1,1,2,3,3$.
 
 \subsection{The five contributions}\label{sec:contributions}
 
