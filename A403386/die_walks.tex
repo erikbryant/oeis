@@ -69,7 +69,7 @@ a(n) & 1 & 4 & 28 & 232 & 2108 & 20464 & 210432 & 2286960 & 26242524
 
 \section{Summary of results}
 
-Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^2$ is the number of closed $2n$-step walks on the lattice when the orientation of the die is ignored. The sequences $W(n)$ and $T(n)$, defined in Section~\ref{sec:contributions}, account for the orientation; they arise from the irreducible representations of $S_4$ of dimensions $2$ and $3$, respectively. Concretely, $T(n)$ is the sum, over all closed $2n$-step walks, of the trace of the net rotation of the die, and $2W(n)$ is the sum, over the same walks, of $f-1$, where $f$ is the number of coordinate axes that the net rotation maps to themselves, in either direction.
+Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^2$ is the number of closed $2n$-step walks on the lattice when the orientation of the die is ignored. The sequences $W(n)$ and $T(n)$, defined in \eqref{eq:W} and \eqref{eq:T} (Section~\ref{sec:contributions}), account for the orientation; they arise from the irreducible representations of $S_4$ of dimensions $2$ and $3$, respectively. Concretely, $T(n)$ is the sum, over all closed $2n$-step walks, of the trace of the net rotation of the die, and $2W(n)$ is the sum, over the same walks, of $f-1$, where $f$ is the number of coordinate axes that the net rotation maps to themselves, in either direction.
 
 \begin{center}
 \small
@@ -140,9 +140,9 @@ Let $\cth=\cos\theta$ and $\cph=\cos\varphi$.
 M^2=4\,(\cth^2+\cph^2-\cth\cph)\,I.
 \]
 Define
-\[
+\begin{equation}\label{eq:W}
 W(n)=\E\bigl[(4(\cth^2+\cph^2-\cth\cph))^n\bigr].
-\]
+\end{equation}
 Since the dimension is $2$ and the trace of the identity is $2$, this representation contributes $2\cdot 2\,W(n)=4W(n)$ to the sum in \eqref{eq:character}.
 
 \paragraph{The 3-dimensional representations.} These two differ by the sign character, so they agree on even powers. In the rotation representation on $\R^3$, in the basis $(x,y,z)$,
@@ -159,7 +159,11 @@ E_1&=4\,(4-\cth^2-\cph^2),\\
 E_2&=16\,\bigl(4-2(\cth^2+\cph^2)-(\cth^2+\cph^2)^2+5\cth^2\cph^2\bigr),\\
 E_3&=64\,(\cth+\cph)^2\,(\cth^2-\cth\cph+\cph^2-1)^2.
 \end{align*}
-Define $T(n)$ as the average over $(\theta,\varphi)$ of $\lambda_1^n+\lambda_2^n+\lambda_3^n$, where $\lambda_i$ are these three roots. Together the two $3$-dimensional representations contribute $2\cdot 3\,T(n)=6T(n)$.
+Let $\lambda_1,\lambda_2,\lambda_3$ be these three roots, and define
+\begin{equation}\label{eq:T}
+T(n)=\E\bigl[\lambda_1^n+\lambda_2^n+\lambda_3^n\bigr]=\E\bigl[\tr(M^{2n})\bigr].
+\end{equation}
+Together the two $3$-dimensional representations contribute $2\cdot 3\,T(n)=6T(n)$.
 
 \subsection{The formula}
 
