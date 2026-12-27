@@ -55,7 +55,11 @@ The other seven loops need no new calculation. A cyclic shift of a closed word (
 
 \bigskip
 
-Rotations about different axes do not commute, so a closed walk can leave the die twisted even though the lattice is flat. The rotation group of the cube is isomorphic to $S_4$: a rotation permutes the four body diagonals of the cube, and this gives a homomorphism from the $24$ rotations to $S_4$. It is injective, because a rotation that maps each of the four diagonals to itself, as a line, acts as a scalar $\pm1$ on three linearly independent diagonals, hence is $\pm I$, and $\det=1$ forces the identity. Both groups have order $24$, so it is an isomorphism. Every roll is an odd permutation of these diagonals, so after an even number of steps the die can occupy only the $12$ orientations corresponding to the subgroup $A_4$ of even permutations, rather than all $24$.
+Rotations about different axes do not commute, so a closed walk can leave the die twisted even though the lattice is flat. The rotation group of the cube is isomorphic to $S_4$: a rotation permutes the four body diagonals of the cube, and this gives a homomorphism from the $24$ rotations to $S_4$. It is injective, as follows. The vectors
+\[
+d_1=(1,1,1),\quad d_2=(1,-1,-1),\quad d_3=(-1,1,-1),\quad d_4=(-1,-1,1)
+\]
+point along the four diagonals, any three of them are linearly independent, and $d_1+d_2+d_3+d_4=0$. If a rotation $R$ maps each diagonal to itself, as a line, then $Rd_i=\varepsilon_id_i$ with $\varepsilon_i=\pm1$. Applying $R$ to $d_4=-(d_1+d_2+d_3)$ gives $\varepsilon_4(d_1+d_2+d_3)=\varepsilon_1d_1+\varepsilon_2d_2+\varepsilon_3d_3$, so by linear independence all four signs are equal. Hence $R=\pm I$, and $\det R=1$ forces $R=I$. Both groups have order $24$, so it is an isomorphism. Every roll is an odd permutation of these diagonals, so after an even number of steps the die can occupy only the $12$ orientations corresponding to the subgroup $A_4$ of even permutations, rather than all $24$.
 
 The first terms are
 \[
