@@ -12,7 +12,6 @@ reports/
 *.aux
 *.log
 *.fls
-*.pdf
 *.fdb_latexmk
 
 # Emacs

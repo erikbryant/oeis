@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, and a recurrence of order $3$. For the third, and for $a(n)$ itself, we state explicit recurrences as conjectures, supported by exact and modular computation. We also show that $a(n)\sim 16^n/(12\pi n)$.
+A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, and a recurrence of order $3$. For the third, and for $a(n)$ itself, we state explicit recurrences as conjectures, supported by exact and modular computation. We also show that $a(n)=\binom{2n}{n}^2/12+O(12.8^n)$, so that $a(n)\sim 16^n/(12\pi n)$.
 \end{abstract}
 
 \section{The problem}
@@ -65,6 +65,8 @@ a(n) & 1 & 4 & 28 & 232 & 2108 & 20464 & 210432 & 2286960 & 26242524
 \end{array}
 \]
 
+\paragraph{Related work.} The asymptotic statement $a(n)=\binom{2n}{n}^2/12+O(\lambda^n)$ for some unspecified $\lambda<16$ is proved in an unrefereed preprint of Ratrat~\cite{ratrat}, dated December 20, 2026, of which we learned only after completing our own proof. That preprint also uses the action of $S_4$ on the body diagonals and a Fourier decomposition; it does not give an exact formula or recurrences. More generally, $a(n)$ counts words of length $2n$ that represent the identity in a subgroup of the virtually abelian group $\Z^2\times S_4$, and Bishop~\cite{bishop} shows that the generating function of such a sequence is always the diagonal of a rational function, hence D-finite. This guarantees that $a(n)$ satisfies some linear recurrence with polynomial coefficients, but does not provide one. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by the vertices under deterministic or random rolling~\cite{hegyvari,moorepach}. We are not aware of earlier work that counts the closed walks considered here exactly.
+
 \section{Summary of results}
 
 Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^2$ is the number of closed $2n$-step walks on the lattice when the orientation of the die is ignored. The sequences $W(n)$ and $T(n)$, defined in Section~\ref{sec:contributions}, account for the orientation; they arise from the irreducible representations of $S_4$ of dimensions $2$ and $3$, respectively. Concretely, $T(n)$ is the sum, over all closed $2n$-step walks, of the trace of the net rotation of the die, and $2W(n)$ is the sum, over the same walks, of $f-1$, where $f$ is the number of coordinate axes that the net rotation maps to themselves, in either direction.
@@ -82,7 +84,7 @@ Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^
 5 & $T(n)$ as a torus average of power sums of the roots of an explicit cubic & Section~\ref{sec:contributions}\\
 6 & Order-9 recurrence for $T(n)$ & Conjecture~\ref{conj:T}\\
 7 & Order-14 recurrence for $a(n)$ & Conjecture~\ref{conj:a}\\
-8 & $a(n)\sim 16^n/(12\pi n)$ & Proposition~\ref{prop:asym}\\
+8 & $a(n)\sim 16^n/(12\pi n)$ & Proposition~\ref{prop:asym}; see also~\cite{ratrat}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -211,6 +213,12 @@ The left side is minimized over $\sigma$ at $\sigma=\mu/2$, where it equals $\tf
 Hence $W(n)+T(n)=O(12.8^n)=o(16^n/n)$, and $a(n)=B(n)^2/12\,(1+o(1))$.
 \end{proof}
 
+Since $W(n),T(n)\ge0$, the proof gives the explicit bound
+\[
+0\le a(n)-\frac{B(n)^2}{12}=\frac{2W(n)+3T(n)}{12}\le\frac{11}{12}\,(12.8)^n .
+\]
+The asymptotic statement itself, with an unspecified exponential rate $\lambda<16$ in place of $12.8$, is also proved in~\cite{ratrat}.
+
 The uniform upper bound $12.8$ is probably not sharp: a numerical scan of the torus (on a $401\times401$ grid) gives a largest eigenvalue of $M^2$ of about $10.47$. This is a numerical observation, not a proven maximum, and the proof above does not use it. The asymptotic statement is as expected: about one closed walk in twelve restores the die, with $12$ reachable orientations. The measured ratio at $n=30$ agrees with the asymptotic to about $1\%$.
 
 \section{The 2-dimensional component \texorpdfstring{$W(n)$}{W(n)}}\label{sec:W}
@@ -273,7 +281,13 @@ W(n)=\sum_{m=\lceil n/2\rceil}^{n}\binom{2m}{m}^2\binom{m}{n-m}(-3)^{n-m}.
 \]
 \end{theorem}
 
-This was checked against the original double sum for $n<80$.
+The same result follows from a known formula for the squares of the central trinomial coefficients, recorded by P.~Bala in~\cite{a168597}:
+\[
+\sum_{n\ge0}c_n^2\,y^n=\sum_{m\ge0}\binom{2m}{m}^2\frac{y^m}{(1+3y)^{2m+1}} .
+\]
+By Proposition~\ref{prop:trinomial}, $w(x)=\frac1{1-3x}\sum_n c_n^2\,y^n$ with $y=x/(1-3x)$. Since $1+3y=1/(1-3x)$, substituting gives $w(x)=\sum_m\binom{2m}{m}^2x^m(1-3x)^m$ directly.
+
+Theorem~\ref{thm:Wsum} was also checked against the original double sum for $n<80$.
 
 \subsection{The recurrence}\label{sec:Wrec}
 
@@ -507,12 +521,19 @@ The following files accompany this paper:
 
 Claude, an AI system developed by Anthropic, proposed the specific problem studied here, following the author's guidance on areas to explore, and was used in developing the proofs, writing the programs, carrying out the computations and drafting the text.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{baes} A.~Baes, E.~D.~Demaine, M.~L.~Demaine, E.~Hartung, S.~Langerman, J.~O'Rourke, R.~Uehara, Y.~Uno and A.~Williams, Rolling polyhedra on tessellations, in \emph{11th International Conference on Fun with Algorithms (FUN 2022)}, LIPIcs \textbf{226} (2022), 6:1--6:16.
+\bibitem{bishop} A.~Bishop, On groups whose cogrowth series is the diagonal of a rational series, \emph{Internat.\ J.~Algebra Comput.} \textbf{34} (2024), no.~8; arXiv:2301.07589.
 \bibitem{byrd} P.~F.~Byrd and M.~D.~Friedman, \emph{Handbook of Elliptic Integrals for Engineers and Scientists}, 2nd ed., Springer, 1971.
+\bibitem{hegyvari} N.~Hegyv\'ari, On deterministic and random rolling of polyhedra, \emph{Int.\ Electron.\ J.~Geom.} \textbf{9} (2016), no.~1, 85--88.
 \bibitem{koutschan} C.~Koutschan, \emph{HolonomicFunctions (User's Guide)}, Technical Report 10-01, RISC Report Series, Johannes Kepler University, Linz, Austria, 2010.
 \bibitem{lairez} P.~Lairez, Computing periods of rational integrals, \emph{Math.\ Comp.} \textbf{85} (2016), 1719--1752.
 \bibitem{lipshitz} L.~Lipshitz, The diagonal of a D-finite power series is D-finite, \emph{J.~Algebra} \textbf{113} (1988), 373--378.
+\bibitem{moorepach} K.~Moore and J.~Pach, On traces of randomly rolling polytopes, arXiv:2608.05721, 2026.
 \bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A403386, \url{https://oeis.org/A403386}.
+\bibitem{a168597} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A168597, \url{https://oeis.org/A168597}.
+\bibitem{ratrat} Ratrat, \emph{Equidistribution of cube orientations along closed square-lattice walks}, version 1.0.0, preprint, December 20, 2026, \url{https://github.com/RatmmmhSquishyRat/a403386-cube-walks}.
 \bibitem{stanley80} R.~P.~Stanley, Differentiably finite power series, \emph{European J.~Combin.} \textbf{1} (1980), 175--188.
 \bibitem{stanley99} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~2, Cambridge University Press, 1999.
 \end{thebibliography}
