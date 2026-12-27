@@ -21,19 +21,19 @@
 \newcommand{\cph}{c_\varphi}
 
 \title{Closed Walks of a Rolling Die:\\ Formula, Proofs and Recurrences}
-\author{Erik Bryant and Claude}
+\author{Erik Bryant}
 \date{December 27, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighbouring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. This paper records what has been established about the resulting integer sequence $a(n)$: an exact formula, a complete proof for one of its three components, a closed form for that component, and several recurrences that are verified numerically but not yet proven. Each claim is labelled \emph{Proven}, \emph{Verified} (checked against exact data, but not proven) or \emph{Conjectured}.
+A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighbouring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, and a recurrence of order $3$. For the third, and for $a(n)$ itself, we state explicit recurrences as conjectures, supported by exact and modular computation. We also show that $a(n)\sim 16^n/(12\pi n)$.
 \end{abstract}
 
 \section{The problem}
 
-A cube (a die) sits on one square of the infinite square lattice. A step rolls it over one of its four bottom edges onto the adjacent square: north, south, east or west. All $4^{2n}$ sequences of $2n$ steps are allowed, including immediate reversals and revisits of squares. The term $a(n)$ counts the sequences that end on the starting square with the die in exactly its starting orientation (same top, north and east faces). This sequence is entry A403386 in the On-Line Encyclopedia of Integer Sequences (OEIS), https://oeis.org/A403386.
+A cube (a die) sits on one square of the infinite square lattice. A step rolls it over one of its four bottom edges onto the adjacent square: north, south, east or west. All $4^{2n}$ sequences of $2n$ steps are allowed, including immediate reversals and revisits of squares. The term $a(n)$ counts the sequences that end on the starting square with the die in exactly its starting orientation (same top, north and east faces). This sequence is entry A403386 in the On-Line Encyclopedia of Integer Sequences (OEIS)~\cite{oeis}.
 
 If the orientation condition is dropped, the count is $\binom{2n}{n}^2$ (OEIS A002894). The first difference is at $n=2$. Of the $36$ closed $4$-step walks, the $8$ that go once around a unit square (NESW, NWSE, ENWS, ESWN, SENW, SWNE, WNES, WSEN) leave the die twisted, so $a(2)=36-8=28$.
 
@@ -51,7 +51,9 @@ This is not the identity matrix, so the die comes back twisted and the loop is n
 
 The other seven loops need no new calculation. A cyclic shift of a closed word (NESW $\to$ ESWN $\to$ SWNE $\to$ WNES) changes the net rotation $g$ to $R\,g\,R^{-1}$, where $R$ is the roll moved from the front to the back of the word, and this is the identity only if $g$ is. The inverse of a closed walk is its reverse with every step flipped; its net rotation is $g^{-1}$, which again is the identity only if $g$ is. The inverse of NESW is ENWS, which is a cyclic shift of NWSE. Hence all eight loops, the four cyclic shifts of NESW and the four of NWSE, leave the die twisted.
 
-\paragraph{Side note: the twist is always $120^\circ$.} \emph{This paragraph is descriptive only; nothing later in the paper uses it.} The matrix above has trace $0$ and determinant $1$, so its rotation angle $\phi$ satisfies $1+2\cos\phi=0$, giving $\phi=120^\circ$. It fixes the vector $(-1,-1,1)$, so it is a $120^\circ$ rotation about a body diagonal (a line through two opposite corners of the cube). Conjugation and inversion do not change the rotation angle, so by the argument above all eight loops give $120^\circ$ rotations. They were also checked individually by computer: each is a $120^\circ$ rotation about a diagonal of the form $(\pm1,\pm1,1)$.
+\paragraph{Side note: the twist is always $120^\circ$.} The matrix above has trace $0$ and determinant $1$, so its rotation angle $\phi$ satisfies $1+2\cos\phi=0$, giving $\phi=120^\circ$. It fixes the vector $(-1,-1,1)$, so it is a $120^\circ$ rotation about a body diagonal (a line through two opposite corners of the cube). Conjugation and inversion do not change the rotation angle, so by the argument above all eight loops give $120^\circ$ rotations. They were also checked individually by computer: each is a $120^\circ$ rotation about a diagonal of the form $(\pm1,\pm1,1)$.
+
+\bigskip
 
 Rotations about different axes do not commute, so a closed walk can leave the die twisted even though the lattice is flat. The rotation group of the cube is isomorphic to $S_4$: a rotation permutes the four body diagonals of the cube, and this gives a homomorphism from the $24$ rotations to $S_4$. It is injective, because a rotation that maps each of the four diagonals to itself, as a line, acts as a scalar $\pm1$ on three linearly independent diagonals, hence is $\pm I$, and $\det=1$ forces the identity. Both groups have order $24$, so it is an isomorphism. Every roll is an odd permutation of these diagonals, so after an even number of steps the die can occupy only the $12$ orientations corresponding to the subgroup $A_4$ of even permutations, rather than all $24$.
 
@@ -65,22 +67,22 @@ a(n) & 1 & 4 & 28 & 232 & 2108 & 20464 & 210432 & 2286960 & 26242524
 
 \section{Summary of results}
 
-Write $B(n)=\binom{2n}{n}$.
+Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^2$ is the number of closed $2n$-step walks on the lattice when the orientation of the die is ignored. The sequences $W(n)$ and $T(n)$, defined in Section~\ref{sec:contributions}, account for the orientation; they arise from the irreducible representations of $S_4$ of dimensions $2$ and $3$, respectively.
 
 \begin{center}
 \small
 \begin{tabular}{@{}r>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
 \toprule
-\# & Result & Status\\
+\# & Result & Reference\\
 \midrule
-1 & $a(n)=\bigl(B(n)^2+2W(n)+3T(n)\bigr)/12$ & Proven (\S\ref{sec:formula}); exact counts agree for $n\le 40$, supplied terms for $n\le 61$\\
-2 & $W(n)=\sum_k\binom nk 3^{n-k}c_k^2$, $c_k$ the central trinomial coefficients & Proven\\
-3 & $W(n)=\sum_m \binom{2m}{m}^2\binom{m}{n-m}(-3)^{n-m}$; g.f.\ $1/\AGM\bigl(1,\sqrt{(1-4x)(1-12x)}\bigr)$ & Proven\\
-4 & Order-3 recurrence for $W(n)$ & Proven\\
-5 & $T(n)$ as a torus average of power sums of the roots of an explicit cubic & Proven\\
-6 & Order-9 recurrence for $T(n)$ & Verified, not proven\\
-7 & Order-14 recurrence for $a(n)$ & Verified, not proven\\
-8 & $a(n)\sim 16^n/(12\pi n)$ & Follows from result 1\\
+1 & $a(n)=\bigl(B(n)^2+2W(n)+3T(n)\bigr)/12$ & Theorem~\ref{thm:formula}\\
+2 & $W(n)=\sum_k\binom nk 3^{n-k}c_k^2$, $c_k$ the central trinomial coefficients & Proposition~\ref{prop:trinomial}\\
+3 & $W(n)=\sum_m \binom{2m}{m}^2\binom{m}{n-m}(-3)^{n-m}$; g.f.\ $1/\AGM\bigl(1,\sqrt{(1-4x)(1-12x)}\bigr)$ & Theorem~\ref{thm:Wsum}\\
+4 & Order-3 recurrence for $W(n)$ & Theorem~\ref{thm:Wrec}\\
+5 & $T(n)$ as a torus average of power sums of the roots of an explicit cubic & Section~\ref{sec:contributions}\\
+6 & Order-9 recurrence for $T(n)$ & Conjecture~\ref{conj:T}\\
+7 & Order-14 recurrence for $a(n)$ & Conjecture~\ref{conj:a}\\
+8 & $a(n)\sim 16^n/(12\pi n)$ & Proposition~\ref{prop:asym}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -115,9 +117,9 @@ a(n)=\frac1{24}\sum_\rho(\dim\rho)\;\E_{\theta,\varphi}\,\tr\bigl(M_\rho(\theta,
 \end{equation}
 where $\E$ is the average over $(\theta,\varphi)$ uniform on $[0,2\pi]^2$. The group $S_4$ has five irreducible representations, of dimensions $1,1,2,3,3$.
 
-\subsection{The five contributions}
+\subsection{The five contributions}\label{sec:contributions}
 
-Write $\cth=\cos\theta$ and $\cph=\cos\varphi$.
+Let $\cth=\cos\theta$ and $\cph=\cos\varphi$.
 
 \paragraph{The 1-dimensional representations.} For the trivial representation, $M=2\cos\theta+2\cos\varphi$, whose $2n$-th power averages to $B(n)^2$. Every roll has sign $-1$, so for an even number of steps the sign representation gives the same value. Together they contribute $2B(n)^2$.
 
@@ -149,7 +151,7 @@ Define $T(n)$ as the average over $(\theta,\varphi)$ of $\lambda_1^n+\lambda_2^n
 
 \subsection{The formula}
 
-\begin{theorem}[Proven]\label{thm:formula}
+\begin{theorem}\label{thm:formula}
 For all $n\ge 0$,
 \[
 a(n)=\frac{B(n)^2+2\,W(n)+3\,T(n)}{12},\qquad B(n)=\binom{2n}{n}.
@@ -171,11 +173,11 @@ As a check, $a(2)=(36+2\cdot24+3\cdot 84)/12=336/12=28$.
 
 \subsection{Verification}
 
-The die's walks were also counted directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} for every $n$ from $0$ to $40$ (and, modulo a large prime, up to $n=600$). All $62$ terms $n=0,\dots,61$ supplied by the first author also agree with the formula. The value $a(19)=105641233665373000000$ looks rounded but is exact.
+We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} for every $n$ from $0$ to $40$ (and, modulo a large prime, up to $n=600$). A separately compiled list of the $62$ terms $n=0,\dots,61$ also agrees with the formula. (The value $a(19)=105641233665373000000$ looks rounded but is exact.)
 
 \subsection{Asymptotics}
 
-\begin{proposition}[Proven]\label{prop:asym}
+\begin{proposition}\label{prop:asym}
 $a(n)\sim \dfrac{16^n}{12\pi n}$. More precisely, $W(n)\le 12^n$ and $0\le T(n)\le 3\cdot(12.8)^n$.
 \end{proposition}
 \begin{proof}
@@ -221,7 +223,7 @@ W(n)=\sum_{k=0}^n\binom nk 3^{n-k}\,\E[(X-1)^k]\,\E[(Y-1)^k].
 \]
 Since $\E[(X-1)^k]=\CT_\zeta\bigl[(\zeta+\zeta^{-1}-1)^k\bigr]$, the substitution $\zeta\mapsto-\zeta$ (which does not change constant terms) shows that $\E[(X-1)^k]=(-1)^k\,\CT_\zeta\bigl[(\zeta+1+\zeta^{-1})^k\bigr]=(-1)^kc_k$, where $c_k=1,1,3,7,19,51,\dots$ are the central trinomial coefficients (OEIS A002426).
 
-\begin{proposition}[Proven]
+\begin{proposition}\label{prop:trinomial}
 \[
 W(n)=\sum_{k=0}^n\binom nk 3^{n-k}c_k^2 .
 \]
@@ -246,7 +248,7 @@ w(x)=\sum_{m\ge0}\binom{2m}{m}^2x^m(1-3x)^m.
 
 Both sides are analytic at $x=0$ and agree on the interval $0<x<1/12$, so by the identity theorem they have the same Taylor series. The identities therefore also hold as identities of formal power series, which is the form used to read off the coefficients $W(n)$.
 
-\begin{theorem}[Proven]\label{thm:Wsum}
+\begin{theorem}\label{thm:Wsum}
 \[
 W(n)=\sum_{m=\lceil n/2\rceil}^{n}\binom{2m}{m}^2\binom{m}{n-m}(-3)^{n-m}.
 \]
@@ -283,7 +285,7 @@ u(0)=18\,W(3)-236\,W(2)+696\,W(1)-432\,W(0)=18\cdot184-236\cdot24+696\cdot4-432=
 \]
 using the starting values from Step~2. Therefore $u\equiv0$, which is the recurrence of the theorem. (Conversely, \eqref{eq:rec4} follows from it; the order-3 form is the shorter one.)
 
-\begin{theorem}[Proven]\label{thm:Wrec}
+\begin{theorem}\label{thm:Wrec}
 $W(0),W(1),W(2)=1,4,24$ and, for $n\ge0$,
 \begin{align*}
 (n+2)(n+3)^2\,W(n+3)&=(n+2)(19n^2+95n+118)\,W(n+2)\\
@@ -296,7 +298,7 @@ Its \emph{limiting} characteristic polynomial, obtained from the highest-degree 
 
 \section{The 3-dimensional component \texorpdfstring{$T(n)$}{T(n)}}
 
-\subsection{What is proven}
+\subsection{Generating functions and D-finiteness}
 
 By definition, $T(n)=\E[\tr(M^{2n})]$ is the torus average of $\sum_i\lambda_i^n$, where $\lambda_i$ are the roots of the cubic in Section~3.2, that is, the eigenvalues of $M^2$. Two different polynomials in $x$ are used below, so we name them separately.
 
@@ -310,11 +312,11 @@ a polynomial in $\cos\theta$ and $\cos\varphi$. By Newton's identities, $\sum_{n
 \]
 an average of a rational function over the torus. Write $z=e^{i\theta}$ and $w=e^{i\varphi}$ (Laurent variables on the unit circle; they are unrelated to the hypergeometric variable and generating function of Section~4, and Section~\ref{sec:telescope} treats them in detail). Since the torus average of $z^kw^l$ is $1$ for $k=l=0$ and $0$ otherwise, the average of a Laurent polynomial in $z,w$ is its constant term, and so the average above is the constant term $\CT_{z,w}$ of a rational function of $x,z,w$.
 
-\begin{theorem}[Lipshitz 1988; Stanley 1980]
+\begin{theorem}[Lipshitz~\cite{lipshitz}; Stanley~\cite{stanley80}]
 The constant term (equivalently, after a standard substitution, the diagonal) of a rational function of several variables is a D-finite power series: it satisfies a linear differential equation with polynomial coefficients. The coefficient sequence of a D-finite power series is P-recursive: it satisfies a linear recurrence with polynomial coefficients.
 \end{theorem}
 
-(See L.~Lipshitz, ``The diagonal of a D-finite power series is D-finite'', \emph{J.~Algebra} 113 (1988), 373--378; R.~P.~Stanley, ``Differentiably finite power series'', \emph{European J.~Combin.} 1 (1980), 175--188; and Chapter~6 of Stanley's \emph{Enumerative Combinatorics}, Vol.~2.) Applied to $\sum_nT(n)x^n$, the theorem shows that $T(n)$ satisfies \emph{some} linear recurrence with polynomial coefficients. It does not give the recurrence, its order, or its degree. What has not been proven is any particular, explicit recurrence.
+(See also \cite[Chapter~6]{stanley99}.) Applied to $\sum_nT(n)x^n$, the theorem shows that $T(n)$ satisfies \emph{some} linear recurrence with polynomial coefficients. It does not give the recurrence, its order, or its degree. What has not been proven is any particular, explicit recurrence.
 
 \paragraph{The polynomial $D$ (for $M$).} Let $D(x)=\det(I-xM)$. In the basis $(x,z,y)$ the walk matrix $M$ is tridiagonal, so with $\alpha=2\cos\theta$ and $\beta=2\cos\varphi$,
 \[
@@ -350,11 +352,11 @@ S & +x & +z & -y
 \]
 Hence east/west rolls swap the axes $x$ and $z$ and leave $y$ fixed, while north/south rolls swap $y$ and $z$ and leave $x$ fixed. So the axis moves along the path $x$--$z$--$y$, with a loop at $y$ for east/west rolls and a loop at $x$ for north/south rolls. The rolls $E$ and $W$ induce the same axis transition $z\to x$ with opposite signs, so with the phases $e^{\pm i\theta}$ they combine to $e^{i\theta}-e^{-i\theta}=2i\sin\theta$ (and to $-2i\sin\theta$ for $x\to z$); the same holds for $N,S$ with $\varphi$. The loops fix their axis with sign $+$ under both rolls of a pair, which gives $2\cos\theta$ at $y$ and $2\cos\varphi$ at $x$.
 
-For a closed walk $w$ the trace $\tr\rho(g_w)$ of the $3\times3$ signed permutation matrix is the sum over the three marked faces (initial normals $+x,+y,+z$) of: $+1$ if the face's normal ends pointing the same way, $-1$ if it ends along the same axis but reversed, and $0$ if it ends along a different axis. So $T(n)$ is the signed count of pairs (closed $2n$-step lattice walk, marked face among the three), each pair weighted $+1$, $-1$ or $0$ in this way. I checked this by direct enumeration: it gives $T(0),\dots,T(5)=3,12,84,672,5716,50352$.
+For a closed walk $w$ the trace $\tr\rho(g_w)$ of the $3\times3$ signed permutation matrix is the sum over the three marked faces (initial normals $+x,+y,+z$) of: $+1$ if the face's normal ends pointing the same way, $-1$ if it ends along the same axis but reversed, and $0$ if it ends along a different axis. So $T(n)$ is the signed count of pairs (closed $2n$-step lattice walk, marked face among the three), each pair weighted $+1$, $-1$ or $0$ in this way. Direct enumeration confirms this, giving $T(0),\dots,T(5)=3,12,84,672,5716,50352$.
 
 \subsection{Fitted recurrences}
 
-$T(n)$ was computed modulo a prime from exact walk counts for $n$ up to $600$, and linear recurrences were sought by linear algebra. Fix an order $r$ and a degree $d$ and look for polynomials $p_0,\dots,p_r$ with $\deg p_i\le d$, not all zero, such that
+We computed $T(n)$ modulo a prime from exact walk counts for $n$ up to $600$ and searched for linear recurrences by linear algebra. Fix an order $r$ and a degree $d$ and look for polynomials $p_0,\dots,p_r$ with $\deg p_i\le d$, not all zero, such that
 \[
 \sum_{i=0}^{r}p_i(n)\,T(n+i)=0\qquad\text{for all }n\ge0 .
 \]
@@ -369,14 +371,14 @@ Min.\ degree & 30 & 19 & 15 & 13 & 12 & 11 & 11 & 10 & 10 & 9 & 9\\
 \end{tabular}
 \end{center}
 
-The order-9, degree-15 recurrence was reconstructed over the integers from $68$ primes; its coefficients have up to $281$ digits. It holds exactly on the supplied data and, modulo a prime, on all $600$ terms of the independent walk count. The evidence has three layers, which should be kept apart:
+The order-9, degree-15 recurrence was reconstructed over the integers from $68$ primes; its coefficients have up to $281$ digits. It holds exactly on the terms $n\le61$ and, modulo a prime, on all $600$ terms of the independent walk count. The evidence has three layers, which should be kept apart:
 \begin{itemize}
 \item \textbf{Fit.} A recurrence is fitted using only a subset of the available terms. The order-9 recurrence for $T(n)$ was fitted to the terms $n\le180$ (modulo each of $68$ primes), and the integer coefficients were then reconstructed by the Chinese remainder theorem and rational reconstruction.
 \item \textbf{Check.} It is then tested against terms that were not used in the fit: all terms up to $n=600$ of the direct die-walk count, modulo a prime that was not among the $68$ used for the fit. The exact integer terms $n\le61$ lie inside the fitting window, so they confirm the arithmetic but are not independent evidence.
-\item \textbf{Limits.} A modular check is not an integer proof. Agreement modulo $p$ shows only that the integer residual of each window is divisible by $p$. Together with the integrality of the reconstructed coefficients, an accidental fit is extremely unlikely, but the result remains numerical evidence, which is why these recurrences are labelled conjectures.
+\item \textbf{Limits.} A modular check is not an integer proof. Agreement modulo $p$ shows only that the integer residual of each window is divisible by $p$. Together with the integrality of the reconstructed coefficients, an accidental fit is extremely unlikely, but the result remains numerical evidence, which is why we state these recurrences as conjectures.
 \end{itemize}
 
-\begin{conjecture}[Verified, not proven]
+\begin{conjecture}\label{conj:T}
 $T(n)$ satisfies a linear recurrence of order $9$ with polynomial coefficients of degree $15$ (listed in the file \texttt{die\_walk\_recurrences.txt}).
 \end{conjecture}
 
@@ -384,7 +386,7 @@ The slow decrease of the minimal degree suggests that the true minimal different
 
 \section{A recurrence for \texorpdfstring{$a(n)$}{a(n)}}
 
-Since $a(n)=(B(n)^2+2W(n)+3T(n))/12$ is a sum of sequences that each satisfy a linear recurrence, $a(n)$ does too. Since sums of P-recursive sequences are P-recursive, this follows from the recurrences for $B(n)^2$, $W(n)$ and $T(n)$. Recurrences for $a(n)$ were also fitted directly from $600$ terms modulo primes, with the same meaning of ``smallest polynomial degree'' as in Section~5.2 (for each order $r$, the smallest $d$ admitting a nonzero solution):
+Since $a(n)=(B(n)^2+2W(n)+3T(n))/12$ is a sum of sequences that each satisfy a linear recurrence, $a(n)$ does too. Since sums of P-recursive sequences are P-recursive, this follows from the recurrences for $B(n)^2$, $W(n)$ and $T(n)$. We also fitted recurrences for $a(n)$ directly from $600$ terms modulo primes, with the same meaning of ``smallest polynomial degree'' as in Section~5.2 (for each order $r$, the smallest $d$ admitting a nonzero solution):
 \begin{center}
 \small
 \begin{tabular}{@{}l*{6}{r}@{}}
@@ -395,17 +397,17 @@ Min.\ degree & 42 & 32 & 27 & 24 & 22 & 19\\
 \end{tabular}
 \end{center}
 
-The order-14, degree-27 recurrence was reconstructed over the integers from $336$ primes; its coefficients have up to $1{,}373$ digits (file \texttt{die\_walk\_recurrences.txt}). It holds exactly on every window of the $62$ supplied terms, and modulo a prime on all $600$ terms of the walk count. The same three layers apply as in Section~5.2, with one caveat that affects what is independent. The existence of an order-14, degree-27 solution was first found by fitting the \emph{directly counted} terms modulo a prime. To reconstruct the integer coefficients, however, $336$ primes were needed, and a direct count for each prime was too costly. Those fits therefore used the terms $n\le445$ generated from the proven recurrence for $W(n)$ together with the \emph{conjectured} recurrence for $T(n)$. The reconstructed recurrence was then checked against the direct die-walk counts up to $n=600$ modulo a fresh prime ($10^9+7$) that was not used in the fit. This direct check is independent of the recurrence for $T(n)$, and it is the check that carries the weight; the exact check on the $62$ supplied terms lies inside the fitting window. As before, a modular check is not an integer proof.
+The order-14, degree-27 recurrence was reconstructed over the integers from $336$ primes; its coefficients have up to $1{,}373$ digits (file \texttt{die\_walk\_recurrences.txt}). It holds exactly on every window of the $62$ terms $n\le61$ and, modulo a prime, on all $600$ terms of the walk count. The same three layers apply as in Section~5.2, with one caveat that affects what is independent. The existence of an order-14, degree-27 solution was first found by fitting the \emph{directly counted} terms modulo a prime. To reconstruct the integer coefficients, however, $336$ primes were needed, and a direct count for each prime was too costly. Those fits therefore used the terms $n\le445$ generated from the proven recurrence for $W(n)$ together with the \emph{conjectured} recurrence for $T(n)$. The reconstructed recurrence was then checked against the direct die-walk counts up to $n=600$ modulo a fresh prime ($10^9+7$) that was not used in the fit. This direct check is independent of the recurrence for $T(n)$, and it is the check that carries the weight; the exact check on the terms $n\le61$ lies inside the fitting window. As before, a modular check is not an integer proof.
 
-A second route constructs a candidate recurrence by taking the least common left multiple of the recurrences for $B(n)^2$, $W(n)$, and the \emph{conjectured} recurrence for $T(n)$. The resulting operator is computed exactly, but its validity for $a(n)$ remains conditional on the unproven recurrence for $T(n)$. In the author's computing environment this gave an operator of order $13$ and degree $94$, which passed the same checks on $80$ terms. The script \texttt{recurrence\_a.sage} does this, but it depends on the \texttt{ore\_algebra} package.
+A second route constructs a candidate recurrence by taking the least common left multiple of the recurrences for $B(n)^2$, $W(n)$, and the \emph{conjectured} recurrence for $T(n)$. The resulting operator is computed exactly, but its validity for $a(n)$ remains conditional on the unproven recurrence for $T(n)$. This gave an operator of order $13$ and degree $94$, which passed the same checks on $80$ terms. The script \texttt{recurrence\_a.sage} does this, but it depends on the \texttt{ore\_algebra} package.
 
-\begin{conjecture}[Verified, not proven]
+\begin{conjecture}\label{conj:a}
 $a(n)$ satisfies a linear recurrence of order $14$ with polynomial coefficients of degree $27$.
 \end{conjecture}
 
 Because the recurrence for $T(n)$ is unproven, both recurrences for $a(n)$ remain conjectures. Once $T(n)$'s recurrence is proven, the one for $a(n)$ follows by exact algebra.
 
-\section{Attempts to prove the recurrence for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:telescope}
+\section{Towards a proof of the recurrence for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:telescope}
 
 \subsection{Creative telescoping}
 
@@ -431,7 +433,7 @@ The standard tool is creative telescoping. For a constant term $\CT[N_0/Q]$ (for
 \[
 L\!\left(\frac{N_0}{Q}\right)=z\partial_z\!\left(\frac{A}{Q^r}\right)+w\partial_w\!\left(\frac{B}{Q^r}\right).
 \]
-Constant-term extraction kills the right side, because $z\partial_z$ multiplies each monomial $z^kw^l$ by $k$, so the constant term of $z\partial_z h$ is $0\cdot[z^0w^0]h=0$ for every Laurent polynomial $h$ (and likewise for $w\partial_w$). The certificate involves $A/Q^r$ and $B/Q^r$, which are rational functions rather than Laurent polynomials, so the justification needs one more step. Since $Q=1-E_1x+E_2x^2-E_3x^3$ has constant term $1$ in $x$ and its other coefficients are Laurent polynomials in $z,w$, each $1/Q^{r}$ expands as a formal power series in $x$ whose coefficients are Laurent polynomials in $z,w$. Hence every term of the identity is a formal power series in $x$ with Laurent-polynomial coefficients. The operators $z\partial_z$, $w\partial_w$ and the constant-term map act coefficientwise in $x$, so the argument above applies to each coefficient of $x^n$ separately. Hence $L$ annihilates the generating function. Clearing denominators turns this into a polynomial identity. The exponents are as follows. Since $\partial_x^k(N_0/Q)=P_k/Q^{k+1}$, the left side is $\sum_k q_kP_k/Q^{k+1}$. On the right, $z\partial_z(A/Q^r)=(Q\,zA_z-r\,A\,zQ_z)/Q^{r+1}$, and likewise for $B$. So both sides have denominator $Q^{r+1}$, and multiplying by $Q^{r+1}$ (not $Q^r$) gives, for $k\le r$,
+Constant-term extraction kills the right side, because $z\partial_z$ multiplies each monomial $z^kw^l$ by $k$, so the constant term of $z\partial_z h$ is $0\cdot[z^0w^0]h=0$ for every Laurent polynomial $h$ (and likewise for $w\partial_w$). The certificate involves $A/Q^r$ and $B/Q^r$, which are rational functions rather than Laurent polynomials, so the justification needs one more step. Since $Q$ is a polynomial in $x$ with constant term $1$ whose other coefficients are Laurent polynomials in $z,w$, each $1/Q^{r}$ expands as a formal power series in $x$ whose coefficients are Laurent polynomials in $z,w$. Hence every term of the identity is a formal power series in $x$ with Laurent-polynomial coefficients. The operators $z\partial_z$, $w\partial_w$ and the constant-term map act coefficientwise in $x$, so the argument above applies to each coefficient of $x^n$ separately. Hence $L$ annihilates the generating function. Clearing denominators turns this into a polynomial identity. The exponents are as follows. Since $\partial_x^k(N_0/Q)=P_k/Q^{k+1}$, the left side is $\sum_k q_kP_k/Q^{k+1}$. On the right, $z\partial_z(A/Q^r)=(Q\,zA_z-r\,A\,zQ_z)/Q^{r+1}$, and likewise for $B$. So both sides have denominator $Q^{r+1}$, and multiplying by $Q^{r+1}$ (not $Q^r$) gives, for $k\le r$,
 \[
 \sum_k q_k\,P_k\,Q^{r-k}=Q\,(zA_z+wB_w)-r\,(A\,zQ_z+B\,wQ_w),
 \]
@@ -439,16 +441,15 @@ with $P_0=N_0$ and $P_{k+1}=\partial_xP_k\cdot Q-(k+1)P_kQ_x$. This identity can
 
 \paragraph{From the trace series to $T(n)$.} Telescoping with $Q=D$ and $N_0=-D'$ gives a differential equation for $H(x)$, not directly for $G_T(x)$, and $G_T(x^2)=3+xH(x)$ by \eqref{eq:GT}. The conversion is routine. If $LH=0$ with $L$ having polynomial coefficients, then $u=xH$ satisfies a differential equation in $x$ with polynomial coefficients, obtained by conjugating $L$ with $x$ (multiply through by a power of $x$ to clear denominators). The series $u=G_T(x^2)-3$ is even. Split the operator into its parts even and odd in $x$: each part annihilates $u$ (the even part gives an even series, the odd part an odd one, and they sum to $0$), and at least one of them is nonzero. Write the nonzero part in terms of $\theta=x\,d/dx$ and substitute $y=x^2$, $\theta=2y\,d/dy$. This gives a linear differential equation with polynomial coefficients in $y$ for $G_T(y)-3$, hence for $G_T$. This is the closure of D-finite series under even sections and algebraic substitutions. Coefficient extraction then yields a recurrence for $T(n)$.
 
-\subsection{What was tried}
+\subsection{Implementation}
 
-\begin{enumerate}[label=\arabic*.]
-\item A library (\texttt{ore\_algebra}) in the author's environment started the elimination but did not finish within the five-minute limit per run.
-\item A self-contained program, \texttt{telescope.py}, needs only \texttt{python-flint} and \texttt{sympy}. It solves the linear system modulo several primes, lifts the answer to rationals, and then checks the identity exactly over the integers; the exact check is the proof.
-\begin{itemize}
-\item \emph{Self-test on $W(n)$:} it finds the differential equation of $W(n)$ with an exactly verified certificate. The operator it finds is exactly $-\tfrac14$ times the differential equation \eqref{eq:ode} of Section~4.4. Its leading coefficient (of $w''$) is $x(1-3x)(1-4x)(1-6x)(1-12x)$, which vanishes at the singularities $x=1/4$ and $x=1/12$ of $w$, as it must; the coefficient of $w$ itself is $(1-6x)^3$.
-\item \emph{Symmetry reduction:} $Q$ is unchanged by $z\mapsto 1/z$, $w\mapsto 1/w$ and $z\leftrightarrow w$. Averaging over this group of order $8$, certificates can be taken with $A$ odd in $z$ and even in $w$, and $B(z,w)=A(w,z)$. On $W(n)$ this reduced the system from $1{,}476$ to $198$ unknowns, with the same operator.
-\end{itemize}
-\item The sizes for $T(n)$ with the symmetry reduction, using guessed parameters ($x$-degree $30$ for the operator and $35$ for the certificate), are:
+The program \texttt{telescope.py} solves this linear system modulo several primes, lifts the solution to the rationals, and then checks the identity exactly over the integers. The exact check is what constitutes a proof.
+
+\paragraph{Test case.} For $W(n)$ the program finds a differential equation with an exactly verified certificate. The operator is $-\tfrac14$ times that of \eqref{eq:ode}, which gives an independent confirmation of the results of Section~4.4.
+
+\paragraph{Symmetry reduction.} The polynomial $Q$ is unchanged by $z\mapsto 1/z$, $w\mapsto 1/w$ and $z\leftrightarrow w$. Averaging over this group of order $8$, we may take $A$ odd in $z$ and even in $w$, and $B(z,w)=A(w,z)$. For $W(n)$ this reduces the system from $1{,}476$ to $198$ unknowns and yields the same operator.
+
+\paragraph{The system for $T(n)$.} The order and degrees of the operator for $T(n)$ are not known in advance. With $x$-degree $30$ for the operator and $35$ for the certificate, the symmetry-reduced systems have the following sizes:
 \begin{center}
 \small
 \begin{tabular}{@{}rrr@{}}
@@ -461,44 +462,15 @@ Operator order & Unknowns & Equations\\
 \bottomrule
 \end{tabular}
 \end{center}
-\end{enumerate}
+We have not completed this computation, so Conjecture~\ref{conj:T} remains open. Specialised software such as Koutschan's \texttt{HolonomicFunctions} package~\cite{koutschan} may make it feasible.
 
-\subsection{Where it stands}
-
-A dense solve at these sizes needs several gigabytes of memory and likely hours, and the parameters (operator order and degrees) are guesses; a wrong guess costs a whole run. A proof is realistic with a machine of 64\,GB or more and a compiled sparse solver, or with a collaborator who has Mathematica and Koutschan's \texttt{HolonomicFunctions} package.
-
-\section{Open problems and suggestions}
+\section{Open problems}
 
 \begin{enumerate}[label=\arabic*.]
 \item \textbf{Prove the recurrence for $T(n)$}, and with it those for $a(n)$. A computer-algebra computation of the kind in Section~\ref{sec:telescope} is the route.
 \item \textbf{Find a closed form for $T(n)$}, as $W(n)$ turned out to have one. No structure like the factorization of $W$ into independent elliptic variables has been found for the cubic.
-\item \textbf{Search the OEIS} for $W(n)=1,4,24,184,1624,15504,\dots$ A quick search did not find it as its own entry, so it may be worth submitting.
-\item \textbf{Combinatorial meaning} of $T(n)$ as a signed count of closed walks with a marked face.
+\item \textbf{Find a combinatorial proof} of Theorem~\ref{thm:formula}, using the interpretation of $T(n)$ in Section~5.1 as a signed count of closed walks with a marked face.
 \end{enumerate}
-
-\subsection*{Suggested wording for the OEIS entry}
-
-Lines without the word ``Conjecture'' state proven facts; lines beginning with ``Conjecture'' are verified numerically but not proven.
-
-\begin{verbatim}
-FORMULA
-a(n) = (binomial(2n,n)^2 + 2*W(n) + 3*T(n))/12, where
-W(n) = Sum_{k=0..n} binomial(n,k)*3^(n-k)*A002426(k)^2
-     = Sum_{m=ceiling(n/2)..n} binomial(2m,m)^2*binomial(m,n-m)*(-3)^(n-m),
-  with g.f. 1/AGM(1, sqrt((1-4x)(1-12x))), and
-T(n) is the average over the torus of the sum of the n-th powers of the
-roots of a cubic with coefficients E1, E2, E3 in cos(s), cos(t) given in
-the text. [All of the above is proved.]
-W satisfies (n+2)(n+3)^2 W(n+3) = (n+2)(19n^2+95n+118) W(n+2)
-  - 24(4n^3+24n^2+46n+29) W(n+1) + 144(n+1)^2(n+3) W(n),
-  W(0..2) = 1, 4, 24. [Proved.]
-a(n) ~ 16^n/(12*Pi*n). [Proved.]
-Conjecture: T(n) satisfies a linear recurrence of order 9 with polynomial
-coefficients of degree 15 (checked for n <= 600 modulo a prime).
-Conjecture: a(n) satisfies a linear recurrence of order 14 with polynomial
-coefficients of degree 27 (checked for n <= 61 exactly and n <= 600
-modulo a prime; too long to display).
-\end{verbatim}
 
 \section{Reproducibility}
 
@@ -508,7 +480,18 @@ The following files accompany this paper:
 \item \texttt{die\_walk\_recurrences.txt}: the order-9 recurrence for $T(n)$, the order-14 recurrence for $a(n)$, and the order-3 recurrence for $W(n)$.
 \item \texttt{telescope.py}: the creative-telescoping program (self-test: \texttt{python3 telescope.py W}).
 \item \texttt{recurrence\_a.sage}: the exact combination of recurrences into one for $a(n)$ (requires \texttt{ore\_algebra}).
-\item \texttt{prove\_T.sage}: an earlier, unfinished attempt at the $T(n)$ proof (requires \texttt{ore\_algebra}).
 \end{itemize}
+
+\section*{Acknowledgements}
+
+Claude, an AI system developed by Anthropic, was used in developing the proofs, writing the programs, carrying out the computations and drafting the text.
+
+\begin{thebibliography}{9}
+\bibitem{koutschan} C.~Koutschan, \emph{HolonomicFunctions (User's Guide)}, Technical Report 10-01, RISC Report Series, Johannes Kepler University, Linz, Austria, 2010.
+\bibitem{lipshitz} L.~Lipshitz, The diagonal of a D-finite power series is D-finite, \emph{J.~Algebra} \textbf{113} (1988), 373--378.
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A403386, \url{https://oeis.org/A403386}.
+\bibitem{stanley80} R.~P.~Stanley, Differentiably finite power series, \emph{European J.~Combin.} \textbf{1} (1980), 175--188.
+\bibitem{stanley99} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~2, Cambridge University Press, 1999.
+\end{thebibliography}
 
 \end{document}

@@ -7,13 +7,13 @@ reports/
 # Test binary, build with `go test -c`
 *.test
 
-# Output of the go coverage tool, specifically when used with LiteIDE
-*.out
-
 # LaTeX temporary files
 *.out
 *.aux
 *.log
+*.fls
+*.pdf
+*.fdb_latexmk
 
 # Emacs
 *~
