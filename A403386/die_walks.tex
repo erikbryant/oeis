@@ -95,11 +95,17 @@ The $24$ rotations of the cube form the group $S_4$. Rolling east or west is a $
 
 A walk on the lattice with the die's orientation attached is a walk on $\Z^2\times S_4$. A $2n$-step walk is a word $w=s_1s_2\cdots s_{2n}$ in the four letters $E,W,N,S$. It ends on the starting square exactly when it has as many $E$ as $W$ steps and as many $N$ as $S$ steps, and it ends in the starting orientation exactly when the product of its rolls, $g_w=R_{s_{2n}}\cdots R_{s_1}\in S_4$, is the identity $e$. We detect these conditions with two orthogonality relations. The position depends only on how many times each letter occurs, and is detected by a Fourier average. The orientation depends also on the order of the letters, which is recorded by the product of the roll matrices, and is detected by a character identity.
 
-\paragraph{Position: averaging over the Fourier variables.} For an integer $k$,
+\paragraph{Position: averaging over the Fourier variables.} We begin with one direction only, east--west. Give each east step the weight $e^{i\theta}$, each west step the weight $e^{-i\theta}$, and each north or south step the weight $1$, and let the weight of a walk be the product of the weights of its steps. Multiplying the weights adds the exponents, so a walk with net eastward displacement $k=\#E-\#W$ has weight $e^{ik\theta}$. Averaging this weight over all angles $\theta$ gives
 \[
-\frac1{2\pi}\int_0^{2\pi}e^{ik\theta}\,d\theta=\begin{cases}1&k=0,\\0&k\ne0.\end{cases}
+\frac1{2\pi}\int_0^{2\pi}e^{ik\theta}\,d\theta=\begin{cases}1&k=0,\\0&k\ne0,\end{cases}
 \]
-Give each east step the weight $e^{i\theta}$, each west step $e^{-i\theta}$, each north step $e^{i\varphi}$ and each south step $e^{-i\varphi}$. A walk $w$ then has total weight $e^{ik_1\theta+ik_2\varphi}$, where $k_1=\#E-\#W$ and $k_2=\#N-\#S$ are its net east--west and north--south displacements. Averaging over $\theta$ and $\varphi$ gives $1$ if $k_1=k_2=0$ (a closed walk) and $0$ otherwise. So the average keeps exactly the closed walks.
+so the average is $1$ if the walk has no net east--west displacement and $0$ otherwise.
+
+We now treat both directions together, using a second, independent angle $\varphi$ for north--south: each north step has weight $e^{i\varphi}$ and each south step $e^{-i\varphi}$, while east and west steps keep the weights above. A walk $w$ with net displacements $k_1=\#E-\#W$ and $k_2=\#N-\#S$ then has weight $e^{ik_1\theta}\,e^{ik_2\varphi}$, which we call its \emph{Fourier weight}. Averaging over $\theta$ and $\varphi$ independently applies the identity above twice, once with $k=k_1$ and once with $k=k_2$:
+\[
+\left(\frac1{2\pi}\int_0^{2\pi}e^{ik_1\theta}\,d\theta\right)\left(\frac1{2\pi}\int_0^{2\pi}e^{ik_2\varphi}\,d\varphi\right)=\begin{cases}1&k_1=k_2=0,\\0&\text{otherwise.}\end{cases}
+\]
+So the average is $1$ for the closed walks and $0$ for all others.
 
 \paragraph{Orientation: the character identity.} For a finite group $G$ with irreducible representations $\rho$ (over $\mathbb C$), the character of the regular representation is $|G|$ at the identity and $0$ elsewhere, and it decomposes as $\sum_\rho(\dim\rho)\,\chi_\rho$. Hence
 \[
