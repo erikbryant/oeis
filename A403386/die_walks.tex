@@ -67,7 +67,7 @@ a(n) & 1 & 4 & 28 & 232 & 2108 & 20464 & 210432 & 2286960 & 26242524
 
 \section{Summary of results}
 
-Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^2$ is the number of closed $2n$-step walks on the lattice when the orientation of the die is ignored. The sequences $W(n)$ and $T(n)$, defined in Section~\ref{sec:contributions}, account for the orientation; they arise from the irreducible representations of $S_4$ of dimensions $2$ and $3$, respectively.
+Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^2$ is the number of closed $2n$-step walks on the lattice when the orientation of the die is ignored. The sequences $W(n)$ and $T(n)$, defined in Section~\ref{sec:contributions}, account for the orientation; they arise from the irreducible representations of $S_4$ of dimensions $2$ and $3$, respectively. Concretely, $T(n)$ is the sum, over all closed $2n$-step walks, of the trace of the net rotation of the die, and $2W(n)$ is the sum, over the same walks, of $f-1$, where $f$ is the number of coordinate axes that the net rotation maps to themselves, in either direction.
 
 \begin{center}
 \small
@@ -93,7 +93,7 @@ Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^
 
 The $24$ rotations of the cube form the group $S_4$. Rolling east or west is a $90^\circ$ rotation about the world $y$-axis, and rolling north or south is a $90^\circ$ rotation about the world $x$-axis. These two generate all $24$ rotations.
 
-A walk on the lattice with the die's orientation attached is a walk on $\Z^2\times S_4$. A $2n$-step walk is a word $w=s_1s_2\cdots s_{2n}$ in the four letters $E,W,N,S$. It ends on the starting square exactly when it has as many $E$ as $W$ steps and as many $N$ as $S$ steps, and it ends in the starting orientation exactly when the product of its rolls, $g_w=R_{s_{2n}}\cdots R_{s_1}\in S_4$, is the identity $e$. We detect both conditions with two orthogonality relations.
+A walk on the lattice with the die's orientation attached is a walk on $\Z^2\times S_4$. A $2n$-step walk is a word $w=s_1s_2\cdots s_{2n}$ in the four letters $E,W,N,S$. It ends on the starting square exactly when it has as many $E$ as $W$ steps and as many $N$ as $S$ steps, and it ends in the starting orientation exactly when the product of its rolls, $g_w=R_{s_{2n}}\cdots R_{s_1}\in S_4$, is the identity $e$. We detect these conditions with two orthogonality relations. The position depends only on how many times each letter occurs, and is detected by a Fourier average. The orientation depends also on the order of the letters, which is recorded by the product of the roll matrices, and is detected by a character identity.
 
 \paragraph{Position: averaging over the Fourier variables.} For an integer $k$,
 \[
