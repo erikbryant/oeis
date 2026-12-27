@@ -1,7 +1,6 @@
-die_walks.pdf:
-	lualatex die_walks.tex
-	lualatex die_walks.tex
+die_walks.pdf: die_walks.tex
+	latexmk -lualatex -interaction=nonstopmode -halt-on-error $<
 
 .PHONY: clean
 clean:
-	rm die_walks.aux die_walks.log die_walks.out die_walks.pdf
+	latexmk -C die_walks.tex

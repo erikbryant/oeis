@@ -17,10 +17,12 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\cth}{c_\theta}
+\newcommand{\cph}{c_\varphi}
 
 \title{Closed Walks of a Rolling Die:\\ Formula, Proofs and Recurrences}
 \author{Erik Bryant and Claude}
-\date{December 23, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \maketitle
@@ -33,7 +35,7 @@ A die sits on a square of the infinite square lattice and is rolled over one of 
 
 A cube (a die) sits on one square of the infinite square lattice. A step rolls it over one of its four bottom edges onto the adjacent square: north, south, east or west. All $4^{2n}$ sequences of $2n$ steps are allowed, including immediate reversals and revisits of squares. The term $a(n)$ counts the sequences that end on the starting square with the die in exactly its starting orientation (same top, north and east faces). This sequence is entry A403386 in the On-Line Encyclopedia of Integer Sequences (OEIS), https://oeis.org/A403386.
 
-If the orientation condition is dropped, the count is $\binom{2n}{n}^2$ (OEIS A002894). The first difference is at $n=2$. Of the $36$ closed $4$-step walks, the $8$ that go once around a unit square (NESW, NWSE, ENWS, ESWN, SENW, SWNE, WNES, WSEN) leave the die rotated by $120^\circ$ about a body diagonal, so $a(2)=36-8=28$.
+If the orientation condition is dropped, the count is $\binom{2n}{n}^2$ (OEIS A002894). The first difference is at $n=2$. Of the $36$ closed $4$-step walks, the $8$ that go once around a unit square (NESW, NWSE, ENWS, ESWN, SENW, SWNE, WNES, WSEN) leave the die twisted, so $a(2)=36-8=28$.
 
 \paragraph{Why the eight loops twist the die.} Take world axes $x$ = east, $y$ = north, $z$ = up. Each roll is a quarter turn about a fixed horizontal world axis, so the net rotation of a walk is the product of the roll matrices, with later steps multiplying on the left. The four rolls are
 \[
@@ -45,9 +47,11 @@ For the loop NESW the net rotation is
 \[
 R_WR_SR_ER_N=\begin{pmatrix}0&0&-1\\1&0&0\\0&-1&0\end{pmatrix}.
 \]
-This matrix has trace $0$ and determinant $1$, so its rotation angle $\phi$ satisfies $1+2\cos\phi=0$, giving $\phi=120^\circ$. It fixes the vector $(-1,-1,1)$, a body diagonal, so it is a $120^\circ$ rotation about that diagonal and in particular not the identity.
+This is not the identity matrix, so the die comes back twisted and the loop is not counted.
 
-The other seven loops need no new calculation. The rotation angle is invariant under conjugation. A cyclic shift of a closed word (NESW $\to$ ESWN $\to$ SWNE $\to$ WNES) changes the net rotation $g$ to $R\,g\,R^{-1}$, where $R$ is the roll moved from the front to the back of the word, so the angle is unchanged. The inverse of a closed walk is its reverse with every step flipped, so it has the inverse rotation, which has the same angle. The inverse of NESW is ENWS, which is a cyclic shift of NWSE. Hence the two families of four cyclic shifts, those of NESW and those of NWSE, both consist of $120^\circ$ rotations. All eight loops were also checked individually by computer: each gives a $120^\circ$ rotation, about a diagonal of the form $(\pm1,\pm1,1)$.
+The other seven loops need no new calculation. A cyclic shift of a closed word (NESW $\to$ ESWN $\to$ SWNE $\to$ WNES) changes the net rotation $g$ to $R\,g\,R^{-1}$, where $R$ is the roll moved from the front to the back of the word, and this is the identity only if $g$ is. The inverse of a closed walk is its reverse with every step flipped; its net rotation is $g^{-1}$, which again is the identity only if $g$ is. The inverse of NESW is ENWS, which is a cyclic shift of NWSE. Hence all eight loops, the four cyclic shifts of NESW and the four of NWSE, leave the die twisted.
+
+\paragraph{Side note: the twist is always $120^\circ$.} \emph{This paragraph is descriptive only; nothing later in the paper uses it.} The matrix above has trace $0$ and determinant $1$, so its rotation angle $\phi$ satisfies $1+2\cos\phi=0$, giving $\phi=120^\circ$. It fixes the vector $(-1,-1,1)$, so it is a $120^\circ$ rotation about a body diagonal (a line through two opposite corners of the cube). Conjugation and inversion do not change the rotation angle, so by the argument above all eight loops give $120^\circ$ rotations. They were also checked individually by computer: each is a $120^\circ$ rotation about a diagonal of the form $(\pm1,\pm1,1)$.
 
 Rotations about different axes do not commute, so a closed walk can leave the die twisted even though the lattice is flat. The rotation group of the cube is isomorphic to $S_4$: a rotation permutes the four body diagonals of the cube, and this gives a homomorphism from the $24$ rotations to $S_4$. It is injective, because a rotation that maps each of the four diagonals to itself, as a line, acts as a scalar $\pm1$ on three linearly independent diagonals, hence is $\pm I$, and $\det=1$ forces the identity. Both groups have order $24$, so it is an isomorphism. Every roll is an odd permutation of these diagonals, so after an even number of steps the die can occupy only the $12$ orientations corresponding to the subgroup $A_4$ of even permutations, rather than all $24$.
 
@@ -113,33 +117,33 @@ where $\E$ is the average over $(\theta,\varphi)$ uniform on $[0,2\pi]^2$. The g
 
 \subsection{The five contributions}
 
-Write $a=\cos\theta$ and $b=\cos\varphi$.
+Write $\cth=\cos\theta$ and $\cph=\cos\varphi$.
 
 \paragraph{The 1-dimensional representations.} For the trivial representation, $M=2\cos\theta+2\cos\varphi$, whose $2n$-th power averages to $B(n)^2$. Every roll has sign $-1$, so for an even number of steps the sign representation gives the same value. Together they contribute $2B(n)^2$.
 
-\paragraph{The 2-dimensional representation.} It factors through $S_3=S_4/V_4$, which we may view as the group of permutations of the three coordinate axes (the half-turns in $V_4$ preserve each axis). An east or west roll is a quarter turn about the north--south axis $y$; it swaps the axes $x$ and $z$, so it maps to the transposition $s=(x\,z)$, and since a transposition is its own inverse, $E$ and $W$ both map to $s$. A north or south roll is a quarter turn about the east--west axis $x$; it swaps $y$ and $z$, so both $N$ and $S$ map to the transposition $t=(y\,z)$. Thus east/west rolls map to $s$, north/south rolls map to $t$, and $s\ne t$, so $M=2a\,s+2b\,t$. Since $st$ is a $3$-cycle, $st+ts=-I$, and therefore
+\paragraph{The 2-dimensional representation.} It factors through $S_3=S_4/V_4$, which we may view as the group of permutations of the three coordinate axes (the half-turns in $V_4$ preserve each axis). An east or west roll is a quarter turn about the north--south axis $y$; it swaps the axes $x$ and $z$, so it maps to the transposition $s=(x\,z)$, and since a transposition is its own inverse, $E$ and $W$ both map to $s$. A north or south roll is a quarter turn about the east--west axis $x$; it swaps $y$ and $z$, so both $N$ and $S$ map to the transposition $t=(y\,z)$. Thus east/west rolls map to $s$, north/south rolls map to $t$, and $s\ne t$, so $M=2\cth\,s+2\cph\,t$. Since $st$ is a $3$-cycle, $st+ts=-I$, and therefore
 \[
-M^2=4\,(a^2+b^2-ab)\,I.
+M^2=4\,(\cth^2+\cph^2-\cth\cph)\,I.
 \]
 Define
 \[
-W(n)=\E\bigl[(4(a^2+b^2-ab))^n\bigr].
+W(n)=\E\bigl[(4(\cth^2+\cph^2-\cth\cph))^n\bigr].
 \]
 Since the dimension is $2$ and the trace of the identity is $2$, this representation contributes $2\cdot 2\,W(n)=4W(n)$ to the sum in \eqref{eq:character}.
 
 \paragraph{The 3-dimensional representations.} These two differ by the sign character, so they agree on even powers. In the rotation representation on $\R^3$, in the basis $(x,y,z)$,
 \[
-\tfrac12 M=\begin{pmatrix} b & 0 & i\sin\theta\\ 0 & a & i\sin\varphi\\ -i\sin\theta & -i\sin\varphi & 0\end{pmatrix}.
+\tfrac12 M=\begin{pmatrix} \cph & 0 & i\sin\theta\\ 0 & \cth & i\sin\varphi\\ -i\sin\theta & -i\sin\varphi & 0\end{pmatrix}.
 \]
 Its characteristic polynomial is
 \[
-\lambda^3-(a+b)\lambda^2+(a^2+ab+b^2-2)\lambda-(a^3+b^3-a-b).
+\lambda^3-(\cth+\cph)\lambda^2+(\cth^2+\cth\cph+\cph^2-2)\lambda-(\cth^3+\cph^3-\cth-\cph).
 \]
 The squared eigenvalues of $M$ are the roots of $x^3-E_1x^2+E_2x-E_3$, where
 \begin{align*}
-E_1&=4\,(4-a^2-b^2),\\
-E_2&=16\,\bigl(4-2(a^2+b^2)-(a^2+b^2)^2+5a^2b^2\bigr),\\
-E_3&=64\,(a+b)^2\,(a^2-ab+b^2-1)^2.
+E_1&=4\,(4-\cth^2-\cph^2),\\
+E_2&=16\,\bigl(4-2(\cth^2+\cph^2)-(\cth^2+\cph^2)^2+5\cth^2\cph^2\bigr),\\
+E_3&=64\,(\cth+\cph)^2\,(\cth^2-\cth\cph+\cph^2-1)^2.
 \end{align*}
 Define $T(n)$ as the average over $(\theta,\varphi)$ of $\lambda_1^n+\lambda_2^n+\lambda_3^n$, where $\lambda_i$ are these three roots. Together the two $3$-dimensional representations contribute $2\cdot 3\,T(n)=6T(n)$.
 
@@ -177,33 +181,33 @@ $a(n)\sim \dfrac{16^n}{12\pi n}$. More precisely, $W(n)\le 12^n$ and $0\le T(n)\
 \begin{proof}
 By Stirling's formula, $B(n)^2\sim 16^n/(\pi n)$, so it suffices to show that $W(n)$ and $T(n)$ are $o(16^n/n)$.
 
-\emph{The term $W(n)$.} It is the average of $F^n$ with $F=4(a^2+b^2-ab)$. Since $a^2+b^2-ab\le \tfrac32(a^2+b^2)\le 3$ for $|a|,|b|\le1$, we have $0\le F\le 12$ and so $W(n)\le 12^n$.
+\emph{The term $W(n)$.} It is the average of $F^n$ with $F=4(\cth^2+\cph^2-\cth\cph)$. Since $\cth^2+\cph^2-\cth\cph\le \tfrac32(\cth^2+\cph^2)\le 3$ for $|\cth|,|\cph|\le1$, we have $0\le F\le 12$ and so $W(n)\le 12^n$.
 
 \emph{The term $T(n)$.} The matrix $H=\tfrac12M$ of Section~3.2 is Hermitian, so its eigenvalues $\mu_1,\mu_2,\mu_3$ are real, and the eigenvalues of $M^2$ are $4\mu_i^2\ge0$. Two traces are available:
 \[
-\sum_i\mu_i=\tr H=a+b=:c,\qquad
-\sum_i\mu_i^2=\tr H^2=\sum_{j,k}|H_{jk}|^2=a^2+b^2+2\sin^2\theta+2\sin^2\varphi=4-q,
+\sum_i\mu_i=\tr H=\cth+\cph=:\sigma,\qquad
+\sum_i\mu_i^2=\tr H^2=\sum_{j,k}|H_{jk}|^2=\cth^2+\cph^2+2\sin^2\theta+2\sin^2\varphi=4-q,
 \]
-with $q=a^2+b^2\ge c^2/2$. Take any eigenvalue, say $\mu=\mu_1$. By Cauchy--Schwarz, $\mu_2^2+\mu_3^2\ge(\mu_2+\mu_3)^2/2=(c-\mu)^2/2$. Hence
+with $q=\cth^2+\cph^2\ge \sigma^2/2$. Take any eigenvalue, say $\mu=\mu_1$. By Cauchy--Schwarz, $\mu_2^2+\mu_3^2\ge(\mu_2+\mu_3)^2/2=(\sigma-\mu)^2/2$. Hence
 \[
-\mu^2+\tfrac12(c-\mu)^2\le 4-q\le 4-\tfrac{c^2}2,
+\mu^2+\tfrac12(\sigma-\mu)^2\le 4-q\le 4-\tfrac{\sigma^2}2,
 \quad\text{that is,}\quad
-\tfrac32\mu^2-c\mu+c^2\le4 .
+\tfrac32\mu^2-\sigma\mu+\sigma^2\le4 .
 \]
-The left side is minimised over $c$ at $c=\mu/2$, where it equals $\tfrac54\mu^2$. Therefore $\mu^2\le \tfrac{16}5$, and $12.8=4\cdot\tfrac{16}5$ is a uniform upper bound for the eigenvalues of $M^2$: it holds at every point $(\theta,\varphi)$ of the torus. Since $T(n)$ is the average of the sum of the $n$-th powers of these three eigenvalues, $0\le T(n)\le 3\cdot(12.8)^n$.
+The left side is minimised over $\sigma$ at $\sigma=\mu/2$, where it equals $\tfrac54\mu^2$. Therefore $\mu^2\le \tfrac{16}5$, and $12.8=4\cdot\tfrac{16}5$ is a uniform upper bound for the eigenvalues of $M^2$: it holds at every point $(\theta,\varphi)$ of the torus. Since $T(n)$ is the average of the sum of the $n$-th powers of these three eigenvalues, $0\le T(n)\le 3\cdot(12.8)^n$.
 
 Hence $W(n)+T(n)=O(12.8^n)=o(16^n/n)$, and $a(n)=B(n)^2/12\,(1+o(1))$.
 \end{proof}
 
 The uniform upper bound $12.8$ is probably not sharp: a numerical scan of the torus (on a $401\times401$ grid) gives a largest eigenvalue of $M^2$ of about $10.47$. This is a numerical observation, not a proven maximum, and the proof above does not use it. The asymptotic statement is as expected: about one closed walk in twelve restores the die, with $12$ reachable orientations. The measured ratio at $n=30$ agrees with the asymptotic to about $1\%$.
 
-\section{The 2-dimensional component $W(n)$}
+\section{The 2-dimensional component \texorpdfstring{$W(n)$}{W(n)}}
 
 This is the one component with a complete closed form.
 
 \subsection{A change of variables}
 
-$W(n)$ is the average of $F^n$, where $F=4(a^2+b^2-ab)$, $a=\cos\theta$, $b=\cos\varphi$. Substitute $\theta=s+t$, $\varphi=s-t$; this is a measure-preserving double cover of the torus. Put $X=2\cos 2s=\zeta+\zeta^{-1}$ with $\zeta=e^{2is}$, and $Y=2\cos2t$. A short computation gives
+$W(n)$ is the average of $F^n$, where $F=4(\cth^2+\cph^2-\cth\cph)$, $\cth=\cos\theta$, $\cph=\cos\varphi$. Substitute $\theta=s+t$, $\varphi=s-t$; this is a measure-preserving double cover of the torus. Put $X=2\cos 2s=\zeta+\zeta^{-1}$ with $\zeta=e^{2is}$, and $Y=2\cos2t$. A short computation gives
 \begin{equation}\label{eq:F}
 F=3+(X-1)(Y-1),
 \end{equation}
@@ -290,7 +294,7 @@ $W(0),W(1),W(2)=1,4,24$ and, for $n\ge0$,
 
 Its \emph{limiting} characteristic polynomial, obtained from the highest-degree terms in $n$ of the coefficients, is $x^3-19x^2+96x-144=(x-12)(x-4)(x-3)$. It factors completely, and its roots give the exponential growth rates $12$, $4$ and $3$, with $12$ the dominant one, as expected for $W(n)$. The same result was obtained independently by the telescoping program of Section~\ref{sec:telescope}.
 
-\section{The 3-dimensional component $T(n)$}
+\section{The 3-dimensional component \texorpdfstring{$T(n)$}{T(n)}}
 
 \subsection{What is proven}
 
@@ -378,7 +382,7 @@ $T(n)$ satisfies a linear recurrence of order $9$ with polynomial coefficients o
 
 The slow decrease of the minimal degree suggests that the true minimal differential operator has an order of roughly $6$ to $8$ with a large degree, so a short recurrence for $T(n)$ alone is not to be expected.
 
-\section{A recurrence for $a(n)$}
+\section{A recurrence for \texorpdfstring{$a(n)$}{a(n)}}
 
 Since $a(n)=(B(n)^2+2W(n)+3T(n))/12$ is a sum of sequences that each satisfy a linear recurrence, $a(n)$ does too. Since sums of P-recursive sequences are P-recursive, this follows from the recurrences for $B(n)^2$, $W(n)$ and $T(n)$. Recurrences for $a(n)$ were also fitted directly from $600$ terms modulo primes, with the same meaning of ``smallest polynomial degree'' as in Section~5.2 (for each order $r$, the smallest $d$ admitting a nonzero solution):
 \begin{center}
@@ -401,7 +405,7 @@ $a(n)$ satisfies a linear recurrence of order $14$ with polynomial coefficients 
 
 Because the recurrence for $T(n)$ is unproven, both recurrences for $a(n)$ remain conjectures. Once $T(n)$'s recurrence is proven, the one for $a(n)$ follows by exact algebra.
 
-\section{Attempts to prove the recurrence for $T(n)$}\label{sec:telescope}
+\section{Attempts to prove the recurrence for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:telescope}
 
 \subsection{Creative telescoping}
 
@@ -421,7 +425,7 @@ In particular $D(x)=\det(I-xM)$ is a polynomial in $x$ whose coefficients are La
 \[
 \sum_{m\ge1}t_mx^{m-1}=\CT_{z,w}\!\left[-\frac{D_x}{D}\right].
 \]
-Likewise $W(n)$ is $\CT_{z,w}\bigl[(4(a^2+b^2-ab))^n\bigr]$ with $a=\tfrac12(z+z^{-1})$ and $b=\tfrac12(w+w^{-1})$. So the torus averages of this paper are constant terms of rational functions in $x,z,w$, and creative telescoping applies to them.
+Likewise $W(n)$ is $\CT_{z,w}\bigl[(4(\cth^2+\cph^2-\cth\cph))^n\bigr]$ with $\cth=\tfrac12(z+z^{-1})$ and $\cph=\tfrac12(w+w^{-1})$. So the torus averages of this paper are constant terms of rational functions in $x,z,w$, and creative telescoping applies to them.
 
 The standard tool is creative telescoping. For a constant term $\CT[N_0/Q]$ (for the full trace sequence $t_m$, whose even-indexed terms give $T(n)$, we take $Q=D$ and $N_0=-D'$), one looks for a differential operator $L=\sum_k q_k(x)\,\partial_x^k$ and Laurent polynomials $A,B$ with
 \[
@@ -500,6 +504,7 @@ modulo a prime; too long to display).
 
 The following files accompany this paper:
 \begin{itemize}
+\raggedright
 \item \texttt{die\_walk\_recurrences.txt}: the order-9 recurrence for $T(n)$, the order-14 recurrence for $a(n)$, and the order-3 recurrence for $W(n)$.
 \item \texttt{telescope.py}: the creative-telescoping program (self-test: \texttt{python3 telescope.py W}).
 \item \texttt{recurrence\_a.sage}: the exact combination of recurrences into one for $a(n)$ (requires \texttt{ore\_algebra}).
