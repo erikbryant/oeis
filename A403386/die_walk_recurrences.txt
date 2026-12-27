@@ -1,6 +1,6 @@
 Recurrences for the die-walk sequence (OEIS A403386: https://oeis.org/A403386).
 STATUS: the W(n) recurrence is PROVEN (see the paper, Section 4). The T(n) and a(n) recurrences below were found by
-linear algebra and checked numerically (T: n<=600 mod a prime; a: n<=61 exactly, n<=600 mod a prime); they are CONJECTURES, NOT proven.
+linear algebra and checked numerically (both: n<=500 exactly, n<=600 mod a prime); they are CONJECTURES, NOT proven.
 
 W(n): (n+2)*(n+3)^2*W(n+3) = (n+2)*(19*n^2+95*n+118)*W(n+2) - 24*(4*n^3+24*n^2+46*n+29)*W(n+1) + 144*(n+1)^2*(n+3)*W(n), W(0..2) = 1, 4, 24.
 a(n) = (binomial(2n,n)^2 + 2*W(n) + 3*T(n))/12

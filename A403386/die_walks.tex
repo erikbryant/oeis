@@ -173,7 +173,7 @@ As a check, $a(2)=(36+2\cdot24+3\cdot 84)/12=336/12=28$.
 
 \subsection{Verification}
 
-We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} for every $n$ from $0$ to $40$ (and, modulo a large prime, up to $n=600$). A separately compiled list of the $62$ terms $n=0,\dots,61$ also agrees with the formula. (The value $a(19)=105641233665373000000$ looks rounded but is exact.)
+We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$. The program and the $102$ exact terms accompany this paper (\texttt{generate\_terms.py} and \texttt{terms.txt}). (The value $a(19)=105641233665373000000$ looks rounded but is exact.)
 
 \subsection{Asymptotics}
 
@@ -371,11 +371,11 @@ Min.\ degree & 30 & 19 & 15 & 13 & 12 & 11 & 11 & 10 & 10 & 9 & 9\\
 \end{tabular}
 \end{center}
 
-The order-9, degree-15 recurrence was reconstructed over the integers from $68$ primes; its coefficients have up to $281$ digits. It holds exactly on the terms $n\le61$ and, modulo a prime, on all $600$ terms of the independent walk count. The evidence has three layers, which should be kept apart:
+The order-9, degree-15 recurrence was reconstructed over the integers from $68$ primes; its coefficients have up to $281$ digits. It holds exactly, as an identity between integers, on every window of the terms $n\le500$ and, modulo a prime, on every window of the terms $n\le600$ of the independent walk count. The evidence has three layers, which should be kept apart:
 \begin{itemize}
 \item \textbf{Fit.} A recurrence is fitted using only a subset of the available terms. The order-9 recurrence for $T(n)$ was fitted to the terms $n\le180$ (modulo each of $68$ primes), and the integer coefficients were then reconstructed by the Chinese remainder theorem and rational reconstruction.
-\item \textbf{Check.} It is then tested against terms that were not used in the fit: all terms up to $n=600$ of the direct die-walk count, modulo a prime that was not among the $68$ used for the fit. The exact integer terms $n\le61$ lie inside the fitting window, so they confirm the arithmetic but are not independent evidence.
-\item \textbf{Limits.} A modular check is not an integer proof. Agreement modulo $p$ shows only that the integer residual of each window is divisible by $p$. Together with the integrality of the reconstructed coefficients, an accidental fit is extremely unlikely, but the result remains numerical evidence, which is why we state these recurrences as conjectures.
+\item \textbf{Check.} It is then tested against terms that were not used in the fit: all terms up to $n=600$ of the direct die-walk count, modulo a prime that was not among the $68$ used for the fit. It was also tested in exact integer arithmetic on the terms $T(0),\dots,T(500)$, computed from the cubic of Section~3.2. The terms with $n>180$ lie outside the fitting window, so on these the exact test is independent evidence as well.
+\item \textbf{Limits.} Agreement on finitely many terms is not a proof that the recurrence holds for all $n$. For $500<n\le600$ the evidence is weaker still, since agreement modulo $p$ shows only that the integer residual of each window is divisible by $p$. An accidental fit is extremely unlikely, but the result remains numerical evidence, which is why we state these recurrences as conjectures.
 \end{itemize}
 
 \begin{conjecture}\label{conj:T}
@@ -397,7 +397,7 @@ Min.\ degree & 42 & 32 & 27 & 24 & 22 & 19\\
 \end{tabular}
 \end{center}
 
-The order-14, degree-27 recurrence was reconstructed over the integers from $336$ primes; its coefficients have up to $1{,}373$ digits (file \texttt{die\_walk\_recurrences.txt}). It holds exactly on every window of the $62$ terms $n\le61$ and, modulo a prime, on all $600$ terms of the walk count. The same three layers apply as in Section~5.2, with one caveat that affects what is independent. The existence of an order-14, degree-27 solution was first found by fitting the \emph{directly counted} terms modulo a prime. To reconstruct the integer coefficients, however, $336$ primes were needed, and a direct count for each prime was too costly. Those fits therefore used the terms $n\le445$ generated from the proven recurrence for $W(n)$ together with the \emph{conjectured} recurrence for $T(n)$. The reconstructed recurrence was then checked against the direct die-walk counts up to $n=600$ modulo a fresh prime ($10^9+7$) that was not used in the fit. This direct check is independent of the recurrence for $T(n)$, and it is the check that carries the weight; the exact check on the terms $n\le61$ lies inside the fitting window. As before, a modular check is not an integer proof.
+The order-14, degree-27 recurrence was reconstructed over the integers from $336$ primes; its coefficients have up to $1{,}373$ digits (file \texttt{die\_walk\_recurrences.txt}). It holds exactly, as an identity between integers, on every window of the terms $n\le500$ and, modulo a prime, on every window of the terms $n\le600$ of the walk count. The same three layers apply as in Section~5.2, with one caveat that affects what is independent. The existence of an order-14, degree-27 solution was first found by fitting the \emph{directly counted} terms modulo a prime. To reconstruct the integer coefficients, however, $336$ primes were needed, and a direct count for each prime was too costly. Those fits therefore used the terms $n\le445$ generated from the proven recurrence for $W(n)$ together with the \emph{conjectured} recurrence for $T(n)$. The reconstructed recurrence was then checked against the direct die-walk counts up to $n=600$ modulo a fresh prime ($10^9+7$) that was not used in the fit. The exact check uses the terms $a(0),\dots,a(500)$ computed from Theorem~\ref{thm:formula}. Neither check relies on the recurrence for $T(n)$, and both extend beyond the fitting window $n\le445$. As before, agreement on finitely many terms is not a proof.
 
 A second route constructs a candidate recurrence by taking the least common left multiple of the recurrences for $B(n)^2$, $W(n)$, and the \emph{conjectured} recurrence for $T(n)$. The resulting operator is computed exactly, but its validity for $a(n)$ remains conditional on the unproven recurrence for $T(n)$. This gave an operator of order $13$ and degree $94$, which passed the same checks on $80$ terms. The script \texttt{recurrence\_a.sage} does this, but it depends on the \texttt{ore\_algebra} package.
 
@@ -478,6 +478,8 @@ The following files accompany this paper:
 \begin{itemize}
 \raggedright
 \item \texttt{die\_walk\_recurrences.txt}: the order-9 recurrence for $T(n)$, the order-14 recurrence for $a(n)$, and the order-3 recurrence for $W(n)$.
+\item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming.
+\item \texttt{terms.txt}: the exact values of $a(n)$ for $0\le n\le101$.
 \item \texttt{telescope.py}: the creative-telescoping program (self-test: \texttt{python3 telescope.py W}).
 \item \texttt{recurrence\_a.sage}: the exact combination of recurrences into one for $a(n)$ (requires \texttt{ore\_algebra}).
 \end{itemize}

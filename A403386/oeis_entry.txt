@@ -14,9 +14,10 @@ W satisfies (n+2)(n+3)^2 W(n+3) = (n+2)(19n^2+95n+118) W(n+2)
   W(0..2) = 1, 4, 24. [Proved.]
 a(n) ~ 16^n/(12*Pi*n). [Proved.]
 Conjecture: T(n) satisfies a linear recurrence of order 9 with polynomial
-coefficients of degree 15 (checked for n <= 600 modulo a prime).
+coefficients of degree 15 (checked for n <= 500 exactly
+and n <= 600 modulo a prime).
 Conjecture: a(n) satisfies a linear recurrence of order 14 with polynomial
-coefficients of degree 27 (checked for n <= 61 exactly and n <= 600
+coefficients of degree 27 (checked for n <= 500 exactly and n <= 600
 modulo a prime; too long to display).
 
 Note: W(n) = 1, 4, 24, 184, 1624, 15504, ... was not found in the OEIS as its
