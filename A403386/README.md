@@ -1,4 +1,4 @@
-# Closed Walks of a Rolling Die: Formula, Proofs and Recurrences
+# Closed Walks of a Rolling Die: Exact Enumeration and Asymptotics
 
 Erik Bryant · Preprint, December 28, 2026 · **[Read the paper (PDF)](die_walks.pdf)**
 
