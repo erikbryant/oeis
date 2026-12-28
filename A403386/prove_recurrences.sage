@@ -152,4 +152,34 @@ step('R7 holds at n = 0, ..., 21',
 step('R7 implies R9 (order 9, degree 15)', implies(R7, P9))
 step('R14 follows from the recurrences of B^2, W and T',
      implies(RB, P14) and implies(RW, P14) and implies(R7, P14))
+
+# ---------------------------------------------------------------- Step 4
+# The Jacobian of v^2 = F(P, y) is geometrically simple: reduction at p = 11,
+# y = 6.
+q0 = 11
+U.<Q> = GF(q0)[]
+f = U([GF(q0)(c.numerator()(6))/GF(q0)(c.denominator()(6)) for c in F.list()])
+step('good reduction at p = 11, y = 6', f.degree() == 10 and f.is_squarefree())
+traces = []
+for k in range(1, 5):
+    E = GF(q0^k, 'e'); cf = [E(c) for c in f.list()]
+    chi = lambda v: 0 if v == 0 else (1 if v^((q0^k - 1)//2) == 1 else -1)
+    val = lambda z: sum(c*z^i for i, c in enumerate(cf))
+    points = sum(1 + chi(val(z)) for z in E) + 1 + chi(cf[-1])
+    traces.append(q0^k + 1 - points)
+el = [QQ(1)]
+for k in range(1, 5):
+    el.append(sum((-1)^(i - 1)*el[k - i]*traces[i - 1] for i in range(1, k + 1))/k)
+co = [(-1)^k*el[k] for k in range(5)]
+co += [co[8 - k]*q0^(k - 4) for k in range(5, 9)]
+V.<t> = QQ[]
+cp = V(co[::-1])
+step('characteristic polynomial of Frobenius as printed', cp == t^8 + 2*t^7 + 8*t^6
+     + 34*t^5 - 2*t^4 + 374*t^3 + 968*t^2 + 2662*t + 14641)
+step('it is irreducible', cp.is_irreducible())
+C = companion_matrix(cp)
+# phi(m) > sqrt(m/2), so phi(m) <= 56 implies m < 2*56^2
+orders = [m for m in range(1, 2*56^2) if euler_phi(m) <= 56]
+step('m-th powers of its roots are distinct whenever phi(m) <= 56',
+     all((C^m).charpoly().is_squarefree() for m in orders))
 print('All steps verified.')

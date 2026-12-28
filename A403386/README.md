@@ -40,6 +40,7 @@ $$a(n)-\frac{1}{12}\binom{2n}{n}^2\sim\frac{12^n}{6\pi n}$$
 
 - $T(n)$ is an explicit finite sum of products of binomial coefficients. It is also a sum of residues on a curve of genus 4, and its generating function satisfies a linear differential equation of order 8.
 - $T(n)$ satisfies a recurrence of order 7, and $a(n)$ one of order 14.
+- A die rolled at random forever returns to its starting square and orientation, with probability 1, infinitely often.
 
 ## Open problem
 
