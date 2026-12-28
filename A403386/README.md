@@ -69,26 +69,6 @@ make                                 # build the PDF (needs latexmk and LuaLaTeX
 
 The estimate $a(n)\sim 16^n/(12\pi n)$ was first proved by Ratrat in [*Equidistribution of cube orientations along closed square-lattice walks*](https://github.com/RatmmmhSquishyRat/a403386-cube-walks) (December 20, 2026). Section 1 of our paper compares the two.
 
-## How to cite
-
-> Erik Bryant, *Closed Walks of a Rolling Die: Formula, Proofs and Recurrences*, version 1.0.0, preprint, December 28, 2026. https://github.com/erikbryant/oeis/tree/main/A403386
-
-```bibtex
-@misc{bryant2026diewalks,
-  author = {Bryant, Erik},
-  title  = {Closed Walks of a Rolling Die: Formula, Proofs and Recurrences},
-  year   = {2026},
-  month  = dec,
-  note   = {Preprint, version 1.0.0},
-  url    = {https://github.com/erikbryant/oeis/tree/main/A403386}
-}
-```
-
-## License
-
-- **Paper** (`die_walks.tex`, `die_walks.pdf`) and this README: [CC BY 4.0](LICENSE-paper.txt). You may share and adapt them if you give credit.
-- **Programs and data** (all other files): [MIT License](../LICENSE).
-
 ## Status and acknowledgment
 
 This is a preprint and has not been peer reviewed. Claude, an AI system developed by Anthropic, proposed the problem following the author's guidance and was used in developing the proofs, programs, computations and text. Corrections are welcome as [issues](https://github.com/erikbryant/oeis/issues).
