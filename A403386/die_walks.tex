@@ -79,7 +79,7 @@ a(n) & 1 & 4 & 28 & 232 & 2108 & 20464 & 210432 & 2286960 & 26242524
 \[
 \bigl((1,0),R_E\bigr),\quad\bigl((-1,0),R_W\bigr),\quad\bigl((0,1),R_N\bigr),\quad\bigl((0,-1),R_S\bigr).
 \]
-A word in these generators represents the identity exactly when the walk that takes its letters in reverse order ends on the starting square in the starting orientation. Reversing words is a bijection, so $a(n)$ is the number of words of length $2n$ that represent the identity. Bishop~\cite{bishop} shows that the generating function of such a sequence is always the diagonal of a rational function, hence D-finite. This guarantees that $a(n)$ satisfies some linear recurrence with polynomial coefficients, but does not provide one. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by the vertices under deterministic or random rolling~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics. Gardner popularized puzzles in which a cube is rolled over a board~\cite{gardner}, and Buchin et al.~\cite{buchin} study their computational complexity. Such puzzles ask for a particular path, usually with labels to match or with each cell visited at most once, rather than for the number of all closed walks. In probability, the die is an example of a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; results of this kind concern leading asymptotics, not exact counts. A search of this literature turned up no earlier exact count of the closed walks considered here, in which squares may be revisited freely.
+(The rolls are rotations about fixed world axes, so they commute with translations and the product is direct.) A word in these generators represents the identity exactly when the walk that takes its letters in reverse order ends on the starting square in the starting orientation. Reversing words is a bijection, so $a(n)$ is the number of words of length $2n$ that represent the identity. Bishop~\cite{bishop} shows that the generating function of such a sequence is always the diagonal of a rational function, hence D-finite. This guarantees that $a(n)$ satisfies some linear recurrence with polynomial coefficients, but does not provide one. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by the vertices under deterministic or random rolling~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics. Gardner popularized puzzles in which a cube is rolled over a board~\cite{gardner}, and Buchin et al.~\cite{buchin} study their computational complexity. Such puzzles ask for a particular path, usually with labels to match or with each cell visited at most once, rather than for the number of all closed walks. In probability, the die is an example of a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; results of this kind concern leading asymptotics, not exact counts. A search of this literature turned up no earlier exact count of the closed walks considered here, in which squares may be revisited freely.
 
 \section{Summary of results}
 
@@ -536,13 +536,26 @@ Let $x>0$ be small. We evaluate \eqref{eq:GT} in four steps.
 \[
 v=x^3(1-3P)^2(\xi-\xi^{-1})(\eta-\eta^{-1})(\alpha-\beta).
 \]
-The following identities are polynomial identities modulo $D$ (step 1 of \texttt{prove\_recurrences.sage}):
-\begin{gather*}
-xD_x\,(1-3P)=-2\,\omega,\qquad D_\beta-D_\alpha=-y(1-3P)(\alpha-\beta),\\
-\bigl((1-P)(1+P^2)-4y(1+2P)\bigr)^2-4yP^2(1-3P)^2=y^2(1-3P)^2(\alpha^2-4)(\beta^2-4),\\
-(P-2)(P^2-P+2-16y)=y(1-3P)(\alpha-\beta)^2 .
-\end{gather*}
-The last two give $v^2=F(P,y)$. Along $D=0$ we have $d\xi/\xi=d\alpha/(\xi-\xi^{-1})$ and $dP=x\,d\alpha\,(D_\beta-D_\alpha)/D_\beta$, so by the first two
+Expanding \eqref{eq:D} in terms of $P$, $y$ and $\alpha\beta$ gives
+\[
+D=(1-P)(1+P^2)-4y(2-P)-y\,\alpha\beta\,(1-3P).
+\]
+Since $\partial P/\partial\alpha=\partial P/\partial\beta$, it follows that $D_\beta-D_\alpha=-y(1-3P)(\alpha-\beta)$. On $D=0$ we also have
+\begin{equation}\label{eq:ab}
+y(1-3P)\,\alpha\beta=(1-P)(1+P^2)-4y(2-P).
+\end{equation}
+Adding $4y(1-3P)$ to both sides gives $y(1-3P)(\alpha\beta+4)=(1-P)(1+P^2)-4y(1+2P)$. Now use $(\alpha^2-4)(\beta^2-4)=(\alpha\beta+4)^2-4(\alpha+\beta)^2$ and $y(\alpha-\beta)^2=P^2-4y\,\alpha\beta$ to get
+\begin{align*}
+y^2(1-3P)^2(\alpha^2-4)(\beta^2-4)&=\bigl((1-P)(1+P^2)-4y(1+2P)\bigr)^2-4yP^2(1-3P)^2,\\
+y(1-3P)(\alpha-\beta)^2&=(P-2)(P^2-P+2-16y).
+\end{align*}
+The product of these two, multiplied by $1-3P$, is $v^2=F(P,y)$. Finally, $x\,\partial/\partial x$ with $\alpha,\beta$ fixed multiplies each term of $D$ by its degree in $x$, where $P$ has degree $1$ and $y$ degree $2$, so
+\[
+xD_x=-P-16y+12yP+2P^2-3P^3-y\,\alpha\beta\,(2-9P).
+\]
+Multiplying by $1-3P$ and substituting \eqref{eq:ab} gives $xD_x(1-3P)=-2\omega$.
+
+Along $D=0$ we have $d\xi/\xi=d\alpha/(\xi-\xi^{-1})$ and $dP=x\,d\alpha\,(D_\beta-D_\alpha)/D_\beta$, so by the formulas for $xD_x$ and $D_\beta-D_\alpha$
 \[
 -\frac{xD_x}{D_\beta(\eta-\eta^{-1})}\,\frac{d\xi}{\xi}=\frac{xD_x\,x^2(1-3P)^2}{y(1-3P)}\,\frac{dP}{v}=-2\,\omega\,\frac{dP}v .
 \]
@@ -555,6 +568,8 @@ On these circles $1/\sqrt F$ has a uniformly convergent expansion in powers of $
 \end{proof}
 
 For $n=0$ each of the three residues, with the factor $2$, equals $1$, in agreement with $T(0)=3$.
+
+The curve has a geometric meaning. The curve $D=0$ in the $(\xi,\eta)$-torus is preserved by the group of order $8$ generated by $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$, which are symmetries of the walk. The function $P$ is invariant under this group, while $v$ changes sign under each of the three generators. So $P$ and $v$ are functions on the quotient of $D=0$ by the subgroup of order $4$ that fixes $v$, and $v^2=F(P,y)$ is an equation for this quotient. The differential form that computes $T(n)$ descends to it.
 
 \subsection{The differential equation}
 
@@ -618,7 +633,7 @@ Min.\ degree & 42 & 32 & 27 & 24 & 22 & 19\\
 \bottomrule
 \end{tabular}
 \end{center}
-That no smaller degree is possible for these orders is proven: the corresponding linear systems have only the zero solution modulo a prime, and a nonzero rational solution, scaled to coprime integers, would give a nonzero solution modulo every prime. The entries themselves are numerical, except for the three recurrences proven above. As a further check, the recurrences of order $9$ and $14$ hold exactly for all terms up to $n=500$ and, modulo a prime, for the directly counted terms up to $n=600$.
+That no smaller degree is possible for these orders is proven. A recurrence valid for all $n\ge0$ satisfies in particular the linear equations given by the terms $n\le600$; for smaller degrees these have only the zero solution modulo a prime, and a nonzero rational solution, scaled to coprime integers, would give a nonzero solution modulo every prime. The entries themselves are numerical, except for the three recurrences proven above. As a further check, the recurrences of order $9$ and $14$ hold exactly for all terms up to $n=500$ and, modulo a prime, for the directly counted terms up to $n=600$.
 
 \section{Further properties}\label{sec:further}
 
@@ -705,7 +720,7 @@ Since $B(n)^2/12$ has relative error about $2\,(3/4)^n$, it gives the leading di
 \section{Open problems}
 
 \begin{enumerate}[label=\arabic*.]
-\item \textbf{Explain the curve.} The generating function of $B(n)^2$ is a complete elliptic integral, and so, by Section~\ref{sec:W}, is that of $W(n)$. That of $T(n)$ comes from a curve of genus $4$. Is there a conceptual reason, and can the triple sum for $T(n)$ in Theorem~\ref{thm:sum} be reduced to a single or double sum?
+\item \textbf{A simpler sum for $T(n)$.} The generating function of $B(n)^2$ is a complete elliptic integral, and so, by Section~\ref{sec:W}, is that of $W(n)$. That of $T(n)$ comes from a curve of genus $4$. Can the triple sum for $T(n)$ in Theorem~\ref{thm:sum} be reduced to a single or double sum, or does the curve rule this out?
 \item \textbf{A stronger congruence.} For primes $p\ge5$, is $W(mp^r)\equiv W(mp^{r-1})\pmod{p^{2r}}$? This holds for $r=1$ whenever $mp\le500$, and for $r=2$ whenever $p\le19$ and $mp^2\le500$.
 \item \textbf{Divisibility.} Does Theorem~\ref{thm:density} extend to every prime $p\ge5$, with case (b) exactly when no $W(r)$ with $r<p$ is divisible by $p$? The next such primes are $37$, $47$, $53$ and $59$.
 \item \textbf{Other dice.} The same questions can be asked for other polyhedra that roll on a lattice, and for a cube on other quotients of the square lattice.

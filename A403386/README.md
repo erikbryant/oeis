@@ -44,7 +44,7 @@ $$a(n)-\frac{1}{12}\binom{2n}{n}^2\sim\frac{12^n}{6\pi n}$$
 
 ## Open problem
 
-The paper gives $T(n)$ as a triple sum. Can it be reduced to a single or double sum, as $W(n)$ can, and is there a conceptual reason for the genus-4 curve? Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis/issues).
+The paper gives $T(n)$ as a triple sum. Can it be reduced to a single or double sum, as $W(n)$ can? Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis/issues).
 
 ## Files
 
