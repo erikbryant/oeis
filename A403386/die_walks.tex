@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, and a recurrence of order $3$. For the third, and for $a(n)$ itself, we state explicit recurrences as conjectures, supported by exact and modular computation. We also show that $a(n)=\binom{2n}{n}^2/12+O(12.8^n)$, so that $a(n)\sim 16^n/(12\pi n)$.
+A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, a recurrence of order $3$, and an interpretation as a count of closed walks of a chess king. We also prove that $a(n)=\binom{2n}{n}^2/12+12^n(1+o(1))/(6\pi n)$, which sharpens the asymptotic $a(n)\sim 16^n/(12\pi n)$ proved earlier in a preprint of Ratrat. The third sequence, and hence $a(n)$, is known on general grounds to satisfy a linear recurrence with polynomial coefficients. We state explicit recurrences for both as conjectures, supported by exact and modular computation, and prove lower bounds on the size of any telescoping proof.
 \end{abstract}
 
 \section{The problem}
@@ -51,8 +51,6 @@ This is not the identity matrix, so the die comes back twisted and the loop is n
 
 The other seven loops need no new calculation. A cyclic shift of a closed word (NESW $\to$ ESWN $\to$ SWNE $\to$ WNES) changes the net rotation $g$ to $R\,g\,R^{-1}$, where $R$ is the roll moved from the front to the back of the word, and this is the identity only if $g$ is. The inverse of a closed walk is its reverse with every step flipped; its net rotation is $g^{-1}$, which again is the identity only if $g$ is. The inverse of NESW is ENWS, which is a cyclic shift of NWSE. Hence all eight loops, the four cyclic shifts of NESW and the four of NWSE, leave the die twisted.
 
-\paragraph{Side note: the twist is always $120^\circ$.} The matrix above has trace $0$ and determinant $1$, so its rotation angle $\phi$ satisfies $1+2\cos\phi=0$, giving $\phi=120^\circ$. It fixes the vector $(-1,-1,1)$, so it is a $120^\circ$ rotation about a body diagonal (a line through two opposite corners of the cube). Conjugation and inversion do not change the rotation angle, so by the argument above all eight loops give $120^\circ$ rotations. They were also checked individually by computer: each is a $120^\circ$ rotation about a diagonal of the form $(\pm1,\pm1,1)$.
-
 \bigskip
 
 Rotations about different axes do not commute, so a closed walk can leave the die twisted even though the lattice is flat. The rotation group of the cube is isomorphic to $S_4$: a rotation permutes the four body diagonals of the cube, and this gives a homomorphism from the $24$ rotations to $S_4$. It is injective, as follows. The vectors
@@ -69,7 +67,15 @@ a(n) & 1 & 4 & 28 & 232 & 2108 & 20464 & 210432 & 2286960 & 26242524
 \end{array}
 \]
 
-\paragraph{Related work.} The asymptotic statement $a(n)=\binom{2n}{n}^2/12+O(\lambda^n)$ for some unspecified $\lambda<16$ is proved in an unrefereed preprint of Ratrat~\cite{ratrat}, dated December 20, 2026, of which we learned only after completing our own proof. That preprint also uses the action of $S_4$ on the body diagonals and a Fourier decomposition; it does not give an exact formula or recurrences. More generally, $a(n)$ counts words of length $2n$ that represent the identity in a subgroup of the virtually abelian group $\Z^2\times S_4$, and Bishop~\cite{bishop} shows that the generating function of such a sequence is always the diagonal of a rational function, hence D-finite. This guarantees that $a(n)$ satisfies some linear recurrence with polynomial coefficients, but does not provide one. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by the vertices under deterministic or random rolling~\cite{hegyvari,moorepach}. We are not aware of earlier work that counts the closed walks considered here exactly.
+\paragraph{Relation to the preprint of Ratrat.} The asymptotic statement $a(n)=\binom{2n}{n}^2/12+O(\lambda^n)$ for some unspecified $\lambda<16$, and with it $a(n)\sim16^n/(12\pi n)$, first appeared in an unrefereed preprint of Ratrat~\cite{ratrat}, dated December 20, 2026. Ratrat describes it there as a conjecture from the OEIS entry. We learned of it only after completing our own proof of the asymptotic statement; the sharper form in Proposition~\ref{prop:asym} was obtained afterwards. The two papers share their starting point: the action of $S_4$ on the body diagonals, the restriction to $A_4$ after an even number of steps, Fourier averaging over the torus with values in the group algebra of $S_4$, and the observation that the trivial representation contributes $\binom{2n}{n}^2/12$. From there they differ. Ratrat bounds everything outside the trivial part at once, by a spectral-gap and compactness argument, which gives no value for $\lambda$. We split that part into irreducible representations and evaluate each one. The following are, to our knowledge, new here:
+\begin{itemize}
+\item the exact formula for $a(n)$ in terms of $B(n)^2$, $W(n)$ and $T(n)$ (Theorem~\ref{thm:formula});
+\item the closed forms, generating function and recurrence for $W(n)$ as a component of $a(n)$, and its identification with a count of king walks (Section~\ref{sec:W}); through that identification they are closely related to known results on king walks;
+\item the exact maximum of the eigenvalues belonging to $T(n)$, and the second-order term of $a(n)$ (Proposition~\ref{prop:asym});
+\item the conjectured recurrences for $T(n)$ and $a(n)$, and the bounds on their size (Sections~\ref{sec:T}--\ref{sec:telescope}).
+\end{itemize}
+
+\paragraph{Other related work.} More generally, $a(n)$ counts words of length $2n$ that represent the identity in a subgroup of the virtually abelian group $\Z^2\times S_4$, and Bishop~\cite{bishop} shows that the generating function of such a sequence is always the diagonal of a rational function, hence D-finite. This guarantees that $a(n)$ satisfies some linear recurrence with polynomial coefficients, but does not provide one. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by the vertices under deterministic or random rolling~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics. Gardner popularized puzzles in which a cube is rolled over a board~\cite{gardner}, and Buchin et al.~\cite{buchin} study their computational complexity. Such puzzles ask for a particular path, usually with labels to match or with each cell visited at most once, rather than for the number of all closed walks. In probability, the die is an example of a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; results of this kind concern leading asymptotics, not exact counts. A search of this literature turned up no earlier exact count of the closed walks considered here, in which squares may be revisited freely.
 
 \section{Summary of results}
 
@@ -83,12 +89,13 @@ Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^
 \midrule
 1 & $a(n)=\bigl(B(n)^2+2W(n)+3T(n)\bigr)/12$ & Theorem~\ref{thm:formula}\\
 2 & $W(n)=\sum_k\binom nk 3^{n-k}c_k^2$, $c_k$ the central trinomial coefficients & Proposition~\ref{prop:trinomial}\\
-3 & $W(n)=\sum_m \binom{2m}{m}^2\binom{m}{n-m}(-3)^{n-m}$; g.f.\ $1/\AGM\bigl(1,\sqrt{(1-4x)(1-12x)}\bigr)$ & Theorem~\ref{thm:Wsum}\\
-4 & Order-3 recurrence for $W(n)$ & Theorem~\ref{thm:Wrec}\\
-5 & $T(n)$ as a torus average of power sums of the roots of an explicit cubic & Section~\ref{sec:contributions}\\
-6 & Order-9 recurrence for $T(n)$ & Conjecture~\ref{conj:T}\\
-7 & Order-14 recurrence for $a(n)$ & Conjecture~\ref{conj:a}\\
-8 & $a(n)\sim 16^n/(12\pi n)$ & Proposition~\ref{prop:asym}; see also~\cite{ratrat}\\
+3 & $W(n)$ counts closed $n$-step king walks with four kinds of rest & Proposition~\ref{prop:king}\\
+4 & $W(n)=\sum_m \binom{2m}{m}^2\binom{m}{n-m}(-3)^{n-m}$; g.f.\ $1/\AGM\bigl(1,\sqrt{(1-4x)(1-12x)}\bigr)$ & Theorem~\ref{thm:Wsum}\\
+5 & Order-3 recurrence for $W(n)$ & Theorem~\ref{thm:Wrec}\\
+6 & $T(n)$ as a torus average of power sums of the roots of an explicit cubic & Section~\ref{sec:contributions}\\
+7 & Order-9 recurrence for $T(n)$ & Conjecture~\ref{conj:T}\\
+8 & Order-14 recurrence for $a(n)$ & Conjecture~\ref{conj:a}\\
+9 & $a(n)=B(n)^2/12+12^n(1+o(1))/(6\pi n)$ & Proposition~\ref{prop:asym}; leading term also in~\cite{ratrat}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -99,7 +106,7 @@ Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^
 
 The $24$ rotations of the cube form the group $S_4$. Rolling east or west is a $90^\circ$ rotation about the world $y$-axis, and rolling north or south is a $90^\circ$ rotation about the world $x$-axis. These two generate all $24$ rotations.
 
-A walk on the lattice with the die's orientation attached is a walk on $\Z^2\times S_4$. A $2n$-step walk is a word $w=s_1s_2\cdots s_{2n}$ in the four letters $E,W,N,S$. It ends on the starting square exactly when it has as many $E$ as $W$ steps and as many $N$ as $S$ steps, and it ends in the starting orientation exactly when the product of its rolls, $g_w=R_{s_{2n}}\cdots R_{s_1}\in S_4$, is the identity $e$. We detect these conditions with two orthogonality relations. The \emph{position} depends only on how many times each letter occurs, and is detected by a Fourier average. The \emph{orientation} depends also on the order of the letters, which is recorded by the product of the roll matrices, and is detected by a character identity.
+A walk on the lattice with the die's orientation attached is a walk on $\Z^2\times S_4$. A $2n$-step walk is a word $w=s_1s_2\cdots s_{2n}$ in the four letters $E,W,N,S$. It ends on the starting square exactly when it has as many $E$ as $W$ steps and as many $N$ as $S$ steps, and it ends in the starting orientation exactly when the product of its rolls, $g_w=R_{s_{2n}}\cdots R_{s_1}\in S_4$, is the identity $e$. We detect these conditions with two orthogonality relations. The \emph{position} depends only on how many times each letter occurs, and is detected by a Fourier average. The \emph{orientation} depends also on the order of the letters, which is recorded by the product of the roll matrices, and is detected by a character identity. Both are standard tools: this is Fourier inversion on $\Z^2\times S_4$, a common method for random walks on groups; see Diaconis~\cite{diaconis} for finite groups and Woess~\cite{woess} for infinite ones. The same setup is used in~\cite{ratrat}. What is specific to this paper is the explicit evaluation in Section~\ref{sec:contributions}. We include the details to keep the paper self-contained.
 
 \paragraph{Position: averaging over the Fourier variables.} We begin with one direction only, east--west. Give each east step the weight $e^{i\theta}$, each west step the weight $e^{-i\theta}$, and each north or south step the weight $1$, and let the weight of a walk be the product of the weights of its steps. Multiplying the weights adds the exponents, so a walk with net eastward displacement $k=\#E-\#W$ has weight $e^{ik\theta}$. Averaging this weight over all angles $\theta$ gives
 \[
@@ -117,7 +124,7 @@ denote its average over both angles. For the Fourier weight of a walk, this aver
 \end{equation}
 So $\E_{\theta,\varphi}$ of the Fourier weight is $1$ for the closed walks and $0$ for all others.
 
-\paragraph{Orientation: the character identity.} For a finite group $G$ with irreducible representations $\rho$ (over $\mathbb C$) and characters $\chi_\rho=\tr\rho$, the character of the regular representation is $|G|$ at the identity $e$ and $0$ elsewhere, and it decomposes as $\sum_\rho(\dim\rho)\,\chi_\rho$. Hence
+\paragraph{Orientation: the character identity.} For a finite group $G$ with irreducible representations $\rho$ (over $\mathbb C$) and characters $\chi_\rho=\tr\rho$, the character of the regular representation is $|G|$ at the identity $e$ and $0$ elsewhere, and it decomposes as $\sum_\rho(\dim\rho)\,\chi_\rho$ \cite[Section~2.4]{serre}. Hence
 \begin{equation}\label{eq:orientation}
 \frac1{|G|}\sum_\rho(\dim\rho)\,\tr\rho(g)=\begin{cases}1&g=e,\\0&\text{otherwise,}\end{cases}\qquad(g\in G).
 \end{equation}
@@ -181,10 +188,11 @@ a(n)=\frac{B(n)^2+2\,W(n)+3\,T(n)}{12},\qquad B(n)=\binom{2n}{n}.
 Insert the contributions $2B(n)^2$, $4W(n)$ and $6T(n)$ into \eqref{eq:character} and divide by $24$.
 \end{proof}
 
-\paragraph{A direct check by counting.} Once $W(n)$ and $T(n)$ are described in terms of walks, the formula can also be seen without \eqref{eq:orientation}. For a closed $2n$-step walk with net rotation $g$, let $f$ be the number of coordinate axes that $g$ maps to themselves, in either direction. By \eqref{eq:position} and the expansion of $M_\rho^{\,2n}$ in Section~\ref{sec:setup}, $\E\,\tr(M_\rho^{2n})$ is the sum of $\tr\rho(g)$ over all closed $2n$-step walks. For the rotation representation this sum is $T(n)$. For the $2$-dimensional representation it is $2W(n)$, and there $\tr\rho(g)=f-1$, because the permutation representation of $S_4$ on the three axes has trace $f$ and is the sum of the trivial and the $2$-dimensional representations. Hence $B(n)^2+2W(n)+3T(n)$ is the sum over all closed $2n$-step walks of
+\paragraph{The formula walk by walk.} It is instructive to write out what \eqref{eq:orientation} says for each closed walk. This is not a second proof, but the same identity in concrete terms; it also gives $W(n)$ and $T(n)$ a meaning in terms of walks. For a closed $2n$-step walk with net rotation $g$, let $f$ be the number of coordinate axes that $g$ maps to themselves, in either direction. By \eqref{eq:position} and the expansion of $M_\rho^{\,2n}$ in Section~\ref{sec:setup}, $\E\,\tr(M_\rho^{2n})$ is the sum of $\tr\rho(g)$ over all closed $2n$-step walks. For the rotation representation this sum is $T(n)$. For the $2$-dimensional representation it is $2W(n)$, and there $\tr\rho(g)=f-1$, because the permutation representation of $S_4$ on the three axes has trace $f$ and is the sum of the trivial and the $2$-dimensional representations. Hence $B(n)^2+2W(n)+3T(n)$ is the sum over all closed $2n$-step walks of
 \[
-1+(f-1)+3\tr g=f+3\tr g .
+1+(f-1)+3\tr g=f+3\tr g ,
 \]
+which is half of the sum $\sum_\rho(\dim\rho)\tr\rho(g)$ in \eqref{eq:orientation}, since $g$ is even and so the two representations in each pair of equal dimension $1$ or $3$ have the same trace.
 After an even number of rolls, $g$ is one of the $12$ rotations in $A_4$, which are of three types:
 \begin{center}
 \small
@@ -198,7 +206,7 @@ $120^\circ$ rotation about a body diagonal & $8$ & $0$ & $0$ & $0$\\
 \bottomrule
 \end{tabular}
 \end{center}
-So each walk that restores the die contributes $12$ and every other closed walk contributes $0$, and the sum is $12\,a(n)$.
+So each walk that restores the die contributes $12=|G|/2$ and every other closed walk contributes $0$, as \eqref{eq:orientation} requires, and the sum is $12\,a(n)$.
 
 The first values of the components are
 \[
@@ -212,41 +220,47 @@ As a check, $a(2)=(36+2\cdot24+3\cdot 84)/12=336/12=28$.
 
 \subsection{Verification}
 
-We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$. The program and the $102$ exact terms accompany this paper (\texttt{generate\_terms.py} and \texttt{terms.txt}). (The value $a(19)=105641233665373000000$ looks rounded but is exact.)
+We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$. The program and the $102$ exact terms accompany this paper (\texttt{generate\_terms.py} and \texttt{terms.txt}).
 
 \subsection{Asymptotics}
 
 \begin{proposition}\label{prop:asym}
-$a(n)\sim \dfrac{16^n}{12\pi n}$. More precisely, $W(n)\le 12^n$ and $0\le T(n)\le 3\cdot(12.8)^n$.
+Let $\gamma=(1+\sqrt5)/2$. Then $0\le W(n)\le 12^n$ and $0\le T(n)\le 3\,(4\gamma^2)^n$, where $4\gamma^2=6+2\sqrt5\approx10.472$ is the exact maximum over the torus of the largest eigenvalue of $M^2$. Moreover $W(n)\sim 12^n/(\pi n)$, and therefore
+\[
+a(n)=\frac{B(n)^2}{12}+\frac{12^n}{6\pi n}\,(1+o(1)),\qquad a(n)\sim\frac{16^n}{12\pi n}.
+\]
 \end{proposition}
 \begin{proof}
-By Stirling's formula, $B(n)^2\sim 16^n/(\pi n)$, so it suffices to show that $W(n)$ and $T(n)$ are $o(16^n/n)$.
-
-\emph{The term $W(n)$.} It is the average of $F^n$ with $F=4(\cth^2+\cph^2-\cth\cph)$. Since $\cth^2+\cph^2-\cth\cph\le \tfrac32(\cth^2+\cph^2)\le 3$ for $|\cth|,|\cph|\le1$, we have $0\le F\le 12$ and so $W(n)\le 12^n$.
-
-\emph{The term $T(n)$.} The matrix $H=\tfrac12M$ of Section~\ref{sec:contributions} is Hermitian, so its eigenvalues $\mu_1,\mu_2,\mu_3$ are real, and the eigenvalues of $M^2$ are $4\mu_i^2\ge0$. Two traces are available:
+\emph{The term $W(n)$.} It is the average of $F^n$ with $F=4(\cth^2+\cph^2-\cth\cph)$. Since $0\le\cth^2+\cph^2-\cth\cph\le \tfrac32(\cth^2+\cph^2)\le 3$, we have $0\le F\le 12$ and so $0\le W(n)\le 12^n$. The value $12$ is attained only at $(\theta,\varphi)=(0,\pi)$ and $(\pi,0)$. Near each of these points $F=12-6(u^2+v^2)+\cdots$, where $u,v$ are the deviations of the two angles, so Laplace's method gives
 \[
-\sum_i\mu_i=\tr H=\cth+\cph=:\sigma,\qquad
-\sum_i\mu_i^2=\tr H^2=\sum_{j,k}|H_{jk}|^2=\cth^2+\cph^2+2\sin^2\theta+2\sin^2\varphi=4-q,
+W(n)\sim 2\cdot\frac{12^n}{4\pi^2}\int_{\R^2}e^{-n(u^2+v^2)/2}\,du\,dv=\frac{12^n}{\pi n}.
 \]
-with $q=\cth^2+\cph^2\ge \sigma^2/2$. Take any eigenvalue, say $\mu=\mu_1$. By Cauchy--Schwarz, $\mu_2^2+\mu_3^2\ge(\mu_2+\mu_3)^2/2=(\sigma-\mu)^2/2$. Hence
-\[
-\mu^2+\tfrac12(\sigma-\mu)^2\le 4-q\le 4-\tfrac{\sigma^2}2,
-\quad\text{that is,}\quad
-\tfrac32\mu^2-\sigma\mu+\sigma^2\le4 .
-\]
-The left side is minimized over $\sigma$ at $\sigma=\mu/2$, where it equals $\tfrac54\mu^2$. Therefore $\mu^2\le \tfrac{16}5$, and $12.8=4\cdot\tfrac{16}5$ is a uniform upper bound for the eigenvalues of $M^2$: it holds at every point $(\theta,\varphi)$ of the torus. Since $T(n)$ is the average of the sum of the $n$-th powers of these three eigenvalues, $0\le T(n)\le 3\cdot(12.8)^n$.
 
-Hence $W(n)+T(n)=O(12.8^n)=o(16^n/n)$, and $a(n)=B(n)^2/12\,(1+o(1))$.
+\emph{The term $T(n)$.} The matrix $H=\tfrac12M$ of Section~\ref{sec:contributions} is Hermitian, so its eigenvalues $\mu$ are real and the eigenvalues of $M^2$ are $4\mu^2\ge0$. We show that $|\mu|\le\gamma$. Let $v$ be a unit eigenvector and put $X=|v_1|^2$, $Y=|v_2|^2$, $Z=|v_3|^2$, so that $X+Y+Z=1$. Bounding each entry of $\mu=v^*Hv$ and then applying Cauchy--Schwarz to the terms in $\theta$ and to those in $\varphi$,
+\begin{align*}
+|\mu|&\le\bigl(Y|\cos\theta|+2\sqrt{XZ}\,|\sin\theta|\bigr)+\bigl(X|\cos\varphi|+2\sqrt{YZ}\,|\sin\varphi|\bigr)\\
+&\le\sqrt{Y^2+4XZ}+\sqrt{X^2+4YZ}.
+\end{align*}
+The last expression is symmetric in $X$ and $Y$, so we may assume $X\le Y$. By the inequality $(p+q)^2\le(1+s)p^2+(1+\tfrac1s)q^2$ with $s=2/\gamma=\sqrt5-1$,
+\[
+\mu^2\le\sqrt5\,(Y^2+4XZ)+\bigl(1+\tfrac\gamma2\bigr)(X^2+4YZ).
+\]
+Expanding and using $X+Y+Z=1$, one checks that $\gamma^2=\gamma^2(X+Y+Z)^2$ exceeds the right side by
+\[
+\Bigl(\gamma Z-\frac{Y}{\gamma}-\frac{3X}{\gamma^2}\Bigr)^2+X\Bigl[\Bigl(\frac\gamma2-\frac9{\gamma^4}\Bigr)X+\Bigl(2\gamma^2-\frac6{\gamma^3}\Bigr)Y\Bigr].
+\]
+The two coefficients in the square bracket are approximately $-0.504$ and $3.820$, so the bracket is nonnegative for $0\le X\le Y$. Hence $\mu^2\le\gamma^2$. Equality occurs at $(\theta,\varphi)=(0,\pi/2)$, where the characteristic polynomial of $H$ is $\mu(\mu^2-\mu-1)$. So $4\gamma^2$ is the exact maximum of the eigenvalues of $M^2$. Since $T(n)$ is the average of the sum of the $n$-th powers of the three eigenvalues, $0\le T(n)\le3\,(4\gamma^2)^n$.
+
+\emph{Conclusion.} Since $4\gamma^2<12$, we have $T(n)=o(12^n/n)$, and Theorem~\ref{thm:formula} gives the first formula for $a(n)$. By Stirling's formula, $B(n)^2\sim16^n/(\pi n)$, which gives the second.
 \end{proof}
 
-Since $W(n),T(n)\ge0$, the proof gives the explicit bound
+The proof also gives the explicit bound
 \[
-0\le a(n)-\frac{B(n)^2}{12}=\frac{2W(n)+3T(n)}{12}\le\frac{11}{12}\,(12.8)^n .
+0\le a(n)-\frac{B(n)^2}{12}=\frac{2W(n)+3T(n)}{12}\le\frac{11}{12}\,12^n .
 \]
-The asymptotic statement itself, with an unspecified exponential rate $\lambda<16$ in place of $12.8$, is also proved in~\cite{ratrat}.
+The weaker statement $a(n)=B(n)^2/12+O(\lambda^n)$, with an unspecified $\lambda<16$, was proved earlier in~\cite{ratrat}.
 
-The uniform upper bound $12.8$ is probably not sharp: a numerical scan of the torus (on a $401\times401$ grid) gives a largest eigenvalue of $M^2$ of about $10.47$. This is a numerical observation, not a proven maximum, and the proof above does not use it. The asymptotic statement is as expected: about one closed walk in twelve restores the die, with $12$ reachable orientations. The measured ratio at $n=30$ agrees with the asymptotic to about $1\%$.
+The leading term is as expected: about one closed walk in twelve restores the die, with $12$ reachable orientations. The measured ratio at $n=30$ agrees with the asymptotic $16^n/(12\pi n)$ to about $1\%$.
 
 \section{The 2-dimensional component \texorpdfstring{$W(n)$}{W(n)}}\label{sec:W}
 
@@ -275,6 +289,22 @@ W(n)=\sum_{k=0}^n\binom nk 3^{n-k}c_k^2 .
 \end{proposition}
 
 This was also checked numerically for $n<80$ against the original double sum.
+
+\subsection{A lattice-walk interpretation}\label{sec:king}
+
+Although $W(n)$ was defined as a character sum with terms of both signs, it counts walks on a lattice.
+
+\begin{proposition}\label{prop:king}
+$W(n)$ is the number of closed $n$-step walks on $\Z^2$ in which each step is either one of the eight moves of a chess king or one of four distinguishable ways of standing still. Equivalently, if $K(n)$ is the number of closed $n$-step king walks (OEIS A094061~\cite{a094061}), then
+\[
+W(n)=\sum_{k=0}^n\binom nk4^{n-k}K(k).
+\]
+\end{proposition}
+\begin{proof}
+Shifting both underlying angles by $\pi$ replaces $(X,Y)$ by $(-X,-Y)$ and does not change averages, so by \eqref{eq:F} $W(n)$ is the average of $(4+X+Y+XY)^n$. With $X=\zeta+\zeta^{-1}$ and $Y=\omega+\omega^{-1}$, the expression $X+Y+XY$ is the sum of the eight monomials $\zeta^i\omega^j$ with $i,j\in\{-1,0,1\}$, not both $0$, and the average is the constant term. This is the first claim, and expanding in powers of $4$ gives the second.
+\end{proof}
+
+So $w(x)=\sum_nW(n)x^n$ is, up to the substitution $w(x)=\frac1{1-4x}\,\mathcal K\bigl(\frac x{1-4x}\bigr)$ with $\mathcal K(x)=\sum_nK(n)x^n$, the lattice Green's function of the square lattice with nearest and next-nearest neighbor steps. Elliptic integrals are typical of such functions in two dimensions; see Guttmann~\cite{guttmann}. We derive $w(x)$ directly in the next subsection.
 
 \subsection{Elliptic integral and AGM}
 
@@ -354,7 +384,7 @@ $W(0),W(1),W(2)=1,4,24$ and, for $n\ge0$,
 \end{align*}
 \end{theorem}
 
-Its \emph{limiting} characteristic polynomial, obtained from the highest-degree terms in $n$ of the coefficients, is $x^3-19x^2+96x-144=(x-12)(x-4)(x-3)$. It factors completely, and its roots give the exponential growth rates $12$, $4$ and $3$, with $12$ the dominant one, as expected for $W(n)$. The same result was obtained independently by the telescoping program of Section~\ref{sec:telescope}.
+Its \emph{limiting} characteristic polynomial, obtained from the highest-degree terms in $n$ of the coefficients, is $x^3-19x^2+96x-144=(x-12)(x-4)(x-3)$. It factors completely, and its roots give the exponential growth rates $12$, $4$ and $3$, with $12$ the dominant one, as expected for $W(n)$.
 
 \section{The 3-dimensional component \texorpdfstring{$T(n)$}{T(n)}}\label{sec:T}
 
@@ -370,7 +400,11 @@ a polynomial in $\cos\theta$ and $\cos\varphi$. By Newton's identities, $\sum_{n
 \[
 \sum_{n\ge0}T(n)x^n=\E\!\left[\frac{3-2E_1x+E_2x^2}{Q(x)}\right],
 \]
-an average of a rational function over the torus. Write $z=e^{i\theta}$ and $w=e^{i\varphi}$ (Laurent variables on the unit circle; they are unrelated to the hypergeometric variable and generating function of Section~\ref{sec:W}, and Section~\ref{sec:telescope} treats them in detail). Since the torus average of $z^kw^l$ is $1$ for $k=l=0$ and $0$ otherwise, the average of a Laurent polynomial in $z,w$ is its constant term, and so the average above is the constant term $\CT_{z,w}$ of a rational function of $x,z,w$.
+an average of a rational function over the torus. Write
+\[
+\xi=e^{i\theta},\qquad \eta=e^{i\varphi}.
+\]
+By \eqref{eq:position}, the torus average of $\xi^k\eta^l$ is $1$ for $k=l=0$ and $0$ otherwise. So the average of a Laurent polynomial $h$ in $\xi,\eta$ is its constant term, the coefficient of $\xi^0\eta^0$, which we write $\CT_{\xi,\eta}h$. Expanding in powers of $x$, the average above is therefore the constant term of a rational function of $x,\xi,\eta$.
 
 \begin{theorem}[Lipshitz~\cite{lipshitz}; Stanley~\cite{stanley80}]
 The constant term (equivalently, after a standard substitution, the diagonal) of a rational function of several variables is a D-finite power series: it satisfies a linear differential equation with polynomial coefficients. The coefficient sequence of a D-finite power series is P-recursive: it satisfies a linear recurrence with polynomial coefficients.
@@ -386,11 +420,11 @@ This was checked against a direct symbolic determinant. The two polynomials are 
 \[
 -\frac{D'(x)}{D(x)}=\sum_{m\ge1}\tr(M^m)\,x^{m-1},
 \]
-averaging $-D'/D$ gives the generating function $\sum_{m\ge1}t_mx^{m-1}$ of the traces $t_m=\E[\tr(M^m)]$, where $t_{2n}=T(n)$ and the odd $t_m$ vanish. Indeed, the translation $(\theta,\varphi)\mapsto(\theta+\pi,\varphi+\pi)$ changes $M$ to $-M$ and leaves the torus average unchanged, so $t_m=(-1)^mt_m$. (In terms of walks: a walk with an odd number of steps cannot end on its starting square.) The telescoping program of Section~\ref{sec:telescope} uses $D$ (it is the ``$Q$'' of that section, with $N_0=-D'$), because $D$ has $x$-degree $3$ and a smaller Newton polygon than $Q(x^2)$.
+averaging $-D'/D$ gives the generating function $\sum_{m\ge1}t_mx^{m-1}$ of the traces $t_m=\E[\tr(M^m)]$, where $t_{2n}=T(n)$ and the odd $t_m$ vanish. Indeed, the translation $(\theta,\varphi)\mapsto(\theta+\pi,\varphi+\pi)$ changes $M$ to $-M$ and leaves the torus average unchanged, so $t_m=(-1)^mt_m$. (In terms of walks: a walk with an odd number of steps cannot end on its starting square.) The telescoping setup of Section~\ref{sec:telescope} uses $D$ (it is the ``$Q$'' of that section, with $N_0=-D'$), because $D$ has $x$-degree $3$ and a smaller Newton polygon than $Q(x^2)$.
 
-Two generating functions are therefore in play, and the telescoping calculation works with the first. Let
+Two generating functions are therefore in play, and telescoping applies to the first. Let
 \[
-H(x)=\sum_{m\ge1}t_mx^{m-1}=\CT_{z,w}\!\left[-\frac{D_x}{D}\right]
+H(x)=\sum_{m\ge1}t_mx^{m-1}=\CT_{\xi,\eta}\!\left[-\frac{D_x}{D}\right]
 \quad\text{and}\quad
 G_T(x)=\sum_{n\ge0}T(n)x^n .
 \]
@@ -420,7 +454,7 @@ We computed $T(n)$ modulo a prime from exact walk counts for $n$ up to $600$ and
 \[
 \sum_{i=0}^{r}p_i(n)\,T(n+i)=0\qquad\text{for all }n\ge0 .
 \]
-The $(r+1)(d+1)$ coefficients of the $p_i$ are the unknowns, and each value of $n$ gives one linear equation. We used more equations than unknowns (at least $15$ more), so that a nonzero solution is unlikely to arise by chance. For each order $r$, the \emph{smallest polynomial degree} below is the smallest $d$ for which a nonzero solution exists; for $d$ one smaller the system has only the zero solution. The same convention is used in Section~\ref{sec:a}. A nonzero solution is evidence for a recurrence, not a proof; how much evidence is explained below. The smallest polynomial degree found for each order is:
+The $(r+1)(d+1)$ coefficients of the $p_i$ are the unknowns, and each value of $n$ gives one linear equation. For the tables here and in Section~\ref{sec:a} we used all terms $n\le600$, which gives at least $30$ more equations than unknowns in every case, so that a nonzero solution is unlikely to arise by chance. (The fits used to reconstruct integer coefficients, described below, used fewer terms and had $12$ more equations than unknowns.) For each order $r$, the \emph{smallest polynomial degree} below is the smallest $d$ for which a nonzero solution exists; for $d$ one smaller the system has only the zero solution. The same convention is used in Section~\ref{sec:a}. A nonzero solution is evidence for a recurrence, not a proof; how much evidence is explained below. The smallest polynomial degree found for each order is:
 \begin{center}
 \small
 \begin{tabular}{@{}l*{11}{r}@{}}
@@ -431,18 +465,18 @@ Min.\ degree & 30 & 19 & 15 & 13 & 12 & 11 & 11 & 10 & 10 & 9 & 9\\
 \end{tabular}
 \end{center}
 
-The order-9, degree-15 recurrence was reconstructed over the integers from $68$ primes; its coefficients have up to $281$ digits. It holds exactly, as an identity between integers, on every window of the terms $n\le500$ and, modulo a prime, on every window of the terms $n\le600$ of the independent walk count. The evidence has three layers, which should be kept apart:
+At order $9$ and degree $15$ the solution space has dimension $2$, so the recurrence of this shape is not unique; we fix one solution. It was reconstructed over the integers from $68$ primes; its coefficients have up to $281$ digits. It holds exactly, as an identity between integers, on every window of the terms $n\le500$ and, modulo a prime, on every window of the terms $n\le600$ of the independent walk count. The evidence has three layers, which should be kept apart:
 \begin{itemize}
-\item \textbf{Fit.} A recurrence is fitted using only a subset of the available terms. The order-9 recurrence for $T(n)$ was fitted to the terms $n\le180$ (modulo each of $68$ primes), and the integer coefficients were then reconstructed by the Chinese remainder theorem and rational reconstruction.
+\item \textbf{Fit.} A recurrence is fitted using only a subset of the available terms. The order-9 recurrence for $T(n)$ was fitted to the terms $n\le180$ (modulo each of $68$ primes), which gives $172$ equations for $160$ unknowns, and the integer coefficients were then reconstructed by the Chinese remainder theorem and rational reconstruction.
 \item \textbf{Check.} It is then tested against terms that were not used in the fit: all terms up to $n=600$ of the direct die-walk count, modulo a prime that was not among the $68$ used for the fit. It was also tested in exact integer arithmetic on the terms $T(0),\dots,T(500)$, computed from the cubic of Section~\ref{sec:contributions}. The terms with $n>180$ lie outside the fitting window, so on these the exact test is independent evidence as well.
 \item \textbf{Limits.} Agreement on finitely many terms is not a proof that the recurrence holds for all $n$. For $500<n\le600$ the evidence is weaker still, since agreement modulo $p$ shows only that the integer residual of each window is divisible by $p$. An accidental fit is extremely unlikely, but the result remains numerical evidence, which is why we state these recurrences as conjectures.
 \end{itemize}
 
 \begin{conjecture}\label{conj:T}
-$T(n)$ satisfies a linear recurrence of order $9$ with polynomial coefficients of degree $15$ (listed in the file \texttt{die\_walk\_recurrences.txt}).
+$T(n)$ satisfies a linear recurrence of order $9$ with polynomial coefficients of degree $15$ (listed in the file \texttt{recurrence\_T.txt}).
 \end{conjecture}
 
-The slow decrease of the minimal degree suggests that the true minimal differential operator has an order of roughly $6$ to $8$ with a large degree, so a short recurrence for $T(n)$ alone is not to be expected.
+The table also bears on the generating function. A recurrence whose coefficients have degree $d$ in $n$ corresponds to a differential equation of order $d$ for $\sum_nT(n)x^n$ whose right side is a polynomial in $x$, and the order of the recurrence becomes the degree of the equation in $x$. Degree $8$ first occurs at recurrence order $29$. No recurrence of degree at most $7$ exists for any order up to $53$. This suggests, but does not prove, that the minimal equation of this kind has order $8$ and a large degree in $x$, so a short recurrence for $T(n)$ alone is not to be expected. The two negative statements (no degree $8$ below order $29$, no degree $7$ up to order $53$) are proven: the corresponding linear systems have only the zero solution modulo a prime, and a nonzero rational solution, scaled to coprime integers, would give a nonzero solution modulo every prime.
 
 \section{A recurrence for \texorpdfstring{$a(n)$}{a(n)}}\label{sec:a}
 
@@ -457,45 +491,36 @@ Min.\ degree & 42 & 32 & 27 & 24 & 22 & 19\\
 \end{tabular}
 \end{center}
 
-The order-14, degree-27 recurrence was reconstructed over the integers from $336$ primes; its coefficients have up to $1{,}373$ digits (file \texttt{die\_walk\_recurrences.txt}). It holds exactly, as an identity between integers, on every window of the terms $n\le500$ and, modulo a prime, on every window of the terms $n\le600$ of the walk count. The same three layers apply as in Section~\ref{sec:fitted}, with one caveat that affects what is independent. The existence of an order-14, degree-27 solution was first found by fitting the \emph{directly counted} terms modulo a prime. To reconstruct the integer coefficients, however, $336$ primes were needed, and a direct count for each prime was too costly. Those fits therefore used the terms $n\le445$ generated from the proven recurrence for $W(n)$ together with the \emph{conjectured} recurrence for $T(n)$. The reconstructed recurrence was then checked against the direct die-walk counts up to $n=600$ modulo a fresh prime ($10^9+7$) that was not used in the fit. The exact check uses the terms $a(0),\dots,a(500)$ computed from Theorem~\ref{thm:formula}. Neither check relies on the recurrence for $T(n)$, and both extend beyond the fitting window $n\le445$. As before, agreement on finitely many terms is not a proof.
+At order $14$ and degree $27$ the solution space has dimension $3$, and again we fix one solution. It was reconstructed over the integers from $336$ primes; its coefficients have up to $1{,}373$ digits (file \texttt{recurrence\_a.txt}). It holds exactly, as an identity between integers, on every window of the terms $n\le500$ and, modulo a prime, on every window of the terms $n\le600$ of the walk count. The same three layers apply as in Section~\ref{sec:fitted}, with one caveat that affects what is independent. The existence of an order-14, degree-27 solution was first found by fitting the \emph{directly counted} terms modulo a prime. To reconstruct the integer coefficients, however, $336$ primes were needed, and a direct count for each prime was too costly. Those fits therefore used the terms $n\le445$ generated from the proven recurrence for $W(n)$ together with the \emph{conjectured} recurrence for $T(n)$, which gives $432$ equations for $420$ unknowns. The reconstructed recurrence was then checked against the direct die-walk counts up to $n=600$ modulo a fresh prime ($10^9+7$) that was not used in the fit. The exact check uses the terms $a(0),\dots,a(500)$ computed from Theorem~\ref{thm:formula}. Neither check relies on the recurrence for $T(n)$, and both extend beyond the fitting window $n\le445$. As before, agreement on finitely many terms is not a proof.
 
-A second route constructs a candidate recurrence by taking the least common left multiple of the recurrences for $B(n)^2$, $W(n)$, and the \emph{conjectured} recurrence for $T(n)$. The resulting operator is computed exactly, but its validity for $a(n)$ remains conditional on the unproven recurrence for $T(n)$. This gave an operator of order $13$ and degree $94$, which passed the same checks on $80$ terms. The script \texttt{recurrence\_a.sage} does this, but it depends on the \texttt{ore\_algebra} package.
+A second route constructs a candidate recurrence by taking the least common left multiple of the recurrences for $B(n)^2$, $W(n)$, and the \emph{conjectured} recurrence for $T(n)$. The resulting operator is computed exactly, but its validity for $a(n)$ remains conditional on the unproven recurrence for $T(n)$. This gave an operator of order $13$ and degree $94$, which holds exactly on every window of the terms $a(0),\dots,a(150)$, counted directly. The script \texttt{combine\_recurrences.sage} does this; it needs SageMath with the \texttt{ore\_algebra} package.
 
 \begin{conjecture}\label{conj:a}
-$a(n)$ satisfies a linear recurrence of order $14$ with polynomial coefficients of degree $27$ (listed in the file \texttt{die\_walk\_recurrences.txt}).
+$a(n)$ satisfies a linear recurrence of order $14$ with polynomial coefficients of degree $27$ (listed in the file \texttt{recurrence\_a.txt}).
 \end{conjecture}
 
-Because the recurrence for $T(n)$ is unproven, both recurrences for $a(n)$ remain conjectures. Once $T(n)$'s recurrence is proven, the one for $a(n)$ follows by exact algebra.
+Because the recurrence for $T(n)$ is unproven, both recurrences for $a(n)$ remain conjectures.
+
+\paragraph{What a proof for $T(n)$ would give.} Suppose some explicit recurrence for $T(n)$ is proven, not necessarily the one in Conjecture~\ref{conj:T}. Combining it with the recurrences for $B(n)^2$ and $W(n)$ gives a proven recurrence for $a(n)$, but in general not the one in Conjecture~\ref{conj:a}. That one needs a further, finite step. Let $P$ be the order-14 operator and put $v(n)=(Pa)(n)$. By closure properties, $v$ satisfies a linear recurrence with polynomial coefficients that can be computed from the proven one for $a(n)$. If $v(n)=0$ for enough initial $n$, namely as many as the order of that recurrence and far enough to pass every nonnegative integer zero of its leading coefficient, then $v\equiv0$ and Conjecture~\ref{conj:a} is proven. The same argument, applied to $T(n)$, would prove Conjecture~\ref{conj:T} from any other proven recurrence for $T(n)$.
 
 \section{Towards a proof of the recurrence for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:telescope}
 
 \subsection{Creative telescoping}
 
-\paragraph{From the torus average to a constant term.} Put
+\paragraph{Constant terms.} We use the variables $\xi=e^{i\theta}$, $\eta=e^{i\varphi}$ and the constant-term notation $\CT_{\xi,\eta}$ of Section~\ref{sec:dfinite}. All the quantities of Sections~\ref{sec:formula}--\ref{sec:T} are Laurent polynomials in $\xi,\eta$:
 \[
-z=e^{i\theta},\qquad w=e^{i\varphi}.
+2\cos\theta=\xi+\xi^{-1},\quad 2\cos\varphi=\eta+\eta^{-1},\quad 4\sin^2\theta=2-\xi^2-\xi^{-2},\quad 4\sin^2\varphi=2-\eta^2-\eta^{-2}.
 \]
-(These $z,w$ are two Laurent variables on the unit circle; they are unrelated to the hypergeometric variable $z=16x(1-3x)$ and the generating function $w(x)$ of Section~\ref{sec:W}, which are not used in this section.) For integers $k,l$ we have $\E_{\theta,\varphi}\bigl[z^kw^l\bigr]=\frac1{4\pi^2}\int_0^{2\pi}\!\!\int_0^{2\pi}e^{ik\theta+il\varphi}\,d\theta\,d\varphi$, which is $1$ if $k=l=0$ and $0$ otherwise. Hence for any Laurent polynomial $h(z,w)$,
-\[
-\E_{\theta,\varphi}\,h(e^{i\theta},e^{i\varphi})=\CT_{z,w}\,h,
-\]
-the constant term of $h$, that is, the coefficient of $z^0w^0$. This is the same orthogonality relation as in Section~\ref{sec:setup}, now stated for Laurent monomials. All the quantities of Sections~\ref{sec:formula}--\ref{sec:T} are Laurent polynomials in $z,w$:
-\[
-2\cos\theta=z+z^{-1},\quad 2\cos\varphi=w+w^{-1},\quad 4\sin^2\theta=2-z^2-z^{-2},\quad 4\sin^2\varphi=2-w^2-w^{-2}.
-\]
-In particular $D(x)=\det(I-xM)$ is a polynomial in $x$ whose coefficients are Laurent polynomials in $z,w$, and, expanding $-D_x/D$ as a power series in $x$ (each coefficient is again a Laurent polynomial in $z,w$),
-\[
-\sum_{m\ge1}t_mx^{m-1}=\CT_{z,w}\!\left[-\frac{D_x}{D}\right].
-\]
-Likewise $W(n)$ is $\CT_{z,w}\bigl[(4(\cth^2+\cph^2-\cth\cph))^n\bigr]$ with $\cth=\tfrac12(z+z^{-1})$ and $\cph=\tfrac12(w+w^{-1})$. So the torus averages of this paper are constant terms of rational functions in $x,z,w$, and creative telescoping applies to them.
+In particular $D(x)=\det(I-xM)$ is a polynomial in $x$ with constant term $1$ whose other coefficients are Laurent polynomials in $\xi,\eta$. So $-D_x/D$ expands as a power series in $x$ with Laurent-polynomial coefficients, and its constant term is the series $H(x)$ of Section~\ref{sec:dfinite}.
+Likewise $W(n)$ is $\CT_{\xi,\eta}\bigl[(4(\cth^2+\cph^2-\cth\cph))^n\bigr]$ with $\cth=\tfrac12(\xi+\xi^{-1})$ and $\cph=\tfrac12(\eta+\eta^{-1})$. So the torus averages of this paper are constant terms of rational functions in $x,\xi,\eta$, and creative telescoping applies to them.
 
 The standard tool is creative telescoping. For a constant term $\CT[N_0/Q]$ (for the full trace sequence $t_m$, whose even-indexed terms give $T(n)$, we take $Q=D$ and $N_0=-D'$), one looks (writing $Q$ in this section for the denominator in question, not for the polynomial of Section~\ref{sec:T}) for a differential operator $L=\sum_k q_k(x)\,\partial_x^k$ and Laurent polynomials $A,B$ with
 \[
-L\!\left(\frac{N_0}{Q}\right)=z\partial_z\!\left(\frac{A}{Q^r}\right)+w\partial_w\!\left(\frac{B}{Q^r}\right).
+L\!\left(\frac{N_0}{Q}\right)=\xi\partial_\xi\!\left(\frac{A}{Q^r}\right)+\eta\partial_\eta\!\left(\frac{B}{Q^r}\right).
 \]
-Constant-term extraction kills the right side, because $z\partial_z$ multiplies each monomial $z^kw^l$ by $k$, so the constant term of $z\partial_z h$ is $0\cdot[z^0w^0]h=0$ for every Laurent polynomial $h$ (and likewise for $w\partial_w$). The certificate involves $A/Q^r$ and $B/Q^r$, which are rational functions rather than Laurent polynomials, so the justification needs one more step. Since $Q$ is a polynomial in $x$ with constant term $1$ whose other coefficients are Laurent polynomials in $z,w$, each $1/Q^{r}$ expands as a formal power series in $x$ whose coefficients are Laurent polynomials in $z,w$. Hence every term of the identity is a formal power series in $x$ with Laurent-polynomial coefficients. The operators $z\partial_z$, $w\partial_w$ and the constant-term map act coefficientwise in $x$, so the argument above applies to each coefficient of $x^n$ separately. Hence $L$ annihilates the generating function. Clearing denominators turns this into a polynomial identity. The exponents are as follows. Since $\partial_x^k(N_0/Q)=P_k/Q^{k+1}$, the left side is $\sum_k q_kP_k/Q^{k+1}$. On the right, $z\partial_z(A/Q^r)=(Q\,zA_z-r\,A\,zQ_z)/Q^{r+1}$, and likewise for $B$. So both sides have denominator $Q^{r+1}$, and multiplying by $Q^{r+1}$ (not $Q^r$) gives, for $k\le r$,
+Constant-term extraction kills the right side, because $\xi\partial_\xi$ multiplies each monomial $\xi^k\eta^l$ by $k$, so the constant term of $\xi\partial_\xi h$ is $0\cdot[\xi^0\eta^0]h=0$ for every Laurent polynomial $h$ (and likewise for $\eta\partial_\eta$). The certificate involves $A/Q^r$ and $B/Q^r$, which are rational functions rather than Laurent polynomials, so the justification needs one more step. Since $Q$ is a polynomial in $x$ with constant term $1$ whose other coefficients are Laurent polynomials in $\xi,\eta$, each $1/Q^{r}$ expands as a formal power series in $x$ whose coefficients are Laurent polynomials in $\xi,\eta$. Hence every term of the identity is a formal power series in $x$ with Laurent-polynomial coefficients. The operators $\xi\partial_\xi$, $\eta\partial_\eta$ and the constant-term map act coefficientwise in $x$, so the argument above applies to each coefficient of $x^n$ separately. Hence $L$ annihilates the generating function. Clearing denominators turns this into a polynomial identity. The exponents are as follows. Since $\partial_x^k(N_0/Q)=P_k/Q^{k+1}$, the left side is $\sum_k q_kP_k/Q^{k+1}$. On the right, $\xi\partial_\xi(A/Q^r)=(Q\,\xi A_\xi-r\,A\,\xi Q_\xi)/Q^{r+1}$, and likewise for $B$. So both sides have denominator $Q^{r+1}$, and multiplying by $Q^{r+1}$ (not $Q^r$) gives, for $k\le r$,
 \[
-\sum_k q_k\,P_k\,Q^{r-k}=Q\,(zA_z+wB_w)-r\,(A\,zQ_z+B\,wQ_w),
+\sum_k q_k\,P_k\,Q^{r-k}=Q\,(\xi A_\xi+\eta B_\eta)-r\,(A\,\xi Q_\xi+B\,\eta Q_\eta),
 \]
 with $P_0=N_0$ and $P_{k+1}=\partial_xP_k\cdot Q-(k+1)P_kQ_x$. This identity can be solved by linear algebra and then verified exactly.
 
@@ -505,33 +530,34 @@ P=\sum_{i\ge0}x^i\,p_i(\vartheta),
 \]
 where the $p_i$ are polynomials with constant coefficients. Now split $P=P_0+P_1$ into the terms with $i$ even and those with $i$ odd. Since $\vartheta x^m=m\,x^m$, the operator $\vartheta$ preserves the parity of a power series. (The operator $d/dx$ reverses it, which is why we pass to $\vartheta$ before splitting.) The series $u=G_T(x^2)-3$ is even, so $P_0u$ is even and $P_1u$ is odd; they sum to $0$, so both vanish. At least one of $P_0,P_1$ is nonzero; take it, and if it is $P_1$, divide it on the left by $x$. The result contains only even powers of $x$, so we can substitute $y=x^2$, $\vartheta=2y\,d/dy$. This gives a nonzero linear differential operator $\widetilde P$ with polynomial coefficients in $y$ and $\widetilde P(G_T(y)-3)=0$. Hence $\widetilde P\,G_T=\widetilde P(3)$ is a polynomial in $y$, and applying $d/dy$ often enough removes it and leaves a homogeneous equation for $G_T$. This is the closure of D-finite series under even sections and algebraic substitutions. Coefficient extraction then yields a recurrence for $T(n)$.
 
-\subsection{Implementation}
+\subsection{What a computation would need}
 
-The program \texttt{telescope.py} solves this linear system modulo several primes, lifts the solution to the rationals, and then checks the identity exactly over the integers. The exact check is what constitutes a proof.
+We have not carried out this computation for $T(n)$. This section records what we know about its size.
 
-\paragraph{Test case.} For $W(n)$ the program finds a differential equation with an exactly verified certificate. The operator is $-\tfrac14$ times that of \eqref{eq:ode}, which gives an independent confirmation of the results of Section~\ref{sec:Wrec}.
+\paragraph{Symmetry reduction.} The polynomial $Q$ is unchanged by $\xi\mapsto 1/\xi$, $\eta\mapsto 1/\eta$ and $\xi\leftrightarrow \eta$. Averaging over this group of order $8$, we may take $A$ odd in $\xi$ and even in $\eta$, and $B(\xi,\eta)=A(\eta,\xi)$. This makes the linear system several times smaller.
 
-\paragraph{Symmetry reduction.} The polynomial $Q$ is unchanged by $z\mapsto 1/z$, $w\mapsto 1/w$ and $z\leftrightarrow w$. Averaging over this group of order $8$, we may take $A$ odd in $z$ and even in $w$, and $B(z,w)=A(w,z)$. For $W(n)$ this reduces the system from $1{,}476$ to $198$ unknowns and yields the same operator.
+\paragraph{Trivial solutions.} A nonzero solution of the linear system need not prove anything, because the operator $L$ in it can be zero. Such trivial solutions always exist: for any Laurent polynomial $C$, the choice
+\[
+\frac{A}{Q^r}=\eta\partial_\eta\!\left(\frac{C}{Q^{r-1}}\right),\qquad \frac{B}{Q^r}=-\xi\partial_\xi\!\left(\frac{C}{Q^{r-1}}\right)
+\]
+makes the right side of the telescoping identity vanish, since $\xi\partial_\xi$ and $\eta\partial_\eta$ commute. (If $C$ is odd in $\xi$, odd in $\eta$ and changes sign under $\xi\leftrightarrow \eta$, this choice also respects the symmetry reduction.) Only a solution with $L\ne0$ is useful.
 
-\paragraph{The system for $T(n)$.} The order and degrees of the operator for $T(n)$ are not known in advance. With $x$-degree $30$ for the operator and $35$ for the certificate, the symmetry-reduced systems have the following sizes:
+\paragraph{Lower bounds on the size.} An operator $L\ne0$ found by telescoping would annihilate $H(x)=\sum_{m\ge1}t_mx^{m-1}$. Whether such an $L$ exists for a given order and $x$-degree can be tested without any certificate, from the coefficients $t_m$ alone: each coefficient of $LH$ gives one linear equation for the coefficients of the $q_k$. If this system has only the zero solution modulo a prime, then no such operator exists. In this way we find that any nonzero operator annihilating $H$ whose order is at most the first entry below must have $x$-degree at least the second:
 \begin{center}
 \small
-\begin{tabular}{@{}rrr@{}}
+\begin{tabular}{@{}l*{5}{r}@{}}
 \toprule
-Operator order & Unknowns & Equations\\
-\midrule
-6 & 12,529 & 10,966\\
-7 & 16,880 & 14,653\\
-8 & 21,879 & 18,970\\
+Operator order & 8 & 9 & 10 & 11 & 12\\
+$x$-degree at least & 91 & 71 & 46 & 37 & 33\\
 \bottomrule
 \end{tabular}
 \end{center}
-We have not completed this computation, so Conjecture~\ref{conj:T} remains open. Specialized software may make it feasible: since the generating function is a constant term of a rational function, it is a period of a rational integral, and Lairez's algorithm~\cite{lairez}, implemented in his \texttt{Periods} package for Magma, computes differential equations for such periods. Koutschan's \texttt{HolonomicFunctions} package~\cite{koutschan} for Mathematica is an alternative.
+For orders $9$ to $12$ the computed terms admit a solution at exactly the degree shown; for order $8$ we tested only up to degree $90$ and found none. Any telescoping computation must therefore be at least this large, and Conjecture~\ref{conj:T} remains open. Specialized software may make it feasible, but we have not tried it: since the generating function is a constant term of a rational function, it is a period of a rational integral, and Lairez's algorithm~\cite{lairez}, implemented in his \texttt{Periods} package for Magma, computes differential equations for such periods. Koutschan's \texttt{HolonomicFunctions} package~\cite{koutschan} for Mathematica is an alternative.
 
 \section{Open problems}
 
 \begin{enumerate}[label=\arabic*.]
-\item \textbf{Prove the recurrence for $T(n)$}, and with it those for $a(n)$. A computer-algebra computation of the kind in Section~\ref{sec:telescope} is the route.
+\item \textbf{Prove the recurrence for $T(n)$}, and with it those for $a(n)$ (see the end of Section~\ref{sec:a}). A computer-algebra computation of the kind in Section~\ref{sec:telescope}, with orders and degrees at least as large as the bounds given there, is the natural route.
 \item \textbf{Find a closed form for $T(n)$}, as $W(n)$ turned out to have one. No structure like the factorization of $W$ into independent elliptic variables has been found for the cubic.
 \end{enumerate}
 
@@ -540,11 +566,11 @@ We have not completed this computation, so Conjecture~\ref{conj:T} remains open.
 The following files accompany this paper:
 \begin{itemize}
 \raggedright
-\item \texttt{die\_walk\_recurrences.txt}: the order-9 recurrence for $T(n)$, the order-14 recurrence for $a(n)$, and the order-3 recurrence for $W(n)$.
+\item \texttt{recurrence\_T.txt} and \texttt{recurrence\_a.txt}: the recurrences of Conjectures~\ref{conj:T} and~\ref{conj:a}, as written by \texttt{fit\_recurrences.py}. In each file, line $i+1$ lists the integer coefficients of $p_i(n)$, constant term first, for $i=0,1,\dots$, where $\sum_ip_i(n)\,s(n+i)=0$ and $s$ is $T$ or $a$.
 \item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming.
 \item \texttt{terms.txt}: the exact values of $a(n)$ for $0\le n\le101$.
-\item \texttt{telescope.py}: the creative-telescoping program (self-test: \texttt{python3 telescope.py W}).
-\item \texttt{recurrence\_a.sage}: the exact combination of recurrences into one for $a(n)$ (requires \texttt{ore\_algebra}).
+\item \texttt{fit\_recurrences.py}: the fits behind Conjectures~\ref{conj:T} and~\ref{conj:a}: the tables of minimal degrees, the reconstruction of integer coefficients, the exact checks for $n\le500$, the checks against a direct walk count for $n\le600$, and the bounds on orders and degrees in Sections~\ref{sec:fitted} and~\ref{sec:telescope} (requires \texttt{numpy}).
+\item \texttt{combine\_recurrences.sage}: the exact combination of the recurrences for $B(n)^2$, $W(n)$ and $T(n)$ into one of order $13$ for $a(n)$, conditional on Conjecture~\ref{conj:T}. It reads \texttt{recurrence\_T.txt} (requires SageMath and \texttt{ore\_algebra}).
 \end{itemize}
 
 \section*{Acknowledgments}
@@ -555,17 +581,25 @@ Claude, an AI system developed by Anthropic, proposed the specific problem studi
 \raggedright
 \bibitem{baes} A.~Baes, E.~D.~Demaine, M.~L.~Demaine, E.~Hartung, S.~Langerman, J.~O'Rourke, R.~Uehara, Y.~Uno and A.~Williams, Rolling polyhedra on tessellations, in \emph{11th International Conference on Fun with Algorithms (FUN 2022)}, LIPIcs \textbf{226} (2022), 6:1--6:16.
 \bibitem{bishop} A.~Bishop, On groups whose cogrowth series is the diagonal of a rational series, \emph{Internat.\ J.~Algebra Comput.} \textbf{34} (2024), no.~8; arXiv:2301.07589.
+\bibitem{buchin} K.~Buchin, M.~Buchin, E.~D.~Demaine, M.~L.~Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian, On rolling cube puzzles, in \emph{Proc.\ 19th Canadian Conference on Computational Geometry (CCCG 2007)}, Ottawa, 2007, 141--144.
 \bibitem{byrd} P.~F.~Byrd and M.~D.~Friedman, \emph{Handbook of Elliptic Integrals for Engineers and Scientists}, 2nd ed., Springer, 1971.
+\bibitem{diaconis} P.~Diaconis, \emph{Group Representations in Probability and Statistics}, IMS Lecture Notes--Monograph Series \textbf{11}, Institute of Mathematical Statistics, Hayward, CA, 1988.
+\bibitem{gardner} M.~Gardner, Mathematical games, \emph{Scientific American} \textbf{232} (1975), no.~3, 112--116; see also \emph{Time Travel and Other Mathematical Bewilderments}, W.~H.~Freeman, 1988, Chapter~9.
+\bibitem{guttmann} A.~J.~Guttmann, Lattice Green's functions in all dimensions, \emph{J.~Phys.~A} \textbf{43} (2010), 305205.
 \bibitem{hegyvari} N.~Hegyv\'ari, On deterministic and random rolling of polyhedra, \emph{Int.\ Electron.\ J.~Geom.} \textbf{9} (2016), no.~1, 85--88.
 \bibitem{koutschan} C.~Koutschan, \emph{HolonomicFunctions (User's Guide)}, Technical Report 10-01, RISC Report Series, Johannes Kepler University, Linz, Austria, 2010.
+\bibitem{kramli} A.~Kr\'amli and D.~Sz\'asz, Random walks with internal degrees of freedom. I. Local limit theorems, \emph{Z.~Wahrsch.\ Verw.\ Gebiete} \textbf{63} (1983), 85--95.
 \bibitem{lairez} P.~Lairez, Computing periods of rational integrals, \emph{Math.\ Comp.} \textbf{85} (2016), 1719--1752.
 \bibitem{lipshitz} L.~Lipshitz, The diagonal of a D-finite power series is D-finite, \emph{J.~Algebra} \textbf{113} (1988), 373--378.
 \bibitem{moorepach} K.~Moore and J.~Pach, On traces of randomly rolling polytopes, arXiv:2608.05721, 2026.
 \bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A403386, \url{https://oeis.org/A403386}.
+\bibitem{a094061} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A094061, \url{https://oeis.org/A094061}.
 \bibitem{a168597} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A168597, \url{https://oeis.org/A168597}.
 \bibitem{ratrat} Ratrat, \emph{Equidistribution of cube orientations along closed square-lattice walks}, version 1.0.0, preprint, December 20, 2026, \url{https://github.com/RatmmmhSquishyRat/a403386-cube-walks}.
+\bibitem{serre} J.-P.~Serre, \emph{Linear Representations of Finite Groups}, Graduate Texts in Mathematics \textbf{42}, Springer, 1977.
 \bibitem{stanley80} R.~P.~Stanley, Differentiably finite power series, \emph{European J.~Combin.} \textbf{1} (1980), 175--188.
 \bibitem{stanley99} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~2, Cambridge University Press, 1999.
+\bibitem{woess} W.~Woess, \emph{Random Walks on Infinite Graphs and Groups}, Cambridge Tracts in Mathematics \textbf{138}, Cambridge University Press, 2000.
 \end{thebibliography}
 
 \end{document}
