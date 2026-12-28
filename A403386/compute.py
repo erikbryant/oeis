@@ -5,7 +5,7 @@
   python3 compute.py mod N P       a(N) mod P, prime 5 <= P < 50, N as large as you like
   python3 compute.py sum N P       a(0) + ... + a(N) mod P, same limits
   python3 compute.py digits N [K]  number of digits and first K digits of a(N)
-  python3 compute.py test          check everything against exact values
+  python3 compute.py test          check everything against exact values (a few minutes)
 
 Example: python3 compute.py mod 10**18 7
 
@@ -193,7 +193,9 @@ def leading(n, k=20):
 
 # Digit patterns of 2n (lowest digit first) that force T(n) = 0 mod p.
 KILL = {5: (1, 2, 2, 3, 2, 3), 7: (1, 2, 3, 3), 11: (1, 5, 7, 5), 13: (1, 3, 7, 2, 5),
-        17: (1, 13, 0, 1), 19: (0, 1, 2, 13, 9), 23: (0, 1, 2, 5, 20, 19)}
+        17: (1, 13, 0, 1), 19: (0, 1, 2, 13, 9), 23: (0, 1, 2, 5, 20, 19),
+        29: (1, 2, 13), 31: (1, 19, 12, 21), 37: (1, 9, 14, 21), 41: (1, 32, 0, 15),
+        43: (1, 40, 39, 33), 47: (1, 3, 36, 17)}
 
 
 def kills(p, word):
