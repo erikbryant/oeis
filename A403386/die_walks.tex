@@ -243,7 +243,7 @@ As a check, $a(2)=(36+2\cdot24+3\cdot 84)/12=336/12=28$.
 
 \subsection{Verification}
 
-We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$. The exact count is done by \texttt{generate\_terms.py}, whose $102$ values are listed in \texttt{terms.txt}; the count modulo a prime is part of \texttt{fit\_recurrences.py}.
+A program that counts the die's walks directly (\texttt{generate\_terms.py}) agrees with Theorem~\ref{thm:formula} for every $n\le101$; the values are in \texttt{terms.txt}.
 
 \subsection{Asymptotics}
 
@@ -739,7 +739,7 @@ The following files accompany this paper. They are available at \url{https://git
 \item \texttt{prove\_recurrences.sage}: the exact computations in the proofs of Theorems~\ref{thm:residue}--\ref{thm:arec} and~\ref{thm:simple} (requires SageMath).
 \item \texttt{ode\_T.txt}: the polynomials of Theorem~\ref{thm:ode}. Line $i+1$ lists the coefficients of $L_i(y)$, constant term first.
 \item \texttt{recurrence\_T7.txt}, \texttt{recurrence\_T.txt}, \texttt{recurrence\_a.txt}: the recurrences of Theorems~\ref{thm:Trec} and~\ref{thm:arec}. Line $i+1$ lists the integer coefficients of $p_i(n)$, constant term first, where $\sum_ip_i(n)\,s(n+i)=0$ and $s$ is $T$ or $a$.
-\item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming.
+\item \texttt{generate\_terms.py}: a direct count of $a(n)$.
 \item \texttt{terms.txt}: the exact values of $a(n)$ for $0\le n\le101$.
 \item \texttt{compute.py}: exact values of $a(n)$, values and partial sums modulo a prime, and leading digits, with tests (requires \texttt{numpy} and \texttt{mpmath}).
 \item \texttt{fit\_recurrences.py}: the numerical search that found the recurrences, the tables of Section~\ref{sec:fitted}, and the checks up to $n=600$ (requires \texttt{numpy}).
