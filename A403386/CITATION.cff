@@ -25,7 +25,7 @@ preferred-citation:
       given-names: Erik
   year: 2026
   month: 12
-  version: "1.0.0"
+  version: "0.1.0"
   notes: "Preprint"
   url: "https://github.com/erikbryant/oeis/tree/main/A403386"
   license: CC-BY-4.0
