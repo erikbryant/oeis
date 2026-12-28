@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, a recurrence of order $3$, and an interpretation as a count of closed walks of a chess king. We also prove that, as $n\to\infty$, $a(n)$ is approximated by $\binom{2n}{n}^2/12$ with an error asymptotic to $12^n/(6\pi n)$. For the third we give an explicit triple sum, reduce the generating function to residues on a curve of genus $4$, and derive a differential equation of order $8$. From this we prove explicit linear recurrences with polynomial coefficients for the third sequence and for $a(n)$, of orders $7$ and $14$. Finally, we prove the supercongruence $W(mp^r)\equiv W(mp^{r-1})\pmod{p^{2r}}$ for all primes $p\ge5$, and show that for each prime $5\le p<170$ the multiples of $p$ among the $a(n)$ have density $0$ or $1$, with a simple criterion deciding which.
+A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, a recurrence of order $3$, and an interpretation as a count of closed walks of a chess king. We also prove that, as $n\to\infty$, $a(n)$ is approximated by $\binom{2n}{n}^2/12$ with an error asymptotic to $12^n/(6\pi n)$. For the third we give an explicit triple sum, reduce the generating function to residues on a curve of genus $4$, and derive a differential equation of order $8$. From this we prove explicit linear recurrences with polynomial coefficients for the third sequence and for $a(n)$, of orders $7$ and $14$. Finally, we prove the supercongruence $W(mp^r)\equiv W(mp^{r-1})\pmod{p^{2r}}$ for all primes $p\ge5$, and show that for each prime $5\le p<420$ the multiples of $p$ among the $a(n)$ have density $0$ or $1$, with a simple criterion deciding which. Using Cartier operators on the curve of genus $4$, we reduce this density statement for any prime $p\ge7$ to the divisibility by $p$ of a single term of one explicit sequence.
 \end{abstract}
 
 \section{The problem}
@@ -102,7 +102,8 @@ Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^
 9 & $a(n)-B(n)^2/12\sim 12^n/(6\pi n)$ as $n\to\infty$ & Proposition~\ref{prop:asym}; leading term also in~\cite{ratrat}\\
 10 & Return of the die with probability $1$; congruences and $a(n)$ modulo $p$ from digits; the genus-$4$ curve does not split & Section~\ref{sec:further}\\
 11 & $W(mp^r)\equiv W(mp^{r-1})\pmod{p^{2r}}$ for primes $p\ge5$ & Theorem~\ref{thm:super}\\
-12 & For each prime $5\le p<170$, $p\mid a(n)$ for almost all $n$ or for almost no $n$ & Theorem~\ref{thm:density}\\
+12 & Cartier operators on the digits of $n$: $T(n)\bmod p$ through a $4$-dimensional space on which high digits act with rank $1$ & Theorems~\ref{thm:cartier}, \ref{thm:reduction}\\
+13 & For each prime $5\le p<420$, $p\mid a(n)$ for almost all $n$ or for almost no $n$ & Theorem~\ref{thm:density}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -760,15 +761,124 @@ a(10^{18})\equiv13{,}211{,}380\pmod{5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23}.
 \]
 Replacing $D$ in the denominator by $(1-x^2)D$ gives the partial sums $a(0)+\dots+a(n)$ in the same way.
 
-\begin{theorem}\label{thm:density}
-Here ``almost all $n$'' means all $n$ outside a set of density $0$. For every prime $5\le p<170$, $a(n)\equiv W(n)/6\pmod p$ for almost all $n$. Consequently:
+\subsection{Cartier operators on the digits of \texorpdfstring{$n$}{n}}\label{sec:cartier}
+
+Theorem~\ref{thm:digits} works with the digits of $2n$ and with the two-variable rational function $1/D$. Working instead on the curve $v^2=F(P,y)$ of Section~\ref{sec:curve} gives a recursion in the digits of $n$ on a space of dimension $4$, the genus of the curve, together with an explicit description of how large digits act.
+
+For a polynomial $h(P,y)$ with rational coefficients put
+\[
+\mathcal V_n(h)=2\sum_{s\in\{1,i,-i\}}\operatorname*{Res}_{P=s}\;[y^n]\,\frac{h(P,y)}{\sqrt{F(P,y)}},
+\]
+with the branches of Theorem~\ref{thm:residue}, so that $T(n)=\mathcal V_n(\omega)$. A direct evaluation of the simple poles at $y=0$ gives
+\begin{equation}\label{eq:V0}
+\mathcal V_0(1),\ \mathcal V_0(P),\ \mathcal V_0(P^2),\ \mathcal V_0(P^3)=-\tfrac7{10},\ -\tfrac9{10},\ -\tfrac3{10},\ -\tfrac1{10},
+\end{equation}
+and $\mathcal V_0(h)=0$ if $y\mid h$. Let $p\ge7$ be prime. For $0\le r<p$ define a linear operator $\Gamma_r$ on $\mathbb F_p[P,y]$ by
+\[
+\Gamma_r(h)=\sum_{a,b\ge0}c_{pa+p-1,\,pb+r}\,P^ay^b,\qquad\text{where } h\,F^{(p-1)/2}\equiv\sum_{i,j}c_{i,j}P^iy^j\pmod p .
+\]
+Let $\mathcal P_3\subset\mathbb F_p[P,y]$ be the span of $1,P,P^2,P^3,y,yP$, the polynomials of weighted degree at most $3$ when $P$ has weight $1$ and $y$ weight $2$. Let $Q_1=(\tfrac13,\tfrac19)$ and $Q_2=(2,\tfrac14)$, and put
+\[
+\mathcal O=\{h\in\mathcal P_3:\ h(Q_1)=h(Q_2)=0\},\qquad e_*=(1-3P)(2-P).
+\]
+Both $\omega$ and $e_*$ lie in $\mathcal O$.
+
+\begin{theorem}\label{thm:cartier}
+Let $p\ge7$ be prime.
 \begin{enumerate}[label=(\alph*)]
-\item If $p$ divides $W(r)$ for some $0\le r<p$, then $p$ divides $a(n)$ for almost all $n$. Below $170$ this is the case for $p=7$, $13$, $17$, $19$, $23$, $29$, $31$, $41$, $43$, $61$, $67$, $73$, $83$, $89$, $97$, $101$, $113$, $131$, $137$, $139$, $157$, $163$ and $167$.
-\item Otherwise $p$ divides $a(n)$ for almost no $n$. Below $170$ this is the case for $p=5$, $11$, $37$, $47$, $53$, $59$, $71$, $79$, $103$, $107$, $109$, $127$, $149$ and $151$.
+\item If $h$ has $p$-integral coefficients, then $\mathcal V_n(h)$ is $p$-integral, its residue modulo $p$ depends only on $h$ modulo $p$, and for all $m\ge0$ and $0\le r<p$
+\[
+\mathcal V_{pm+r}(h)\equiv\mathcal V_m(\Gamma_rh)\pmod p .
+\]
+\item Every $\Gamma_r$ maps $\mathcal P_3$ into itself and $\mathcal O$ into itself, and $\dim\mathcal O=4$.
+\item If $(p+1)/2\le r<p$, then $\Gamma_r$ maps $\mathcal O$ into the line spanned by $e_*$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Almost all $n$ have a digit greater than $p/2$ in base $p$, and then $p\mid B(n)$. The polynomials that can be reached from $3D-xD_x$ by the operators $\Lambda_d$ are all invariant under the symmetries $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$ of $D$, and have bounded degree. The space they span is therefore small: its dimension is $4$ for $p=5$ and $5$ for every other prime below $170$. For each of these primes there is a word in the digits whose product of operators is $0$ on this space. For $p=7$, for example, $\Lambda_3^3=0$ there. For every $p\ge17$ below $170$ a word of length $3$ suffices. The words are found and checked by \texttt{divisibility.py}. The base-$p$ digits of $2n$ contain the word for almost all $n$, and then $p\mid T(n)$. So $a(n)\equiv W(n)/6$ for almost all $n$. In case (a) almost all $n$ contain the digit $r$ in base $p$, and then $p\mid W(n)$ by Proposition~\ref{prop:cong}(b); for example $W(4)=1624=7\cdot232$. In case (b) no $W(r)$ with $0\le r<p$ is divisible by $p$, so by the same proposition no $W(n)$ is.
+(a) Put $Q_0=(1-P)(1+P^2)$ and $g$ as in Section~\ref{sec:curve}. From the definition of $F$,
+\[
+F=g\,Q_0^2\Bigl(1-\frac{16y}{P^2-P+2}\Bigr)\Bigl(1-\frac{y\,k}{Q_0^2}\Bigr),\qquad k=8Q_0(1+2P)+4P^2(1-3P)^2-16y(1+2P)^2 .
+\]
+Write $P=s+t$ near each $s\in\{1,i,-i\}$. The numbers $g(s)$, $Q_0'(s)$ and $s^2-s+2$ are $4,-2,2$ for $s=1$ and have norms $100,8,2$ for $s=\pm i$, so they are units in $\Z_{(p)}[i]$, and so are the chosen values of $\sqrt{g(s)}$. The coefficients of $(1+z)^{\pm1/2}$ lie in $\Z[\tfrac12]$. Hence $\Psi=1/\sqrt F=\sum_k\Psi_ky^k$ with $\Psi_k\in t^{-2k-1}\Z_{(p)}[i][[t]]$, and every residue in $\mathcal V_n(h)$ lies in $\Z_{(p)}[i]$. Complex conjugation exchanges the branches at $i$ and $-i$, since $\sqrt{g(-i)}=\overline{\sqrt{g(i)}}$, so $\mathcal V_n(h)\in\mathbb Q\cap\Z_{(p)}[i]=\Z_{(p)}$. The dependence only on $h$ modulo $p$ follows by linearity.
+
+For the recursion, use the exact identity $1/\sqrt F=F^{(p-1)/2}\,\Psi^p$ and $\Psi^p\equiv\sum_k\Psi_k^py^{pk}$. With $A_b(P)=[y^{pb+r}]\bigl(hF^{(p-1)/2}\bigr)$,
+\[
+[y^{pm+r}]\frac h{\sqrt F}\equiv\sum_bA_b(P)\,\Psi_{m-b}^p\pmod p .
+\]
+Reduce modulo a prime $\mathfrak p$ of $\Z_{(p)}[i]$ above $p$, with residue field $k$. We use the following fact. If $A\in\mathbb F_p[P]$ and $f\in k((t))$, then $\operatorname{Res}_{t=0}A(s+t)f^p\,dt=\bigl(\operatorname{Res}_{t=0}A_{p-1}(s+t)f\,dt\bigr)^p$, where $A_{p-1}(P)=\sum_ac_{pa+p-1}P^a$ if $A=\sum c_jP^j$. Indeed, $A=\sum_{i<p}P^iA_i(P)^p$ with $A_i=\sum_ac_{pa+i}P^a$, because the coefficients lie in $\mathbb F_p$. The series $(A_if)^p$ contains only powers $t^{pj}$, and $P^i=(s+t)^i$ is a polynomial in $t$ of degree $i$. So for $i<p-1$ no term $t^{-1}$ arises, and for $i=p-1$ only the term $t^{p-1}$ of $(s+t)^{p-1}$, with coefficient $1$, contributes; it gives the $p$-th power of the coefficient of $t^{-1}$ in $A_{p-1}f$. Applying this with $A=A_b$ and $f=\Psi_{m-b}$, and noting that $\sum_b(A_b)_{p-1}\,y^b=\Gamma_rh$, we get
+\[
+\operatorname*{Res}_{P=s}[y^{pm+r}]\frac h{\sqrt F}\equiv\Bigl(\operatorname*{Res}_{P=s}[y^m]\frac{\Gamma_rh}{\sqrt F}\Bigr)^p\pmod{\mathfrak p}.
+\]
+Summing over $s$ and using $(\sum x_s)^p\equiv\sum x_s^p$ and $x^p\equiv x$ for $x\in\Z_{(p)}$ gives the claim modulo $\mathfrak p$, hence modulo $p$.
+
+(b) As a polynomial, $F$ has weighted degree $10$ and degree $3$ in $y$. If $h\in\mathcal P_3$, then $hF^{(p-1)/2}$ has weighted degree at most $5p-2$, so a monomial $P^{pa+p-1}y^{pb+r}$ in it has $p(a+2b)\le4p-1-2r$, hence $a+2b\le3$. So $\Gamma_r$ preserves $\mathcal P_3$.
+
+Expanding $F$ at $Q_1$ and $Q_2$ shows that it vanishes there to order $4$, with tangent cones
+\[
+-\tfrac{400}{243}\,u(u+3w)(u+48w)(2u+15w)\quad\text{and}\quad-200\,u(u-5w)(u-2w)(3u-16w)
+\]
+in local coordinates $(u,w)$. As $p\ge7$, the points $Q_j$ are defined over $\mathbb F_p$ and $F$ still vanishes to order at least $4$ there modulo $p$. Let $h\in\mathcal O$ and $A=y^{p-1-r}hF^{(p-1)/2}$, which vanishes at $Q_j$ to order at least $1+2(p-1)=2p-1$. By definition, $\Gamma_rh=\sum_{a,b}[P^{pa+p-1}y^{pb+p-1}]A\cdot P^ay^b$. For $(q_1,q_2)\in\mathbb F_p^2$, the value $(\Gamma_rh)(q_1,q_2)$ is the coefficient of $u^{p-1}w^{p-1}$ in $A(q_1+u,q_2+w)$. To see this, write $A=\sum_{i,j<p}P^iy^jA_{ij}(P,y)^p$ as before. Then $A_{ij}(q_1+u,q_2+w)^p=A_{ij}(q_1+u^p,q_2+w^p)$ is $A_{ij}(q_1,q_2)$ plus terms divisible by $u^p$ or $w^p$, while $(q_1+u)^i(q_2+w)^j$ has degree at most $p-1$ in each variable. So only $i=j=p-1$ contributes, with the value $A_{p-1,p-1}(q_1,q_2)=(\Gamma_rh)(q_1,q_2)$. At $Q_j$ the coefficient is $0$, as $2p-2<2p-1$. So $\Gamma_rh\in\mathcal O$.
+
+The two conditions defining $\mathcal O$ are independent modulo $p$, since on $1,P$ their determinant is $2-\tfrac13=\tfrac53$ and $p\ne5$. So $\dim\mathcal O=4$.
+
+(c) Let $h\in\mathcal O$. The $y$-degree of $hF^{(p-1)/2}$ is at most $1+\tfrac32(p-1)<p+r$, so only $b=0$ occurs in $\Gamma_rh$, and $a=3$ would need weighted degree $4p-1+2r>5p-2$. So $\Gamma_rh$ is a polynomial in $P$ of degree at most $2$ that vanishes at $P=\tfrac13$ and $P=2$, which are distinct as $p\ne5$. It is therefore a multiple of $e_*$.
+\end{proof}
+
+So in the digits of $n$, the residues $T(n)\bmod p$ are produced by a linear recursion on the $4$-dimensional space $\mathcal O$, for every prime $p\ge7$; the dimension is the genus of the curve. In the digits of $2n$, the space spanned by the polynomials that the operators $\Lambda_d$ of Theorem~\ref{thm:digits} reach from $3D-xD_x$ has dimension $5$ for every prime $7\le p<170$ (\texttt{divisibility.py}).
+
+The line spanned by $e_*$ leads to a second sequence. Define
+\[
+H(n)=\mathcal V_n(e_*),\qquad H(0),\dots,H(5)=4\cdot(1,6,44,356,3036,26736).
+\]
+
+\begin{proposition}\label{prop:H}
+In the notation of Section~\ref{sec:T},
+\[
+\sum_{n\ge0}H(n)\,x^{2n}=2\,\CT_{\xi,\eta}\frac{2-x(\alpha+\beta)}{D},
+\]
+\[
+H(n)=4\sum_{j+k+p+q=n}\binom{j+k}{j}\binom{j+2p}{2p}\binom{k+2q-1}{2q}S(j,q)\,S(k,p),
+\]
+where $j,k,p,q\ge0$ (here $p$ is a summation index) and the convention of Theorem~\ref{thm:sum} applies to the third binomial coefficient.
+\end{proposition}
+\begin{proof}
+In the proof of Theorem~\ref{thm:residue}, replace $3-xD_x/D$ by $N/D$ with $N=2-x(\alpha+\beta)=2-P$. As $\eta\to0$, $N/D\to0$, so again only the three poles $\eta_s$ contribute, with residues $N/\bigl(D_\beta(\eta_s-\eta_s^{-1})\bigr)$. The computation there shows that $\frac{d\xi}{\xi}\big/\bigl(D_\beta(\eta-\eta^{-1})\bigr)=-(1-3P)\,dP/v=(1-3P)\,dP/\sqrt F$. So the double integral equals $\sum_s\frac1{2\pi i}\oint e_*\,dP/\sqrt F=\tfrac12\sum_nH(n)y^n$. Terms with odd powers of $x$ vanish, because $D$ and $N$ are invariant under $(x,\xi,\eta)\mapsto(-x,-\xi,-\eta)$. This is the first formula.
+
+For the second, write $N=(1-x\alpha)+(1-x\beta)$ and $D=(1-x\alpha)(1-x\beta)(1-\sigma-\tau)$, as in the proof of Theorem~\ref{thm:sum}. Then
+\[
+\frac ND=\Bigl(\frac1{1-x\beta}+\frac1{1-x\alpha}\Bigr)\sum_{j,k}\binom{j+k}j\sigma^j\tau^k .
+\]
+In the first term, the factor $(1-x\beta)^{-j-1}(1-x\alpha)^{-k}$ contributes $\binom{j+2p}{2p}\binom{k+2q-1}{2q}$ to the coefficient of $\beta^{2p}\alpha^{2q}x^{2p+2q}$. Averaging as in the proof of Theorem~\ref{thm:sum} gives the sum. The second term gives the same sum after exchanging $(j,p)$ with $(k,q)$.
+\end{proof}
+
+\begin{theorem}\label{thm:reduction}
+Let $p\ge7$ be prime, and suppose that $p\mid H(m)$ for some $m\ge1$ whose leading digit in base $p$ is at least $(p+1)/2$. Let $m_0,\dots,m_k$ be the digits of $m$, lowest first. Then $p\mid T(n)$ for every $n$ whose base-$p$ digits contain, in consecutive positions from the lowest, $r,m_0,\dots,m_k$ for some $r\ge(p+1)/2$. In particular $p\mid T(n)$ for almost all $n$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:cartier}(a), $\mathcal V_m(h)\equiv\mathcal V_0(\Gamma_{m_k}\cdots\Gamma_{m_0}h)$. By parts (b) and (c), $\Gamma_{m_k}\cdots\Gamma_{m_0}e_*=c\,e_*$ for some $c\in\mathbb F_p$, so $H(m)\equiv c\,H(0)=4c$, and $c=0$. Now write $n=n'+rp^i+mp^{i+1}+n''p^{i+k+2}$ with $0\le n'<p^i$. Then
+\[
+T(n)=\mathcal V_n(\omega)\equiv\mathcal V_{n''}\bigl(\Gamma_{m_k}\cdots\Gamma_{m_0}\Gamma_r\Gamma'\omega\bigr),
+\]
+where $\Gamma'$ is the product of the operators for the $i$ lowest digits of $n$. By (b), $\Gamma'\omega\in\mathcal O$; by (c), $\Gamma_r\Gamma'\omega$ is a multiple of $e_*$, which $\Gamma_{m_k}\cdots\Gamma_{m_0}$ annihilates. Almost all $n$ contain a given finite block of digits.
+\end{proof}
+
+By Theorem~\ref{thm:cartier}(a) and \eqref{eq:V0}, $H(m)\bmod p$ is computed from the coefficients of $F^{(p-1)/2}$ modulo $p$ alone, without any orbit computation. For example, $7\mid H(36)$ with $36=1+5\cdot7$, and $17\mid H(15)$.
+
+\begin{theorem}\label{thm:density}
+Here ``almost all $n$'' means all $n$ outside a set of density $0$. For every prime $5\le p<420$, $a(n)\equiv W(n)/6\pmod p$ for almost all $n$. Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item If $p$ divides $W(r)$ for some $0\le r<p$, then $p$ divides $a(n)$ for almost all $n$. Below $420$ this is the case for $p=7$, $13$, $17$, $19$, $23$, $29$, $31$, $41$, $43$, $61$, $67$, $73$, $83$, $89$, $97$, $101$, $113$, $131$, $137$, $139$, $157$, $163$, $167$, $173$, $191$, $199$, $223$, $227$, $229$, $233$, $239$, $241$, $269$, $277$, $281$, $283$, $293$, $307$, $311$, $317$, $347$, $349$, $353$, $359$, $373$, $389$, $397$, $409$ and $419$.
+\item Otherwise $p$ divides $a(n)$ for almost no $n$. Below $420$ this is the case for $p=5$, $11$, $37$, $47$, $53$, $59$, $71$, $79$, $103$, $107$, $109$, $127$, $149$, $151$, $179$, $181$, $193$, $197$, $211$, $251$, $257$, $263$, $271$, $313$, $331$, $337$, $367$, $379$, $383$ and $401$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Almost all $n$ have a digit greater than $p/2$ in base $p$, and then $p\mid B(n)$. It remains to show that $p\mid T(n)$ for almost all $n$.
+
+For $7\le p<420$, the program \texttt{certify.py} finds, for each $p$, an $m$ with at most two base-$p$ digits, leading digit at least $(p+1)/2$, and $p\mid H(m)$. Theorem~\ref{thm:reduction} then applies.
+
+For $p=5$ we use Theorem~\ref{thm:digits} instead. The polynomials that can be reached from $3D-xD_x$ by the operators $\Lambda_d$ are invariant under the symmetries $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$ of $D$ and have bounded degree, and they span a space of dimension $4$. There is a word in the digits whose product of operators is $0$ on this space; it is found and checked by \texttt{divisibility.py}. The base-$5$ digits of $2n$ contain this word for almost all $n$.
+
+So $a(n)\equiv W(n)/6$ for almost all $n$. In case (a), almost all $n$ contain the digit $r$ in base $p$, and then $p\mid W(n)$ by Proposition~\ref{prop:cong}(b); for example $W(4)=1624=7\cdot232$. In case (b), no $W(r)$ with $0\le r<p$ is divisible by $p$, so by the same proposition no $W(n)$ is.
 \end{proof}
 
 \paragraph{Correction terms.} Laplace's method gives full asymptotic expansions, whose coefficients are determined by the recurrences:
@@ -783,7 +893,7 @@ Since $B(n)^2/12$ has relative error about $2\,(3/4)^n$, it gives the leading di
 \begin{enumerate}[label=\arabic*.]
 \item \textbf{A simpler sum for $T(n)$.} The generating function of $B(n)^2$ is a complete elliptic integral, and so, by Section~\ref{sec:W}, is that of $W(n)$. That of $T(n)$ comes from a curve of genus $4$ with simple Jacobian (Theorem~\ref{thm:simple}), and satisfies no differential equation of order at most $7$ with coefficients of small degree (Section~\ref{sec:fitted}). Can the triple sum for $T(n)$ in Theorem~\ref{thm:sum}, or the one for $T_z(n)$ in Section~\ref{sec:sum}, be reduced to a single or double sum? We know of no obstruction: generating functions of single binomial sums can be periods of families of varieties of any dimension. For $W(n)$ the factorization $\Phi=(\alpha+\omega\beta)(\alpha+\bar\omega\beta)$ led to the single sum of Lemma~\ref{lem:Wdouble}; the cubic for the squared eigenvalues of $M$ has no such factorization.
 \item \textbf{Beyond Theorem~\ref{thm:super}.} Pan and Sun~\cite{pansun} evaluate $(c_{pn}-c_n)/(pn)^2$ modulo $p$. Is there a similar evaluation for $(W(pn)-W(n))/(pn)^2$? It is not a fixed linear combination of $W(n-1)$, $W(n)$ and $W(n+1)$ modulo $p$ for $5\le p\le17$. Does Theorem~\ref{thm:super} also hold for $p=2$, as it does for $2^r\le3000$?
-\item \textbf{Divisibility.} Does Theorem~\ref{thm:density} extend to every prime $p\ge5$? For every prime from $7$ to $167$ the space spanned by the reachable polynomials has dimension $5$, one more than the genus of the curve of Section~\ref{sec:curve}, and for $p\ge17$ a word of length $3$ always kills it. An explanation of either pattern might give a proof for all $p$. The proportion of primes in case (b), $14$ of the $37$ primes below $170$, is close to $1/e$, as it would be if the residues $W(r)\bmod p$ for $0\le r<p$ behaved like random numbers.
+\item \textbf{Divisibility.} Does Theorem~\ref{thm:density} extend to every prime $p\ge5$? By Theorem~\ref{thm:reduction}, it is enough that for each prime $p\ge7$ some $m$ whose leading base-$p$ digit is at least $(p+1)/2$ has $p\mid H(m)$. For $p<420$ such an $m$ with at most two digits always exists. If the values $H(d+sp)\bmod p$ behaved like random residues, the expected number of such $m$ with two digits would be about $p/2$, and the probability that none exists would decay exponentially in $p$. A proof might come from showing that the operators $\Gamma_d$ of Theorem~\ref{thm:cartier} generate a large group of transformations of $\mathcal O$, so that some product moves $e_*$ into the hyperplane that a high digit maps to $0$. The proportion of primes in case (b), $30$ of the $79$ primes from $5$ to $419$, is close to $1/e$, as it would be if the residues $W(r)\bmod p$ for $0\le r<p$ behaved like random numbers.
 \end{enumerate}
 
 \section{Reproducibility}
@@ -796,7 +906,8 @@ The following files accompany this paper. They are available at \url{https://git
 \item \texttt{recurrence\_T7.txt}, \texttt{recurrence\_T.txt}, \texttt{recurrence\_a.txt}: the recurrences of Theorems~\ref{thm:Trec} and~\ref{thm:arec}. Line $i+1$ lists the integer coefficients of $p_i(n)$, constant term first, where $\sum_ip_i(n)\,s(n+i)=0$ and $s$ is $T$ or $a$.
 \item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming.
 \item \texttt{terms.txt}: the exact values of $a(n)$ for $0\le n\le101$.
-\item \texttt{divisibility.py} and \texttt{dpow.c}: the computations in the proof of Theorem~\ref{thm:density} (requires a C compiler).
+\item \texttt{divisibility.py} and \texttt{dpow.c}: the computation for $p=5$ in the proof of Theorem~\ref{thm:density}, and the dimensions in Section~\ref{sec:cartier} (requires a C compiler).
+\item \texttt{certify.py}: the certificates $m$ for $7\le p<420$ in the proof of Theorem~\ref{thm:density}, and the classification into cases (a) and (b); usage \texttt{python3 certify.py 7 420} (requires \texttt{python-flint}).
 \item \texttt{compute.py}: exact values of $a(n)$, values and partial sums modulo a prime, and leading digits, with tests (requires \texttt{numpy} and \texttt{mpmath}).
 \item \texttt{fit\_recurrences.py}: the numerical search that found the recurrences, the tables of Section~\ref{sec:fitted}, and the checks up to $n=600$ (requires \texttt{numpy}).
 \end{itemize}
