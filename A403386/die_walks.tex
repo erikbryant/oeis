@@ -100,7 +100,7 @@ Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^
 7 & Differential equation of order $8$ and recurrence of order $7$ for $T(n)$ & Theorems~\ref{thm:ode}, \ref{thm:Trec}\\
 8 & Recurrence of order $14$ for $a(n)$ & Theorem~\ref{thm:arec}\\
 9 & $a(n)-B(n)^2/12\sim 12^n/(6\pi n)$ as $n\to\infty$ & Proposition~\ref{prop:asym}; leading term also in~\cite{ratrat}\\
-10 & Recurrence of the die, divisibility, congruences; the genus-$4$ curve does not split & Section~\ref{sec:further}\\
+10 & Return of the die with probability $1$; congruences, divisibility and $a(n)$ modulo $p$ from digits; the genus-$4$ curve does not split & Section~\ref{sec:further}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -667,11 +667,47 @@ which is irreducible over $\mathbb Q$. Its $m$-th power version is then irreduci
 
 So the periods behind $T(n)$ cannot be broken up into periods of curves of smaller genus, such as the elliptic curve behind $W(n)$.
 
+\begin{theorem}\label{thm:digits}
+Let $p$ be a prime and $D$ as in \eqref{eq:D}. For $0\le d<p$ define an operator on $\mathbb F_p[x,\xi^{\pm1},\eta^{\pm1}]$ by
+\[
+\Lambda_d(R)=\sum_{i,j,k}c_{pi+d,\,pj,\,pk}\,x^i\xi^j\eta^k,\qquad\text{where } R\,D^{p-1}=\sum_{i,j,k}c_{i,j,k}\,x^i\xi^j\eta^k .
+\]
+If $d_0,d_1,\dots,d_k$ are the digits of $2n$ in base $p$, lowest first, then $T(n)$ modulo $p$ is the constant coefficient of $\Lambda_{d_k}\cdots\Lambda_{d_1}\Lambda_{d_0}(3D-xD_x)$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:GT}, $T(n)$ is the coefficient of $x^{2n}\xi^0\eta^0$ in $(3D-xD_x)/D$. Modulo $p$, $R/D=RD^{p-1}/D^p\equiv RD^{p-1}/D(x^p,\xi^p,\eta^p)$, so the coefficient of $x^{pm+d}\xi^0\eta^0$ in $R/D$ equals that of $x^m\xi^0\eta^0$ in $\Lambda_d(R)/D$. Apply this once for each digit, and use $D=1$ at $x=0$.
+\end{proof}
+
+The degrees of the polynomials stay bounded by those of $D$, so for fixed $p$ this computes $T(n)$ modulo $p$ in $O(\log n)$ steps. By Lucas's theorem and Proposition~\ref{prop:cong}(b), $B(n)^2$ and $W(n)$ are the products of their values at the digits of $n$. Together these give $a(n)$ modulo any prime $p\ge5$ for very large $n$, for example
+\[
+a(10^{18})\equiv13{,}211{,}380\pmod{5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23}.
+\]
+Replacing $D$ in the denominator by $(1-x^2)D$ gives the partial sums $a(0)+\dots+a(n)$ in the same way.
+
+\begin{theorem}\label{thm:density}
+Here ``almost all $n$'' means all $n$ outside a set of density $0$.
+\begin{enumerate}[label=(\alph*)]
+\item For $p\in\{7,13,17,19,23\}$, $a(n)$ is divisible by $p$ for almost all $n$.
+\item For $p\in\{5,11\}$, $a(n)$ is not divisible by $p$ for almost all $n$; in fact $a(n)\equiv W(n)/6\not\equiv0\pmod p$ for almost all $n$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Almost all $n$ have a digit greater than $p/2$ in base $p$, and then $p\mid B(n)$. The polynomials that can be reached from $3D-xD_x$ by the operators $\Lambda_d$ span a space over $\mathbb F_p$ of dimension at most $5$ for each of these primes. In each case there is a word in the digits whose product of operators is $0$ on this space, for example $\Lambda_3\Lambda_3\Lambda_2\Lambda_1=0$ for $p=7$; the words are listed and checked in \texttt{compute.py}. The base-$p$ digits of $2n$ contain this word for almost all $n$, and then $p\mid T(n)$. So $a(n)\equiv W(n)/6$ for almost all $n$. For $p=7,13,17,19,23$ some $W(r)$ with $0\le r<p$ is divisible by $p$, for example $W(4)=1624=7\cdot232$, and almost all $n$ contain the digit $r$. For $p=5$ and $p=11$ no such $r$ exists, so $W(n)$ is never divisible by $p$.
+\end{proof}
+
+\paragraph{Correction terms.} Laplace's method gives full asymptotic expansions, whose coefficients are determined by the recurrences:
+\begin{align*}
+B(n)^2&\sim\frac{16^n}{\pi n}\Bigl(1-\frac1{4n}+\frac1{32n^2}+\frac1{128n^3}-\frac5{2048n^4}+\cdots\Bigr),\\
+W(n)&\sim\frac{12^n}{\pi n}\Bigl(1-\frac1{6n}+\frac1{8n^2}+\frac{23}{144n^3}+\frac{1225}{3456n^4}+\cdots\Bigr).
+\end{align*}
+Since $B(n)^2/12$ has relative error about $2\,(3/4)^n$, it gives the leading digits of $a(n)$ to very high accuracy. For example, $a(10^{18})$ begins with $189943510441313\dots$ and has $1{,}204{,}119{,}982{,}655{,}924{,}762$ digits.
+
 \section{Open problems}
 
 \begin{enumerate}[label=\arabic*.]
 \item \textbf{Explain the curve.} The generating function of $B(n)^2$ is a complete elliptic integral, and so, by Section~\ref{sec:W}, is that of $W(n)$. That of $T(n)$ comes from a curve of genus $4$. Is there a conceptual reason, and can the triple sum for $T(n)$ in Theorem~\ref{thm:sum} be reduced to a single or double sum?
 \item \textbf{A stronger congruence.} For primes $p\ge5$, is $W(mp^r)\equiv W(mp^{r-1})\pmod{p^{2r}}$? This holds for $r=1$ whenever $mp\le500$, and for $r=2$ whenever $p\le19$ and $mp^2\le500$.
+\item \textbf{Divisibility.} Does Theorem~\ref{thm:density} extend to every prime $p\ge5$, with case (b) exactly when no $W(r)$ with $r<p$ is divisible by $p$? The next such primes are $37$, $47$, $53$ and $59$.
 \item \textbf{Other dice.} The same questions can be asked for other polyhedra that roll on a lattice, and for a cube on other quotients of the square lattice.
 \end{enumerate}
 
@@ -685,6 +721,7 @@ The following files accompany this paper. They are available at \url{https://git
 \item \texttt{recurrence\_T7.txt}, \texttt{recurrence\_T.txt}, \texttt{recurrence\_a.txt}: the recurrences of Theorems~\ref{thm:Trec} and~\ref{thm:arec}. Line $i+1$ lists the integer coefficients of $p_i(n)$, constant term first, where $\sum_ip_i(n)\,s(n+i)=0$ and $s$ is $T$ or $a$.
 \item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming.
 \item \texttt{terms.txt}: the exact values of $a(n)$ for $0\le n\le101$.
+\item \texttt{compute.py}: exact values of $a(n)$, values and partial sums modulo a prime, and leading digits, with tests (requires \texttt{numpy} and \texttt{mpmath}).
 \item \texttt{fit\_recurrences.py}: the numerical search that found the recurrences, the tables of Section~\ref{sec:fitted}, and the checks up to $n=600$ (requires \texttt{numpy}).
 \end{itemize}
 
