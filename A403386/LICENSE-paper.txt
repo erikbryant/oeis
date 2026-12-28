@@ -1,4 +1,3 @@
-Closed Walks of a Rolling Die: Formula, Proofs and Recurrences
 Copyright (c) 2026 Erik Bryant
 
 The paper (die_walks.tex and die_walks.pdf) and README.md in this folder are
