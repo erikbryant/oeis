@@ -133,6 +133,19 @@ while len(ps) < 29:
     ps.append(E1*ps[-1] - E2*ps[-2] + E3*ps[-3])
 T = [avg(p) for p in ps]
 step('T(0..5) = 3, 12, 84, 672, 5716, 50352', T[:6] == [3, 12, 84, 672, 5716, 50352])
+
+
+def triple_sum(n):
+    S = lambda j, q: factorial(2*j)*factorial(2*q)/(factorial(j)*factorial(q)*factorial(j + q))
+    c = lambda r, m: 1 if m == 0 else (0 if r == 0 else binomial(r + m - 1, m))
+    return 2*binomial(2*n, n) + 2*n*sum(
+        binomial(j + k, j)*c(j, 2*p)*c(k, 2*(n - j - k - p))*S(j, n - j - k - p)*S(k, p)/(j + k)
+        for j in range(n + 1) for k in range(n + 1 - j) if j + k >= 1
+        for p in range(n + 1 - j - k))
+
+
+step('the explicit triple sum gives T(1), ..., T(28)',
+     all(triple_sum(n0) == T[n0] for n0 in range(1, 29)))
 step('R7 holds at n = 0, ..., 21',
      all(sum(R7[i](k)*T[k + i] for i in range(8)) == 0 for k in range(22)))
 

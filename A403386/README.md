@@ -38,12 +38,12 @@ $$a(n)=\frac{1}{12}\left(\binom{2n}{n}^2+2W(n)+3T(n)\right)$$
 
 $$a(n)-\frac{1}{12}\binom{2n}{n}^2\sim\frac{12^n}{6\pi n}$$
 
-- $T(n)$ is a sum of residues on an explicit curve of genus 4, and its generating function satisfies a linear differential equation of order 8.
+- $T(n)$ is an explicit finite sum of products of binomial coefficients. It is also a sum of residues on a curve of genus 4, and its generating function satisfies a linear differential equation of order 8.
 - $T(n)$ satisfies a recurrence of order 7, and $a(n)$ one of order 14.
 
 ## Open problem
 
-Does $T(n)$ have a closed form, as $W(n)$ does, and is there a conceptual reason for the genus-4 curve? Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis/issues).
+The paper gives $T(n)$ as a triple sum. Can it be reduced to a single or double sum, as $W(n)$ can, and is there a conceptual reason for the genus-4 curve? Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis/issues).
 
 ## Files
 
