@@ -23,3 +23,10 @@ reports/
 .vscode/
 .DS_Store
 .venv/
+
+# Python and Sage
+__pycache__/
+*.sage.py
+
+# Output of A403386/combine_recurrences.sage
+recurrence_a_combined.txt

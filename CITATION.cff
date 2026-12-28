@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper below."
+title: "Closed Walks of a Rolling Die: programs and data for OEIS A403386"
+type: software
+authors:
+  - family-names: Bryant
+    given-names: Erik
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/erikbryant/oeis"
+url: "https://github.com/erikbryant/oeis/tree/main/A403386"
+license: MIT
+keywords:
+  - integer sequences
+  - OEIS
+  - A403386
+  - lattice walks
+  - rolling cube
+  - P-recursive sequences
+preferred-citation:
+  type: unpublished
+  title: "Closed Walks of a Rolling Die: Formula, Proofs and Recurrences"
+  authors:
+    - family-names: Bryant
+      given-names: Erik
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  notes: "Preprint"
+  url: "https://github.com/erikbryant/oeis/tree/main/A403386"
+  license: CC-BY-4.0
