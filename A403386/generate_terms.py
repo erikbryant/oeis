@@ -1,4 +1,5 @@
 from collections import defaultdict
+import sys
 
 def roll(s, d): # s = (top, north, east) face labels; opposite faces sum to 7
     t, n, e = s
@@ -17,7 +18,7 @@ def a(n):
         cur = nxt
     return cur.get((0, 0, (1, 2, 3)), 0)
 
-n = 0
-while True:
-    print(n, a(n))
-    n += 1
+last = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+
+for n in range(last + 1):
+    print(n, a(n), flush=True)

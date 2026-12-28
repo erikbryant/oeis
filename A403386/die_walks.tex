@@ -22,13 +22,13 @@
 
 \title{Closed Walks of a Rolling Die:\\ Formula, Proofs and Recurrences}
 \author{Erik Bryant}
-\date{December 27, 2026}
+\date{December 28, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, a recurrence of order $3$, and an interpretation as a count of closed walks of a chess king. We also prove that $a(n)=\binom{2n}{n}^2/12+12^n(1+o(1))/(6\pi n)$, which sharpens the asymptotic $a(n)\sim 16^n/(12\pi n)$ proved earlier in a preprint of Ratrat. The third sequence, and hence $a(n)$, is known on general grounds to satisfy a linear recurrence with polynomial coefficients. We state explicit recurrences for both as conjectures, supported by exact and modular computation, and prove lower bounds on the size of any telescoping proof.
+A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, a recurrence of order $3$, and an interpretation as a count of closed walks of a chess king. We also prove that, as $n\to\infty$, $a(n)$ is approximated by $\binom{2n}{n}^2/12$ with an error asymptotic to $12^n/(6\pi n)$. The third sequence, and hence $a(n)$, is known on general grounds to satisfy a linear recurrence with polynomial coefficients. We state explicit recurrences for both as conjectures, supported by exact and modular computation, and prove lower bounds on the size of any telescoping proof.
 \end{abstract}
 
 \section{The problem}
@@ -95,7 +95,7 @@ Let $B(n)=\binom{2n}{n}$ denote the central binomial coefficient, so that $B(n)^
 6 & $T(n)$ as a torus average of power sums of the roots of an explicit cubic & Section~\ref{sec:contributions}\\
 7 & Order-9 recurrence for $T(n)$ & Conjecture~\ref{conj:T}\\
 8 & Order-14 recurrence for $a(n)$ & Conjecture~\ref{conj:a}\\
-9 & $a(n)=B(n)^2/12+12^n(1+o(1))/(6\pi n)$ & Proposition~\ref{prop:asym}; leading term also in~\cite{ratrat}\\
+9 & $a(n)-B(n)^2/12\sim 12^n/(6\pi n)$ as $n\to\infty$ & Proposition~\ref{prop:asym}; leading term also in~\cite{ratrat}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -220,14 +220,14 @@ As a check, $a(2)=(36+2\cdot24+3\cdot 84)/12=336/12=28$.
 
 \subsection{Verification}
 
-We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$. The program and the $102$ exact terms accompany this paper (\texttt{generate\_terms.py} and \texttt{terms.txt}).
+We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$. The exact count is done by \texttt{generate\_terms.py}, whose $102$ values are listed in \texttt{terms.txt}; the count modulo a prime is part of \texttt{fit\_recurrences.py}.
 
 \subsection{Asymptotics}
 
 \begin{proposition}\label{prop:asym}
 Let $\gamma=(1+\sqrt5)/2$. Then $0\le W(n)\le 12^n$ and $0\le T(n)\le 3\,(4\gamma^2)^n$, where $4\gamma^2=6+2\sqrt5\approx10.472$ is the exact maximum over the torus of the largest eigenvalue of $M^2$. Moreover $W(n)\sim 12^n/(\pi n)$, and therefore
 \[
-a(n)=\frac{B(n)^2}{12}+\frac{12^n}{6\pi n}\,(1+o(1)),\qquad a(n)\sim\frac{16^n}{12\pi n}.
+a(n)-\frac{B(n)^2}{12}\sim\frac{12^n}{6\pi n},\qquad a(n)\sim\frac{16^n}{12\pi n}\qquad(n\to\infty).
 \]
 \end{proposition}
 \begin{proof}
@@ -251,7 +251,7 @@ Expanding and using $X+Y+Z=1$, one checks that $\gamma^2=\gamma^2(X+Y+Z)^2$ exce
 \]
 The two coefficients in the square bracket are approximately $-0.504$ and $3.820$, so the bracket is nonnegative for $0\le X\le Y$. Hence $\mu^2\le\gamma^2$. Equality occurs at $(\theta,\varphi)=(0,\pi/2)$, where the characteristic polynomial of $H$ is $\mu(\mu^2-\mu-1)$. So $4\gamma^2$ is the exact maximum of the eigenvalues of $M^2$. Since $T(n)$ is the average of the sum of the $n$-th powers of the three eigenvalues, $0\le T(n)\le3\,(4\gamma^2)^n$.
 
-\emph{Conclusion.} Since $4\gamma^2<12$, we have $T(n)=o(12^n/n)$, and Theorem~\ref{thm:formula} gives the first formula for $a(n)$. By Stirling's formula, $B(n)^2\sim16^n/(\pi n)$, which gives the second.
+\emph{Conclusion.} Since $4\gamma^2<12$, we have $T(n)=o(12^n/n)$, and Theorem~\ref{thm:formula} gives the first statement about $a(n)$. By Stirling's formula, $B(n)^2\sim16^n/(\pi n)$, which gives the second.
 \end{proof}
 
 The proof also gives the explicit bound
