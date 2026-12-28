@@ -245,7 +245,7 @@ As a check, $a(2)=(36+2\cdot24+3\cdot 84)/12=336/12=28$.
 
 \subsection{Verification}
 
-We also counted the die's walks directly by dynamic programming over (position, orientation) with exact integers. The count agrees with Theorem~\ref{thm:formula} exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$. The exact count is done by \texttt{generate\_terms.py}, whose $102$ values are listed in \texttt{terms.txt}; the count modulo a prime is part of \texttt{fit\_recurrences.py}.
+We also checked Theorem~\ref{thm:formula} with a program that counts the die's walks directly, roll by roll, without using any of the theory above. The counts agree exactly for every $n$ from $0$ to $101$ and, modulo a large prime, up to $n=600$.
 
 \subsection{Asymptotics}
 
