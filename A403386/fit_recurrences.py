@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit, reconstruct and check the conjectured recurrences for T(n) and a(n).
+"""Find the recurrences for T(n) and a(n) numerically, and check them.
 
   python3 fit_recurrences.py tables   minimal-degree tables, modulo 10^9+7
   python3 fit_recurrences.py probe    lower bounds on operator order and degree
@@ -12,8 +12,9 @@ test them modulo 10^9+7 for n <= 600 against a direct count of die walks.
 Output format: line i holds the coefficients of p_i(n), constant term first,
 where sum_i p_i(n) * s(n+i) = 0.
 
-The recurrences found are numerical evidence, not proofs.  An empty kernel, by
-contrast, does prove that no recurrence or equation of that shape exists.  Requires numpy.
+This is how the recurrences were found.  The proofs are in the paper and in
+prove_recurrences.sage.  An empty kernel here does prove that no recurrence or
+equation of that shape exists.  Requires numpy.
 """
 import sys
 from math import comb, gcd, isqrt
