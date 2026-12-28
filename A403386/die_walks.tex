@@ -258,9 +258,9 @@ a(n)-\frac{B(n)^2}{12}\sim\frac{12^n}{6\pi n},\qquad a(n)\sim\frac{16^n}{12\pi n
 \]
 \end{proposition}
 \begin{proof}
-\emph{The growth of $W(n)$.} It is the average of $F^n$ with $F=4(\cth^2+\cph^2-\cth\cph)$, where $(\cth,\cph)$ ranges over the square $[-1,1]^2$. The quadratic form $\cth^2+\cph^2-\cth\cph$ is positive definite, hence strictly convex, so it takes its maximum over the square only at corners. Its values there are $1$ at $\pm(1,1)$ and $3$ at $\pm(1,-1)$. Therefore $0\le F\le12$, which gives $0\le W(n)\le12^n$, and $F=12$ only at $(\theta,\varphi)=(0,\pi)$ and $(\pi,0)$.
+\emph{The growth of $W(n)$.} It is the average of $\Phi^n$ with $\Phi=4(\cth^2+\cph^2-\cth\cph)$, where $(\cth,\cph)$ ranges over the square $[-1,1]^2$. The quadratic form $\cth^2+\cph^2-\cth\cph$ is positive definite, hence strictly convex, so it takes its maximum over the square only at corners. Its values there are $1$ at $\pm(1,1)$ and $3$ at $\pm(1,-1)$. Therefore $0\le \Phi\le12$, which gives $0\le W(n)\le12^n$, and $\Phi=12$ only at $(\theta,\varphi)=(0,\pi)$ and $(\pi,0)$.
 
-We now apply Laplace's method on the torus. Fix small disjoint neighborhoods of these two points. Outside them $F$ is continuous on a compact set and less than $12$, so $F\le12-\delta$ there for some $\delta>0$, and this region contributes at most $(12-\delta)^n=o(12^n/n)$. Near each of the two points, $F=12-6(u^2+v^2)+O\bigl((u^2+v^2)^2\bigr)$, where $u,v$ are the deviations of the two angles, so both maxima are nondegenerate and
+We now apply Laplace's method on the torus. Fix small disjoint neighborhoods of these two points. Outside them $\Phi$ is continuous on a compact set and less than $12$, so $\Phi\le12-\delta$ there for some $\delta>0$, and this region contributes at most $(12-\delta)^n=o(12^n/n)$. Near each of the two points, $\Phi=12-6(u^2+v^2)+O\bigl((u^2+v^2)^2\bigr)$, where $u,v$ are the deviations of the two angles, so both maxima are nondegenerate and
 \[
 W(n)\sim 2\cdot\frac{12^n}{4\pi^2}\int_{\R^2}e^{-n(u^2+v^2)/2}\,du\,dv=\frac{12^n}{\pi n}.
 \]
@@ -292,7 +292,7 @@ Since $0\le X\le Y$ and $\beta>0$, we have $\alpha X+\beta Y\ge(\alpha+\beta)X$,
 \[
 4\mu^2=4\gamma^2\Bigl(1-\frac{(3-\gamma)u^2+2\gamma v^2}{\gamma(\gamma+2)}+\cdots\Bigr),
 \]
-and the other seven points are equivalent by symmetry. Laplace's method, as for $W(n)$, gives
+and the other seven points are equivalent by symmetry. Laplace's method, as for $W(n)$, with $\int_{\R^2}e^{-n(c_1u^2+c_2v^2)}\,du\,dv=\pi/(n\sqrt{c_1c_2})$, gives
 \[
 T(n)\sim\frac{8}{4\pi^2}\cdot\frac{\pi}{n}\sqrt{\frac{\gamma(\gamma+2)^2}{2(3-\gamma)}}\;(4\gamma^2)^n=\frac{\sqrt{15+7\sqrt5}}{\pi}\cdot\frac{(4\gamma^2)^n}{n}.
 \]
@@ -314,15 +314,15 @@ This is the simpler of the two nontrivial components.
 
 \subsection{A change of variables}
 
-$W(n)$ is the average of $F^n$, where $F=4(\cth^2+\cph^2-\cth\cph)$, $\cth=\cos\theta$, $\cph=\cos\varphi$. Substitute $\theta=s+t$, $\varphi=s-t$; this is a measure-preserving double cover of the torus. Put $X=2\cos 2s=\zeta+\zeta^{-1}$ with $\zeta=e^{2is}$, and $Y=2\cos2t$. The double-angle and sum-to-product formulas give $4(\cth^2+\cph^2)=4+2(\cos2\theta+\cos2\varphi)=4+XY$ and $4\cth\cph=2(\cos 2s+\cos 2t)=X+Y$, so
+$W(n)$ is the average of $\Phi^n$, where $\Phi=4(\cth^2+\cph^2-\cth\cph)$, $\cth=\cos\theta$, $\cph=\cos\varphi$. Substitute $\theta=s+t$, $\varphi=s-t$; this is a measure-preserving double cover of the torus. Put $X=2\cos 2s=\zeta+\zeta^{-1}$ with $\zeta=e^{2is}$, and $Y=2\cos2t$. The double-angle and sum-to-product formulas give $4(\cth^2+\cph^2)=4+2(\cos2\theta+\cos2\varphi)=4+XY$ and $4\cth\cph=2(\cos 2s+\cos 2t)=X+Y$, so
 \begin{equation}\label{eq:F}
-F=4+XY-X-Y=3+(X-1)(Y-1),
+\Phi=4+XY-X-Y=3+(X-1)(Y-1),
 \end{equation}
 with $X$ and $Y$ independent, each equal to $2\cos$ of a uniform angle.
 
 \subsection{Trinomial form}
 
-Expanding $F^n$ binomially and using independence,
+Expanding $\Phi^n$ binomially and using independence,
 \[
 W(n)=\sum_{k=0}^n\binom nk 3^{n-k}\,\E[(X-1)^k]\,\E[(Y-1)^k].
 \]
@@ -528,7 +528,7 @@ T(n)=2\sum_{s\in\{1,i,-i\}}\operatorname*{Res}_{P=s}\;[y^n]\,\frac{\omega(P,y)}{
 \begin{proof}
 Let $x>0$ be small. We evaluate \eqref{eq:GT} in four steps.
 
-\emph{Moving the contour.} Fix a small $\kappa>0$. For $|\eta|=1$ and $1\le|\xi|\le\kappa/x$, put $A=x\alpha$. By \eqref{eq:D}, $D=(1-A)(1+A^2)+O(x)$ uniformly, and $|A|\le2\kappa$ for small $x$, so $D\ne0$. Hence the inner integral is analytic in $\xi$ on this annulus, and we may replace $|\xi|=1$ by $|\xi|=\kappa/x$.
+\emph{Moving the contour.} Fix a small $\kappa>0$. For $|\eta|=1$ and $1\le|\xi|\le\kappa/x$, put $A=x\alpha$. Then $|\beta|\le2$, so $x\beta=O(x)$ uniformly, and \eqref{eq:D} gives $D=(1-A)(1+A^2)+O(x)$. Also $|A|\le2\kappa$ for small $x$, so $D\ne0$. Hence the inner integral is analytic in $\xi$ on this annulus, and we may replace $|\xi|=1$ by $|\xi|=\kappa/x$.
 
 \emph{The inner integral.} As $\eta\to0$, $\beta\to\infty$ and $D$ is dominated by its term $-x^3\beta^3$, so $xD_x/D\to3$ and the integrand has no pole at $\eta=0$. The other poles in $|\eta|<1$ come from the roots of $D$, a cubic in $\beta$. Put $B=x\beta$. As $x\to0$ with $A$ fixed, $D\to D_0=(1-A)(1-B)+A^2(1-A)+B^2(1-B)$, which at $A=0$ is $(1-B)(1+B^2)$. So for small $\kappa$ and $x$ there are three distinct roots $\beta_s$, with $x\beta_s$ near $s\in\{1,i,-i\}$, and each gives exactly one simple pole $\eta_s$ in $|\eta|<1$. Its residue is $-xD_x/\bigl(D_\beta(\eta_s-\eta_s^{-1})\bigr)$.
 
@@ -560,7 +560,7 @@ Along $D=0$ we have $d\xi/\xi=d\alpha/(\xi-\xi^{-1})$ and $dP=x\,d\alpha\,(D_\be
 -\frac{xD_x}{D_\beta(\eta-\eta^{-1})}\,\frac{d\xi}{\xi}=\frac{xD_x\,x^2(1-3P)^2}{y(1-3P)}\,\frac{dP}{v}=-2\,\omega\,\frac{dP}v .
 \]
 
-\emph{The path of $P$.} As $x\to0$ on $|\xi|=\kappa/x$, $A$ runs once around a circle of radius $\kappa$, and $P=A+x\beta_s$ tends uniformly to $A+B_s(A)$, where $B_s$ is the root of $D_0$ with $B_s(0)=s$. Implicit differentiation gives $\frac d{dA}(A+B_s)=1$ at $A=0$ for $s=1$ and $1\mp\frac i2$ for $s=\pm i$. These are nonzero, so for small $\kappa$ the path winds once around $s$, and we may replace it by a fixed small circle around $s$ on which $F\ne0$ for small $y$. In the same limit $v\to(1-3P)^2AB(B-A)$, which near $A=0$ is $4A$ for $s=1$ and $(8\pm6i)A$ for $s=\pm i$, up to higher order. The branch $\sqrt F$ chosen above is $-4A$ and $-(8\pm6i)A$ to the same order, so $v=-\sqrt F$ on all three circles. Therefore
+\emph{The path of $P$.} As $x\to0$ on $|\xi|=\kappa/x$, $A$ runs once around a circle of radius $\kappa$, and $P=A+x\beta_s$ tends uniformly to $A+B_s(A)$, where $B_s$ is the root of $D_0$ with $B_s(0)=s$. Implicit differentiation gives $\frac d{dA}(A+B_s)=1$ at $A=0$ for $s=1$ and $1\mp\frac i2$ for $s=\pm i$. These are nonzero, so for small $\kappa$ the path winds once around $s$, and we may replace it by a fixed small circle around $s$ on which $F\ne0$ for small $y$. In the same limit $v\to(1-3P)^2AB(B-A)$, which near $A=0$ is $4A$ for $s=1$ and $(8\pm6i)A$ for $s=\pm i$, up to higher order. The branch $\sqrt F$ chosen above is $-4A$ and $-(8\pm6i)A$ to the same order. On each of the three paths $v/\sqrt F$ is continuous with values $\pm1$, hence constant, so $v=-\sqrt F$. Therefore
 \[
 G(y)=\sum_s\frac1{2\pi i}\oint_{|P-s|=\varepsilon}\frac{2\,\omega}{\sqrt F}\,dP .
 \]
@@ -609,13 +609,13 @@ For all $n\ge0$, $a(n)$ satisfies a linear recurrence of order $14$ with polynom
 The proofs use one simple principle. Let $S$ and $Q$ be recurrences of orders $r\le q$, with polynomial coefficients $S_i(n)$ and $Q_i(n)$. We say that $S$ \emph{implies} $Q$ if, over the field $\mathbb Q(n)$, the values $s(n+r),\dots,s(n+q)$ computed from arbitrary $s(n),\dots,s(n+r-1)$ by $S$ always satisfy $\sum_iQ_i(n)s(n+i)=0$. After multiplication by $\prod_{j=0}^{q-r}S_r(n+j)$, this says that $r$ polynomials in $n$, of degree at most $\deg Q+(q-r+1)\deg S$, are zero. That can be checked exactly by evaluating them at one more integer than this bound.
 
 \begin{proof}[Proof of Theorem~\ref{thm:Trec}]
-Let $R_7$ and $R_9$ be the two recurrences. Taking coefficients in Theorem~\ref{thm:ode} gives a recurrence $R_{29}$ of order $29$ and degree $8$ that holds for all $n\ge0$. Step~3 of \texttt{prove\_recurrences.sage} verifies exactly that $R_7$ implies $R_{29}$, that $R_7$ implies $R_9$, that $R_7$ holds for $T$ at $n=0,\dots,21$, and that the leading coefficients of $R_7$ and $R_{29}$ have no zeros at integers $n\ge0$.
+Let $R_7$ and $R_9$ be the two recurrences. Taking coefficients in Theorem~\ref{thm:ode} gives a recurrence $R_{29}$ of order $29$ and degree $8$ that holds for all $n\ge0$. Step~3 of \texttt{prove\_recurrences.sage} verifies exactly that $R_7$ implies $R_{29}$, that $R_7$ implies $R_9$, that $R_7$ holds for $T$ at $n=0,\dots,21$, and that the leading coefficients of $R_7$ and $R_{29}$ have no zeros at integers $n\ge0$. The degree bounds for the two implications are $698$ and $105$, so $699$ and $106$ evaluations suffice.
 
 We show by induction that $R_7$ holds at every $n\ge0$. Suppose it holds at $0,\dots,N-1$ with $N\ge22$. Let $t$ be the value that $R_7$ at $N$ assigns to $T(N+7)$. Since $R_7$ implies $R_{29}$, the numbers $T(N-22),\dots,T(N+6),t$ satisfy $R_{29}$ at $N-22$. So do $T(N-22),\dots,T(N+6),T(N+7)$. The leading coefficient of $R_{29}$ is nonzero there, so $T(N+7)=t$, that is, $R_7$ holds at $N$. Finally, $R_9$ holds because $R_7$ implies it.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:arec}]
-By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. They satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of the three implies the order-14 recurrence.
+By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. They satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of the three implies the order-14 recurrence. The degree bounds are $55$, $63$ and $267$.
 \end{proof}
 
 \subsection{Order and degree}\label{sec:fitted}
@@ -673,11 +673,11 @@ The return in (a) is slow. If $f$ is the probability of a first return within $2
 The Jacobian of the genus-$4$ curve $v^2=F(P,y)$ over $\overline{\mathbb Q}(y)$ is simple: it is not isogenous to a product of abelian varieties of smaller dimension.
 \end{theorem}
 \begin{proof}
-If it were not simple, the same would hold over the algebraic closure of a finite field for the Jacobian of every reduction of the curve with good reduction. So for some $m\ge1$ the $m$-th power of Frobenius would have a reducible characteristic polynomial. Take $p=11$ and $y=6$, where $F$ still has degree $10$ and is squarefree. Counting points over $\mathbb F_{11^k}$ for $k\le4$ gives the characteristic polynomial of Frobenius,
+Suppose it were isogenous to a product. A decomposition of an abelian variety passes to every good reduction, so the Jacobian of each good reduction of the curve over a finite field $\mathbb F_q$ would also be isogenous to a product over some extension $\mathbb F_{q^m}$. The characteristic polynomial of Frobenius of a product is the product of those of the factors, and Frobenius over $\mathbb F_{q^m}$ is the $m$-th power of Frobenius over $\mathbb F_q$. So for some $m\ge1$ the polynomial whose roots are the $m$-th powers of the Frobenius eigenvalues would be reducible over $\mathbb Q$. We exhibit one reduction for which this never happens. Take $p=11$ and $y=6$, where $F$ still has degree $10$ and is squarefree. Counting points over $\mathbb F_{11^k}$ for $k\le4$ gives the characteristic polynomial of Frobenius,
 \[
 t^8+2t^7+8t^6+34t^5-2t^4+374t^3+968t^2+2662t+14641,
 \]
-which is irreducible over $\mathbb Q$. Its $m$-th power version is then irreducible unless two different roots have a ratio that is a root of unity, whose order may be taken as $m$. Such a ratio lies in a field of degree at most $8\cdot7=56$, so $\varphi(m)\le56$, where $\varphi$ is Euler's function. For each of these finitely many $m$, step~4 of \texttt{prove\_recurrences.sage} verifies that the $m$-th powers of the roots are distinct.
+which is irreducible over $\mathbb Q$. The polynomial of the $m$-th powers of its roots is then a power of an irreducible one, and is itself irreducible unless two different roots have a ratio that is a root of unity, whose order may be taken as $m$. Such a ratio lies in a field of degree at most $8\cdot7=56$, so $\varphi(m)\le56$, where $\varphi$ is Euler's function. For each of these finitely many $m$, step~4 of \texttt{prove\_recurrences.sage} verifies that the $m$-th powers of the roots are distinct.
 \end{proof}
 
 So the periods behind $T(n)$ cannot be broken up into periods of curves of smaller genus, such as the elliptic curve behind $W(n)$.
@@ -707,7 +707,7 @@ Here ``almost all $n$'' means all $n$ outside a set of density $0$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Almost all $n$ have a digit greater than $p/2$ in base $p$, and then $p\mid B(n)$. The polynomials that can be reached from $3D-xD_x$ by the operators $\Lambda_d$ span a space over $\mathbb F_p$ of dimension at most $5$ for each of these primes. In each case there is a word in the digits whose product of operators is $0$ on this space, for example $\Lambda_3\Lambda_3\Lambda_2\Lambda_1=0$ for $p=7$; the words are listed and checked in \texttt{compute.py}. The base-$p$ digits of $2n$ contain this word for almost all $n$, and then $p\mid T(n)$. So $a(n)\equiv W(n)/6$ for almost all $n$. For $p=7,13,17,19,23$ some $W(r)$ with $0\le r<p$ is divisible by $p$, for example $W(4)=1624=7\cdot232$, and almost all $n$ contain the digit $r$. For $p=5$ and $p=11$ no such $r$ exists, so $W(n)$ is never divisible by $p$.
+Almost all $n$ have a digit greater than $p/2$ in base $p$, and then $p\mid B(n)$. The polynomials that can be reached from $3D-xD_x$ by the operators $\Lambda_d$ are all invariant under the symmetries $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$ of $D$, and have bounded degree. The space they span is therefore small; for each of these primes its dimension is at most $5$. In each case there is a word in the digits whose product of operators is $0$ on this space, for example $\Lambda_3\Lambda_3\Lambda_2\Lambda_1=0$ for $p=7$; the words are listed and checked in \texttt{compute.py}. The base-$p$ digits of $2n$ contain this word for almost all $n$, and then $p\mid T(n)$. So $a(n)\equiv W(n)/6$ for almost all $n$. For $p=7,13,17,19,23$ some $W(r)$ with $0\le r<p$ is divisible by $p$, for example $W(4)=1624=7\cdot232$, and almost all $n$ contain the digit $r$. For $p=5$ and $p=11$ no such $r$ exists, so $W(n)$ is never divisible by $p$.
 \end{proof}
 
 \paragraph{Correction terms.} Laplace's method gives full asymptotic expansions, whose coefficients are determined by the recurrences:
@@ -728,7 +728,7 @@ Since $B(n)^2/12$ has relative error about $2\,(3/4)^n$, it gives the leading di
 
 \section{Reproducibility}
 
-The following files accompany this paper. They are available at \url{https://github.com/erikbryant/oeis/tree/main/A403386}.
+The following files accompany this paper. They are available at \url{https://github.com/erikbryant/oeis/tree/main/A403386} and were tested with Python~3.13 and the \texttt{passagemath} distribution of SageMath, version 10.8.17.
 \begin{itemize}
 \raggedright
 \item \texttt{prove\_recurrences.sage}: the exact computations in the proofs of Theorems~\ref{thm:residue}--\ref{thm:arec} and~\ref{thm:simple} (requires SageMath).
