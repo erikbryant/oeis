@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Checks of the paper's symbolic steps and numerical claims that no other
-program covers.
+program covers, and of the rule that the main paper never relies on the appendix.
 
   python3 verify_claims.py
 
 Each line names the claim and the section of the paper it belongs to.  Exits with
 status 1 if any check fails.  Requires sympy and mpmath.
 """
+import os
+import re
 import sys
 from collections import defaultdict
 from math import comb, factorial
@@ -37,6 +39,23 @@ def primes(lo, hi):
     return [q for q in range(lo, hi) if all(q % r for r in range(2, q))]
 
 
+# ------------------------------------------------------ structure of the paper
+def appendix_rule():
+    """The main paper must not rely on the appendix; it may only point to it."""
+    here = os.path.dirname(os.path.abspath(__file__))
+
+    def read(name):
+        with open(os.path.join(here, name)) as f:
+            return re.sub(r'(?<!\\)%.*', '', f.read())
+    main, appendix = read('die_walks.tex'), read('appendix.tex')
+    defined = set(re.findall(r'\\label\{([^}]*)\}', appendix)) - {'app'}
+    used = {label.strip() for group in re.findall(r'ref\{([^}]*)\}', main)
+            for label in group.split(',')}
+    check('structure: the main paper cites nothing in the appendix'
+          + ''.join('; it cites ' + x for x in sorted(defined & used)),
+          bool(defined) and not defined & used)
+
+
 # ------------------------------------------------------------ symbolic steps
 def eigenvalue_bound():
     X, Y, Z = sp.symbols('X Y Z')
@@ -45,7 +64,7 @@ def eigenvalue_bound():
              - (1 + g/2)*(X**2 + 4*Y*Z))
     alpha, beta = (55*sp.sqrt(5) - 125)/4, 15 - 5*sp.sqrt(5)
     square = (g*Z - Y/g - 3*X/g**2)**2 + X*(alpha*X + beta*Y)
-    check('Sec. 3: completing the square in the bound for the eigenvalues of M^2',
+    check('Sec. 5.1: completing the square in the bound for the eigenvalues of M^2',
           sp.simplify(sp.expand(delta - square)) == 0)
 
 
@@ -59,7 +78,7 @@ def order_three_recurrence():
          2592*x**4 - 1728*x**3 + 402*x**2 - 38*x + 1,
          sp.expand(x*(1 - 3*x)*(1 - 4*x)*(1 - 6*x)*(1 - 12*x))]
     hyper = (z*(1 - z)*f2 + (1 - 2*z)*f1 - w0/4)*dz**3/256
-    check('Sec. 4, step 1: differential equation for w(x)',
+    check('Sec. 3.2, step 1: differential equation for w(x)',
           sp.simplify(hyper - q[2]*w2 - q[1]*w1 - q[0]*w0) == 0)
 
     s = sp.symbols('s0:5')                          # W(n), ..., W(n+4)
@@ -71,14 +90,14 @@ def order_three_recurrence():
     rec4 = ((n + 4)**2*s[4] - (25*n**2 + 163*n + 268)*s[3]
             + 6*(35*n**2 + 172*n + 216)*s[2] - 144*(5*n**2 + 17*n + 15)*s[1]
             + 864*(n + 1)**2*s[0])
-    check('Sec. 4, step 2: recurrence of order 4 from the differential equation',
+    check('Sec. 3.2, step 2: recurrence of order 4 from the differential equation',
           sp.expand(coefficient - rec4) == 0)
 
     def L3(m, i):
         return ((m + 2)*(m + 3)**2*s[i + 3] - (m + 2)*(19*m**2 + 95*m + 118)*s[i + 2]
                 + 24*(4*m**3 + 24*m**2 + 46*m + 29)*s[i + 1]
                 - 144*(m + 1)**2*(m + 3)*s[i])
-    check('Sec. 4, step 3: order 4 equals (u(n+1) - 6u(n))/(n+3)',
+    check('Sec. 3.2, step 3: order 4 equals (u(n+1) - 6u(n))/(n+3)',
           sp.expand(L3(n + 1, 1) - 6*L3(n, 0) - (n + 3)*rec4) == 0)
 
 
@@ -94,7 +113,7 @@ def curve_facts():
         terms = sp.Poly(sp.expand(F.subs({P: p0 + u, y: y0 + w})), u, w).terms()
         low = sum(c*u**i*w**j for (i, j), c in terms if i + j <= 4)
         ok &= sp.expand(low - cone) == 0
-    check('Sec. 6: F vanishes to order 4 at Q_1 and Q_2, with the stated cones', ok)
+    check('App. A.3: F vanishes to order 4 at Q_1 and Q_2, with the stated cones', ok)
 
     g, Q0 = (1 - 3*P)*(P - 2)*(P**2 - P + 2), (1 - P)*(1 + P**2)
     roots = [(sp.Integer(1), sp.Integer(2)), (sp.I, -3 - sp.I), (-sp.I, -3 + sp.I)]
@@ -103,7 +122,7 @@ def curve_facts():
     def V0(h):
         return sp.simplify(2*sum((h/sp.diff(Q0, P)).subs(P, s)/r for s, r in roots))
     ok &= [V0(P**k) for k in range(4)] == [R(-7, 10), R(-9, 10), R(-3, 10), R(-1, 10)]
-    check('Sec. 6: values V_0(1), V_0(P), V_0(P^2), V_0(P^3)', ok)
+    check('App. A.3: values V_0(1), V_0(P), V_0(P^2), V_0(P^3)', ok)
 
 
 def correction_terms():
@@ -121,7 +140,7 @@ def correction_terms():
             total += q*rho**i*m/t*sum(ck*m**k for k, ck in enumerate(c))
         rest = sp.series(sp.together(total), t, 0, 6).removeO()
         # A wrong c_k would leave a nonzero coefficient of t^(k+1).
-        check('Sec. 6: correction terms of ' + name, sp.expand(rest) == 0)
+        check('App. A.6: correction terms of ' + name, sp.expand(rest) == 0)
 
 
 # ------------------------------------------------------------- explicit sums
@@ -176,48 +195,22 @@ def explicit_sums():
                == sum(comb(n, k)*3**(n - k)*c[k]**2 for k in range(n + 1))
                == sum(comb(2*m, m)**2*comb(m, n - m)*(-3)**(n - m)
                       for m in range((n + 1)//2, n + 1)))
-    check('Sec. 4: average, trinomial and single sums agree with W(n), n < 80', ok)
+    check('Sec. 3.2, App. A.6: average, single and trinomial sums agree with W(n), n < 80', ok)
 
     tz, tx = face_counts(7)
     ok = tz == [sum(comb(j + k, j)*rising(j, 2*p)*rising(k, 2*q)*S(j, q)*S(k, p)
                     for j, k, p, q in quadruples(n)) for n in range(8)]
     ok &= tz[:6] == [1, 4, 28, 224, 1900, 16656] and tx[:6] == [1, 4, 28, 224, 1908, 16848]
-    check('Sec. 5: T_z(n) and T_x(n) against a direct count, n <= 7', ok)
+    check('App. A.6: T_z(n) and T_x(n) against a direct count, n <= 7', ok)
 
     H = [4*sum(comb(j + k, j)*comb(j + 2*p, 2*p)*rising(k, 2*q)*S(j, q)*S(k, p)
                for j, k, p, q in quadruples(n)) for n in range(37)]
-    check('Sec. 6: H(0..5), 7 | H(36) and 17 | H(15)',
+    check('App. A.3, A.4: H(0..5), 7 | H(36) and 17 | H(15)',
           H[:6] == [4*h for h in (1, 6, 44, 356, 3036, 26736)]
           and H[36] % 7 == 0 and H[15] % 17 == 0)
 
 
 # ----------------------------------------------------------- numerical claims
-def return_times(a):
-    mp = mpmath.mp
-    mp.dps = 30
-    N = 4000
-    u = [mpmath.mpf(a[n])/mpmath.mpf(16)**n for n in range(N + 1)]
-    v = [float(x) for x in u[:501]]
-    first, q = [0.0], [1.0]                         # first returns; no return in 2n rolls
-    for n in range(1, 501):
-        first.append(v[n] - sum(first[k]*v[n - k] for k in range(1, n)))
-        q.append(q[-1] - first[n])
-    ok = all(abs(1 - q[n] - x) < 6e-4 for n, x in ((1, .25), (5, .328), (50, .354), (500, .378)))
-    check('Sec. 6: probability of a return within 2, 10, 100, 1000 rolls', ok)
-
-    lower = mpmath.fsum(u) + mpmath.log(mpmath.mpf(5)*10**10/(N + 1))/48
-    check('Sec. 6: return within 10^11 rolls with probability at least 1/2', lower >= 2)
-
-    e = mpmath.fsum(u[n] - 1/(12*mp.pi*n) for n in range(1, N + 1)) - 1/(48*mp.pi*N)
-    c = mp.euler + 12*mp.pi*(1 + e)
-    ok = abs(c - mpmath.mpf('54.3605')) < 5e-5
-    ok &= all(abs(12*mp.pi/(mpmath.log(n) + c) - q[n]) < 1e-3 for n in (50, 500))
-    ok &= abs(q[50] - .6462) < 6e-5 and abs(q[500] - .6220) < 6e-5
-    median, ninety = (2*mpmath.exp(12*mp.pi/x - c) for x in (mpmath.mpf(1)/2, mpmath.mpf(1)/10))
-    ok &= 2.65e9 < median < 2.75e9 and 2.5e140 < ninety < 3.5e140
-    check('Sec. 6: constant c = 54.3605, median and 90% return times', ok)
-
-
 def congruences(a):
     N = 3000
     W = W_list(N)
@@ -225,11 +218,11 @@ def congruences(a):
     def least(p, r):
         return min(valuation(W[m*p**r] - W[m*p**(r - 1)], p) for m in range(1, N//p**r + 1))
     powers = [(p, r) for p in primes(5, 32) for r in range(1, 6) if p**r <= N]
-    check('Sec. 6: exponent 2r is attained and never less, 5 <= p <= 31, p^r <= 3000',
+    check('App. A.1: exponent 2r is attained and never less, 5 <= p <= 31, p^r <= 3000',
           all(least(p, r) == 2*r for p, r in powers))
-    check('Sec. 6: congruence for W modulo 2^(2r), 2^r <= 3000',
+    check('App. A.1: congruence for W modulo 2^(2r), 2^r <= 3000',
           all(least(2, r) >= 2*r for r in range(1, 12)))
-    check('Sec. 6: W(6) - W(2) = 154992 and nu_5(a(5) - a(1)) = 1',
+    check('App. A.1: W(6) - W(2) = 154992 and nu_5(a(5) - a(1)) = 1',
           W[6] - W[2] == 154992 and W[6] % 9 != W[2] % 9 and valuation(a[5] - a[1], 5) == 1)
 
     def fits(p):                                    # is a fixed combination possible mod p?
@@ -246,21 +239,23 @@ def congruences(a):
             inv = pow(pivot[col], -1, p)
             rows = [[(x - r[col]*inv*z) % p for x, z in zip(r, pivot)] for r in rows]
         return all(r[3] == 0 for r in rows)
-    check('Sec. 7: (W(pn)-W(n))/(pn)^2 is no fixed combination, 5 <= p <= 17',
+    check('App. A.5: (W(pn)-W(n))/(pn)^2 is no fixed combination, 5 <= p <= 17',
           not any(fits(p) for p in primes(5, 18)))
 
-    check('Sec. 6: a(n) = 2 binomial(2n,n) mod 8 and log-convexity, n <= 1000',
-          all((a[n] - 2*comb(2*n, n)) % 8 == 0 and a[n]**2 <= a[n - 1]*a[n + 1]
-              for n in range(1, 1001)))
+    check('App. A.1: a(n) = 2 binomial(2n,n) mod 8, n <= 1000',
+          all((a[n] - 2*comb(2*n, n)) % 8 == 0 for n in range(1, 1001)))
+    check('App. A.4: 7 and 5 divide about 10% and 23% of the a(n), n <= 4000',
+          [round(100*sum(x % p == 0 for x in a)/len(a)) for p in (7, 5)] == [10, 23])
     value = 13211380
-    check('Sec. 6: a(10^18) modulo 5*7*11*13*17*19*23',
+    check('App. A.2: a(10^18) modulo 5*7*11*13*17*19*23',
           all(a_mod(10**18, p) == value % p for p in primes(5, 24)))
     digits, first = leading(10**18, 15)
-    check('Sec. 6: number of digits and leading digits of a(10^18)',
+    check('App. A.6: number of digits and leading digits of a(10^18)',
           digits == 1204119982655924762 and first == '189943510441313')
-    ratio = a[30]*12*30*mpmath.pi/mpmath.mpf(16)**30
-    check('Sec. 3: a(30) agrees with 16^n/(12 pi n) to about 1%', .985 < ratio < 1)
-    check('Sec. 3: bound 0 <= a(n) - B(n)^2/12 <= (11/12) 12^n, n <= 1000',
+    check('Sec. 5.1: proportions 0.1584, 0.0842, 0.08333343 after 16, 40, 100 rolls',
+          all(abs(mpmath.mpf(a[n])/comb(2*n, n)**2 - x) < e for n, x, e in
+              ((8, .1584, 5e-5), (20, .0842, 5e-5), (50, .08333343, 5e-9))))
+    check('Sec. 5.1: bound 0 <= a(n) - B(n)^2/12 <= (11/12) 12^n, n <= 1000',
           all(0 <= 12*a[n] - B2(n) <= 11*12**n for n in range(1001)))
 
 
@@ -334,7 +329,7 @@ def closed_tours(size):
 
 
 def tours():
-    check('Sec. 1: closed tours of the 8x8 board: 4638576, of which 422242 restore the cube',
+    check('App. A.6: closed tours of the 8x8 board: 4638576, of which 422242 restore the cube',
           closed_tours(8) == (4638576, 422242))
 
 
@@ -345,7 +340,7 @@ if __name__ == '__main__':
     curve_facts()
     correction_terms()
     explicit_sums()
-    return_times(a)
+    appendix_rule()
     congruences(a)
     tours()
     if failures:

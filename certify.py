@@ -4,8 +4,8 @@
   python3 certify.py 7 420 > certificates.txt
 
 Each output line "p m case" gives an m with at most two base-p digits, leading
-digit at least (p+1)/2, and p | H(m).  By the reduction theorem in Section 6 of
-the paper, such an m implies p | T(n) for almost all n.  The case is "a" if
+digit at least (p+1)/2, and p | H(m).  By the reduction theorem in Appendix A
+of the paper, such an m implies p | T(n) for almost all n.  The case is "a" if
 p | W(r) for some r < p, so that p | a(n) for almost all n, and "b" if not, so
 that p | a(n) for almost no n.
 

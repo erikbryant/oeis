@@ -1,4 +1,4 @@
-die_walks.pdf: die_walks.tex
+die_walks.pdf: die_walks.tex appendix.tex
 	latexmk -lualatex -interaction=nonstopmode -halt-on-error $<
 	rm die_walks.aux
 	rm die_walks.fdb_latexmk
