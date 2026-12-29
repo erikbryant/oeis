@@ -93,7 +93,7 @@ make                                 # build the PDF (needs latexmk and LuaLaTeX
 
 Two earlier preprints overlap with this one:
 
-- holy-liu, [*Closed walks of a rolling cube*](https://github.com/holy-liu/oeis-a403386) (December 17, 2026), is the earliest proof we know of for the estimate $a(n)\sim 16^n/(12\pi n)$, the exact formula for $a(n)$ and the size of the error. It includes a Lean formalization of the estimate.
+- Zhipeng Liu (holy-liu), [*Closed walks of a rolling cube*](https://github.com/holy-liu/oeis-a403386) (December 17, 2026), is the earliest proof we know of for the estimate $a(n)\sim 16^n/(12\pi n)$, the exact formula for $a(n)$ and the size of the error. It includes a Lean formalization of the estimate.
 - Ratrat, [*Equidistribution of cube orientations along closed square-lattice walks*](https://github.com/RatmmmhSquishyRat/a403386-cube-walks) (December 20, 2026), proves the estimate by a different method.
 
 Section 1 of our paper compares them with our work and lists what is new here.
