@@ -26,7 +26,7 @@ $$12\thinspace a(n)=\binom{2n}{n}^2+2W(n)+3T(n),$$
 
 in which each term asks a finer question about the die:
 
-| Term | Question | Growth | Order of recurrence |
+| Term | Question | Growth | Smallest order of a recurrence |
 |---|---|---|---|
 | $\binom{2n}{n}^2$ | Is it back on its square? | $16^n$ | 1 |
 | $W(n)$ | Are its three axes lined up as they began? | $12^n$ | 3 |
@@ -34,14 +34,15 @@ in which each term asks a finer question about the die:
 
 - $W(n)$ has a closed form, and its generating function is an elliptic integral.
 - $T(n)$ is an explicit triple sum. It comes from a curve of genus 4 that cannot be reduced to simpler curves, and its generating function satisfies a differential equation of order 8.
-- $a(n)$ satisfies a recurrence of order 14, and its generating function is not algebraic.
+- The orders in the table are the smallest possible. For $a(n)$ the smallest order is $11=1+3+7$; the paper also proves an explicit recurrence of order 14, which is longer but has polynomials of much lower degree.
+- The generating function of $a(n)$ is not algebraic.
 - About one return in twelve restores the die, with a relative error of about $2\thinspace(3/4)^n$.
 
 The appendix, which the main text does not use, has results on remainders and divisibility.
 
 ## Open problem
 
-Can the triple sum for $T(n)$ be reduced to a single or double sum, as $W(n)$ can? The paper lists others. Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis-A403386/issues).
+Can the triple sum for $T(n)$ be reduced to a single or double sum, as $W(n)$ can? Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis-A403386/issues).
 
 ## Files
 
@@ -55,6 +56,7 @@ Can the triple sum for $T(n)$ be reduced to a single or double sum, as $W(n)$ ca
 | `divisibility.py`, `dpow.c` | Divisibility of $a(n)$ by $p=5$ for almost all $n$, and the digit-operator dimensions for $p<170$ (needs a C compiler) |
 | `certify.py`, `certificates.txt` | Divisibility certificates for primes $7\le p<420$ |
 | `verify_claims.py` | Symbolic steps and numerical claims that no other program covers, and a check that the main paper never relies on the appendix |
+| `minimal_orders.py` | Checks for the theorem on the smallest orders |
 | `fit_recurrences.py` | The numerical search that found the recurrences |
 | `recurrence_T7.txt`, `recurrence_T.txt` | Recurrences of order 7 and 9 for $T(n)$ |
 | `recurrence_a.txt` | Recurrence of order 14 for $a(n)$ |
@@ -78,6 +80,7 @@ python3 fit_recurrences.py T         # rebuild and check recurrence_T.txt
 python3 fit_recurrences.py a         # rebuild and check recurrence_a.txt (slowest)
 
 python3 divisibility.py              # digit operators for primes p < 170 (about 20 minutes)
+python3 minimal_orders.py            # checks for the smallest orders (about 4 minutes)
 python3 certify.py 7 420             # rebuild certificates.txt (about 8 minutes)
 
 sage prove_recurrences.sage          # verify the proofs (needs SageMath)

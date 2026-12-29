@@ -21,6 +21,8 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\cth}{c_\theta}
 \newcommand{\cph}{c_\varphi}
 
@@ -36,7 +38,7 @@ Roll a die over its edges on the infinite square grid, $2n$ times. In how many w
 \[
 12\,a(n)=\binom{2n}n^2+2\,W(n)+3\,T(n),
 \]
-in which each term on the right asks a finer question about the die: is it back on its square, are its three axes lined up as they began, and is it the right way round? The first term is classical. For the second we find a closed form and a recurrence of order $3$. The third comes from a curve of genus $4$ that cannot be reduced to simpler curves; we find an explicit sum, a differential equation of order $8$ and a recurrence of order $7$. Together these give a recurrence of order $14$ for $a(n)$. They also show that about one return in twelve restores the die, with a relative error of about $2\,(3/4)^n$.
+in which each term on the right asks a finer question about the die: is it back on its square, are its three axes lined up as they began, and is it the right way round? The first term is classical. For the second we find a closed form and a recurrence of order $3$. The third comes from a curve of genus $4$ that cannot be reduced to simpler curves; we find an explicit sum, a differential equation of order $8$ and a recurrence of order $7$. These orders are the smallest possible. The smallest order of a recurrence for $a(n)$ itself is $11=1+3+7$. The equation also shows that about one return in twelve restores the die, with a relative error of about $2\,(3/4)^n$.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11A07, 11B37, 14H40, 33C75, 60G50.
@@ -108,11 +110,11 @@ How a returned die is turned can be asked in stages, each finer than the last. I
 \begin{equation}\label{eq:main}
 12\,a(n)=B(n)^2+2\,W(n)+3\,T(n),\qquad B(n)=\binom{2n}n .
 \end{equation}
-This paper is about what the three terms are. They behave very differently:
+This paper is about what the three terms are. They behave very differently. In the table, the order is that of the shortest recurrence:
 \begin{center}
 \begin{tabular}{@{}llccc@{}}
 \toprule
-& Question about the die & Growth & Order of recurrence & Genus of curve\\
+& Question about the die & Growth & Smallest order & Genus of curve\\
 \midrule
 $B(n)^2$ & Is it back on its square? & $16^n$ & $1$ & $1$\\
 $W(n)$ & Are its axes lined up? & $12^n$ & $3$ & $1$\\
@@ -122,11 +124,11 @@ $T(n)$ & Is it the right way round? & $(6+2\sqrt5)^n$ & $7$ & $4$\\
 \end{center}
 Each question is harder to answer than the one before, and matters less to the size of $a(n)$. The last, which hardly affects the count, is by far the hardest.
 
-Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} puts the pieces back together: it shows how quickly the proportion of returns that restore the die approaches $1/12$, and gives a recurrence for $a(n)$. Appendix~\ref{app} collects results about remainders and divisibility, which are not used in the main text.
+Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} puts the pieces back together: it shows how quickly the proportion of returns that restore the die approaches $1/12$, gives a recurrence for $a(n)$, and shows which orders are the smallest possible. Appendix~\ref{app} collects results about remainders and divisibility, which are not used in the main text.
 
 \paragraph{Relation to other work.} As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and from it the size of the error in Proposition~\ref{prop:asym}. By these dates, priority for these results belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found these results independently, and learned of these works only after our own proofs of them were complete.
 
-To our knowledge, the following are new: the closed form, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; and the recurrence for $a(n)$.
+To our knowledge, the following are new: the closed form, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; and the smallest orders.
 
 That some recurrence must exist follows from a theorem of Bishop~\cite{bishop}: the rolls generate a subgroup of the virtually abelian group $\Z^2\times S_4$, $a(n)$ counts the words of length $2n$ that represent the identity, and the generating function of such a count is always D-finite. The theorem does not provide a recurrence. The die is also a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; Baldi, Bougerol and Cr\'epel~\cite{baldi} did so for random walks on compact extensions of $\R^d$. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by its vertices~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics~\cite{buchin,gardner}. Closest to our question is a discussion on Mathematics Stack Exchange~\cite{mse} of closed tours of the chessboard that restore the cube, with each square visited once.
 
@@ -606,14 +608,86 @@ For all $n\ge0$, $a(n)$ satisfies a linear recurrence of order $14$ with polynom
 By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. They satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of them implies the order-14 recurrence. The degree bounds are $55$, $63$ and $267$.
 \end{proof}
 
-The recurrences were first found numerically, by fitting them to computed terms modulo many primes and reconstructing integer coefficients; the proofs do not depend on how they were found. We do not claim that their orders are minimal.
+The recurrences were first found numerically, by fitting them to computed terms modulo many primes and reconstructing integer coefficients; the proofs do not depend on how they were found.
 
-\section{Open problems}
+\subsection{These orders are the smallest possible}\label{sec:minimal}
 
-\begin{enumerate}[label=\arabic*.]
-\item \textbf{A simpler sum for $T(n)$.} Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? We know of no obstruction: generating functions of single binomial sums can be periods of families of varieties of any dimension. For $W(n)$ a single sum suffices.
-\item \textbf{Minimality.} Is $8$ the smallest order of a differential equation for the generating function of $T(n)$, and what are the smallest orders of recurrences for $T(n)$ and $a(n)$? Theorem~\ref{thm:simple} alone does not settle the first question: a simple Jacobian with real multiplication would split the periods.
+The recurrence of order $14$ is not the shortest one for $a(n)$. The smallest order is $11=1+3+7$: each of the three questions about the die contributes its own part, and nothing can be saved.
+
+\begin{theorem}\label{thm:minimal}
+\begin{enumerate}[label=(\alph*)]
+\item The generating function $G(y)=\sum_nT(n)y^n$ satisfies no linear differential equation of order less than $8$ with polynomial coefficients. For the generating function of $a(n)$ the smallest order is $12$.
+\item The smallest orders of linear recurrences with polynomial coefficients, valid for all sufficiently large $n$, are $1$ for $B(n)^2$, $3$ for $W(n)$, $7$ for $T(n)$ and $11$ for $a(n)$.
 \end{enumerate}
+\end{theorem}
+
+The proof studies what happens to a generating function when it is continued analytically along a loop. All the functions here can be continued along every path in $\C$ that avoids a finite set of points, which we take to include $0$. Continuing $f$ along closed paths gives its \emph{branches}; let $X_f$ be the vector space they span near a base point. If a linear differential equation with polynomial coefficients holds for $f$, it holds for every branch, so its order is at least $\dim X_f$. For a point $c$, let $T_c$ be the linear map of $X_f$ given by continuation along a path to a point near $c$, once around $c$, and back. A different path replaces $T_c$ by a conjugate, so the rank of $T_c-1$ depends only on $c$. It is $0$ if no branch has a singularity at $c$.
+
+\begin{lemma}\label{lem:order}
+Let $f(y)=\sum_ns(n)y^n$, and suppose that $\sum_{i=0}^rp_i(n)\,s(n+i)=0$ for all sufficiently large $n$, with polynomials $p_i$ that are not all zero. If $X_f$ has finite dimension, then
+\[
+r\ \ge\ \sum_{c\ne0}\operatorname{rank}(T_c-1).
+\]
+\end{lemma}
+\begin{proof}
+Let $\vartheta=y\,d/dy$, so that $\vartheta y^n=ny^n$. Multiplying the recurrence by $y^{n+r}$ and summing over $n$ shows that $\sum_iy^{r-i}p_i(\vartheta-i)f$ is a polynomial in $y$. Applying $\prod_{e\le N}(\vartheta-e)$, with $N$ its degree, gives an equation $L'f=0$. Let $d$ be the order of $L'$. The coefficient $\ell(y)$ of $\vartheta^d$ is a nonzero polynomial of degree at most $r$, since the operators $y^{r-i}p_i(\vartheta-i)$ of the highest order contribute different powers of $y$.
+
+For $c\ne0$ let $m_c\ge0$ be the order to which $\ell$ vanishes at $c$. By Malgrange's index theorem~\cite{malgrange}, $L'$ has at least $d-m_c$ linearly independent solutions that are holomorphic at $c$. Continuation around $c$ fixes these, so on the $d$-dimensional space of all solutions near $c$ the map $T_c-1$ has rank at most $m_c$. This space contains the continuations of all elements of $X_f$, so the rank on $X_f$ is at most $m_c$ too. Summing over $c$ gives at most $\deg\ell\le r$.
+\end{proof}
+
+\paragraph{The branches of $G$.} Let $C_y$ be the curve $v^2=F(P,y)$, for $y$ in the set $U$ of all $y\ne0$ for which $F$ has ten different roots. The leading coefficient of $F$ in $P$ is constant, so these roots are the branch points of $C_y$ over the $P$-line. A loop in $U$ moves the roots around each other and returns them to their places, and so acts on the homology $H=H_1(C_y,\C)$, which has dimension $8$. We write $\langle\cdot,\cdot\rangle$ for the intersection form.
+
+\begin{lemma}\label{lem:local}
+\begin{enumerate}[label=(\alph*)]
+\item At $c=\frac7{64}$ and at $c=\frac{3\pm\sqrt5}8$ the map $T_c$ on $H$ is $x\mapsto x\pm\langle x,\delta\rangle\,\delta$ for some $\delta\ne0$. So $T_c-1$ has rank $1$.
+\item At $c=1$ and at $c=\frac19$ the rank of $T_c-1$ on $H$ is $1$, and at $c=\frac14$ it is $2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The discriminant of $F$ with respect to $P$ is a constant times
+\[
+y^3(y-1)^2(4y-1)^{14}(9y-1)^{12}(64y-7)(16y^2-12y+1).
+\]
+
+(a) These are simple zeros. So exactly two roots collide, their difference is $\sqrt{y-c}$ times a function that is holomorphic and nonzero at $c$, and going around $c$ exchanges them by a half turn. This half turn lifts to the Dehn twist along the closed curve $\delta$ that lies over the segment between the two roots, and a Dehn twist acts on homology by the formula stated~\cite[Chapters 6 and 9]{farb}. A curve over a path from one of the two roots to a third meets $\delta$ exactly once, so $\delta\ne0$.
+
+(b) Here the colliding roots are as follows: two roots at $P=-1$ for $c=1$; four at $P=\frac13$ for $c=\frac19$; four at $P=2$ and two at $P=0$ for $c=\frac14$. In each case the lowest-order part of $F$ at the point $(P,c)$ splits into different linear factors, so the roots that meet there are holomorphic functions of $y$ with different derivatives at $c$. Going around $c$ therefore turns each group of colliding roots once around, as a rigid body, and does nothing else. In other words, it is the Dehn twist along the boundary of a disc $\Delta$ that contains the group. Because $\Delta$ contains an even number of branch points, two closed curves in $C_y$ lie over its boundary, and the twist lifts to the product of the Dehn twists along them. These two curves together bound the part of $C_y$ over $\Delta$, so up to orientation they have the same class $\delta$. Hence the group contributes $\pm2\langle x,\delta\rangle\,\delta$ to $T_c(x)-x$.
+
+A path from a root in $\Delta$ to a root outside all the discs, which crosses the boundary of $\Delta$ once and avoids the other discs, lies under a closed curve that meets the curve $\delta$ of $\Delta$ exactly once and does not meet those of the other discs. There are always roots outside the discs. So the classes $\delta$ belonging to different discs are linearly independent, and the rank of $T_c-1$ is the number of discs.
+\end{proof}
+
+\begin{lemma}\label{lem:irreducible}
+No subspace of $H$ other than $0$ and $H$ is mapped to itself by all loops in $U$.
+\end{lemma}
+\begin{proof}
+Let $H_\Q=H_1(C_y,\Q)$. By Deligne~\cite[Section 4.2]{deligne}, $H_\Q$, and hence $H$, is a direct sum of irreducible representations of the fundamental group of $U$. Let $T$ be the map $T_c$ at $c=\frac7{64}$. Since $T-1$ has rank $1$, it is nonzero on exactly one irreducible summand $S$ of $H$, and no other summand is isomorphic to $S$. Since $T$ is defined over $\Q$, every automorphism of $\C$ maps $S$ to a summand with the same property, that is, to $S$ itself. So $S$ comes from a subspace $S_\Q$ of $H_\Q$.
+
+Let $e$ be the projection of $H$ onto $S$ along the other summands. It lies in the center of the algebra $E$ of all linear maps of $H$ that commute with the loops. By the theorem of the fixed part~\cite[Section 4.1]{deligne}, the Hodge structure of the curves $C_y$ induces one on $E$, which is given by an action of the circle group on $E$ by automorphisms of the algebra. The center of $E$ is a product of finitely many copies of $\C$, so it has only finitely many automorphisms, and the circle, being connected, acts on it trivially. Hence $e$ respects the Hodge structure of every $C_y$. By the equivalence between families of abelian varieties and such families of Hodge structures~\cite[4.4.3]{deligne}, a multiple of $e$ is an endomorphism of the Jacobian of $v^2=F(P,y)$ over $\C(y)$. By Theorem~\ref{thm:simple} this Jacobian is simple, also over an algebraic closure, so $e$ is $0$ or $1$. Since $S\ne0$, $S=H$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minimal}]
+\emph{The function $G$.} Send each $\gamma\in H$ to the function $\oint_\gamma\Omega\,dP/v$ of $y$. This map is compatible with continuation along loops, so its kernel is mapped to itself by all loops. The differential $\Omega\,dP/v$ is holomorphic and not zero, so it has a nonzero period, and by Lemma~\ref{lem:irreducible} the kernel is $0$. So the periods form a space of dimension $8$ on which the loops act as on $H$. By the proof of Theorem~\ref{thm:residue}, $G$ is a combination of integrals of $\Omega\,dP/v$ over circles around $1$, $i$ and $-i$. For small $y\ne0$ each circle encloses exactly two roots of $F$, so it lifts to a closed curve on $C_y$, and $G$ is one of the periods. As $G\ne0$, irreducibility gives that $X_G$ is the whole space of periods. So $\dim X_G=8$, which with Theorem~\ref{thm:ode} proves the first part of (a). By Lemma~\ref{lem:local} the ranks of $T_c-1$ for $c\ne0$ add up to at least
+\[
+1+1+1+1+1+2=7,
+\]
+and Lemma~\ref{lem:order} shows that every recurrence for $T(n)$ has order at least $7$. Theorem~\ref{thm:Trec} provides one of order $7$.
+
+\emph{The other two functions.} Let $E(z)={}_2F_1(\frac12,\frac12;1;z)$. Then $\sum_nB(n)^2y^n=E(16y)$ and, by the proof of Theorem~\ref{thm:elliptic}, $w(y)=E(z)$ with $z=16y(1-3y)$. The branches of $E$ span a space with basis $E(z)$, $E(1-z)$. Continuation around $z=0$ fixes $E(z)$ and adds a nonzero multiple of it to $E(1-z)$; around $z=1$ the roles are exchanged. So each of the two maps $T-1$ has rank $1$, and no line is mapped to itself by both. As $y$ goes from $0$ to $\frac1{12}$, $z$ increases from $0$ to $1$, and $dz/dy\ne0$ at both ends. So $X_w$ also has dimension $2$ and is irreducible, and the same holds for $E(16y)$. For $E(16y)$ the only $c\ne0$ with $T_c\ne1$ is $\frac1{16}$. For $w$ they are $\frac1{12}$ and $\frac14$, where $z=1$, and $\frac13$, where $z=0$; there too $dz/dy\ne0$, so each rank is $1$. By Lemma~\ref{lem:order} the orders for $B(n)^2$ and $W(n)$ are at least $1$ and $3$, and recurrences of these orders are known.
+
+\emph{The function for $a(n)$.} Let $A(y)=\sum_na(n)y^n$. By Theorem~\ref{thm:formula}, $12A(y)=E(16y)+2w(y)+3G(y)$. The three functions generate irreducible spaces of dimensions $2$, $2$ and $8$. The first two are not isomorphic, since going around $\frac1{16}$ acts trivially only on the second. So the sum of the three spaces is direct, and the branches of a sum of nonzero elements, one from each, span all of it. Therefore $\dim X_A=2+2+8=12$, and the ranks of $T_c-1$ on $X_A$ add up to at least $1+3+7=11$. This proves the lower bounds.
+
+They are attained. By their recurrences, all shifts of the sequences $B(n)^2$, $W(n)$ and $T(n)$ are, for large $n$, combinations of the $11$ sequences
+\[
+B(n)^2,\quad W(n),\dots,W(n+2),\quad T(n),\dots,T(n+6)
+\]
+whose coefficients are rational functions of $n$. So the $12$ sequences $a(n),\dots,a(n+11)$ are linearly dependent over the rational functions, which gives a recurrence of order at most $11$. In the same way $A$ and its first $12$ derivatives are combinations of $2+2+8=12$ functions, which gives a differential equation of order at most $12$.
+\end{proof}
+
+The program \texttt{minimal\_orders.py} checks the facts about colliding roots exactly. It also follows the ten roots around each point $c$ numerically and computes the action on $H$. This confirms the ranks in Lemma~\ref{lem:local}, and it confirms Lemma~\ref{lem:irreducible} in a way that does not use Theorem~\ref{thm:simple}. A search modulo a prime suggests that the recurrence of order $11$ for $a(n)$ has polynomial coefficients of degree $73$. The recurrence of order $14$ in Theorem~\ref{thm:arec}, with degree $27$, is longer but takes only about half as many numbers to write down.
+
+\section{An open problem}
+
+Can the triple sum for $T(n)$ in Theorem~\ref{thm:sum} be reduced to a single or double sum? For $W(n)$ a single sum suffices. We know of no obstruction: generating functions of single binomial sums can be periods of families of varieties of any dimension.
 
 \section{Reproducibility}
 
@@ -624,6 +698,7 @@ The following files accompany this paper. They are available at \url{https://git
 \item \texttt{ode\_T.txt}: the polynomials of Theorem~\ref{thm:ode}. Line $i+1$ lists the coefficients of $L_i(y)$, constant term first.
 \item \texttt{recurrence\_T7.txt}, \texttt{recurrence\_a.txt}: the recurrences of Theorems~\ref{thm:Trec} and~\ref{thm:arec}. Line $i+1$ lists the integer coefficients of $p_i(n)$, constant term first, where $\sum_ip_i(n)\,s(n+i)=0$ and $s$ is $T$ or $a$.
 \item \texttt{verify\_claims.py}: the symbolic steps in the proofs of Proposition~\ref{prop:asym} and Theorem~\ref{thm:Wrec}, and numerical checks (requires \texttt{sympy} and \texttt{mpmath}).
+\item \texttt{minimal\_orders.py}: the facts about colliding roots in the proof of Lemma~\ref{lem:local}, with independent checks of Theorem~\ref{thm:minimal} (requires \texttt{sympy}, \texttt{mpmath} and \texttt{python-flint}).
 \item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming; \texttt{terms.txt} holds its output for $0\le n\le101$.
 \end{itemize}
 
@@ -642,8 +717,12 @@ Claude, an AI system developed by Anthropic, was used extensively in this work. 
 \bibitem{buchin} K.~Buchin, M.~Buchin, E.~D.~Demaine, M.~L.~Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian, On rolling cube puzzles, in \emph{Proc.\ 19th Canadian Conference on Computational Geometry (CCCG 2007)}, Ottawa, 2007, 141--144.
 \bibitem{byrd} P.~F.~Byrd and M.~D.~Friedman, \emph{Handbook of Elliptic Integrals for Engineers and Scientists}, 2nd ed., Springer, 1971.
 \bibitem{davis} D.~Davis, V.~Dods, C.~Traub and J.~Yang, Geodesics on the regular tetrahedron and the cube, \emph{Discrete Math.} \textbf{340} (2017), 3183--3196; arXiv:1508.03546.
+\bibitem{deligne} P. Deligne, Th\'eorie de Hodge, II, \emph{Inst. Hautes \'Etudes Sci. Publ. Math.} \textbf{40} (1971), 5--57.
+
 \bibitem{diaconis} P.~Diaconis, \emph{Group Representations in Probability and Statistics}, IMS Lecture Notes--Monograph Series \textbf{11}, Institute of Mathematical Statistics, Hayward, CA, 1988.
 \bibitem{faltingschai} G.~Faltings and C.-L.~Chai, \emph{Degeneration of Abelian Varieties}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{22}, Springer, 1990.
+\bibitem{farb} B. Farb and D. Margalit, \emph{A Primer on Mapping Class Groups}, Princeton Mathematical Series 49, Princeton University Press, 2012.
+
 \bibitem{flajolet} P.~Flajolet, Analytic models and ambiguity of context-free languages, \emph{Theoret.\ Comput.\ Sci.} \textbf{49} (1987), 283--309.
 \bibitem{gardner} M.~Gardner, Mathematical games, \emph{Scientific American} \textbf{232} (1975), no.~3, 112--116; see also \emph{Time Travel and Other Mathematical Bewilderments}, W.~H.~Freeman, 1988, Chapter~9.
 \bibitem{granville} A.~Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, in \emph{Organic Mathematics}, CMS Conf.\ Proc.\ \textbf{20} (1997), 253--276.
@@ -651,6 +730,8 @@ Claude, an AI system developed by Anthropic, was used extensively in this work. 
 \bibitem{hegyvari} N.~Hegyv\'ari, On deterministic and random rolling of polyhedra, \emph{Int.\ Electron.\ J.~Geom.} \textbf{9} (2016), no.~1, 85--88.
 \bibitem{kramli} A.~Kr\'amli and D.~Sz\'asz, Random walks with internal degrees of freedom. I. Local limit theorems, \emph{Z.~Wahrsch.\ Verw.\ Gebiete} \textbf{63} (1983), 85--95.
 \bibitem{holyliu} Z.~Liu (holy-liu), \emph{Closed walks of a rolling cube}, preprint with Lean formalization, December 17, 2026, \url{https://github.com/holy-liu/oeis-a403386}.
+\bibitem{malgrange} B. Malgrange, Sur les points singuliers des \'equations diff\'erentielles, \emph{Enseign. Math. (2)} \textbf{20} (1974), 147--176.
+
 \bibitem{moorepach} K.~Moore and J.~Pach, On traces of randomly rolling polytopes, arXiv:2608.05721, 2026.
 \bibitem{mse} Mathematics Stack Exchange, \emph{Rolling a unit cube on a chessboard}, question 5126147 by coffeemath, February 24, 2026, with answers by Matt, mathmandan, user1728960 and others, \url{https://math.stackexchange.com/questions/5126147/rolling-a-unit-cube-on-a-chessboard}.
 \bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A403386, \url{https://oeis.org/A403386}.
