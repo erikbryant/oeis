@@ -5,13 +5,14 @@
   python3 compute.py mod N P       a(N) mod P, prime 5 <= P < 50, N as large as you like
   python3 compute.py sum N P       a(0) + ... + a(N) mod P, same limits
   python3 compute.py digits N [K]  number of digits and first K digits of a(N)
-  python3 compute.py test          check everything against exact values (a few minutes)
+  python3 compute.py test          check everything against exact values
 
 Example: python3 compute.py mod 10**18 7
 
 "exact" reads recurrence_T7.txt.  "mod" and "sum" need numpy and use the base-P
 digits of 2N; the method is explained in the paper.  "digits" needs mpmath.
 """
+import os
 import sys
 from collections import defaultdict
 from functools import lru_cache
@@ -20,6 +21,9 @@ from math import comb
 sys.setrecursionlimit(10000)
 if hasattr(sys, 'set_int_max_str_digits'):
     sys.set_int_max_str_digits(0)
+
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def B2(n):
@@ -38,7 +42,7 @@ def W_list(N):
 
 def T_list(N):
     """T(0..N): order-7 recurrence."""
-    with open('recurrence_T7.txt') as f:
+    with open(os.path.join(HERE, 'recurrence_T7.txt')) as f:
         R = [[int(c) for c in line.split()][::-1] for line in f if line.strip()]
     t = [3, 12, 84, 672, 5716, 50352, 453792]
     for n in range(N - 6):
@@ -191,47 +195,12 @@ def leading(n, k=20):
     return e + 1, str(int(mpmath.floor(mpmath.power(10, lg - e + k - 1))))
 
 
-# Digit patterns of 2n (lowest digit first) that force T(n) = 0 mod p.
-KILL = {5: (1, 2, 2, 3, 2, 3), 7: (1, 2, 3, 3), 11: (1, 5, 7, 5), 13: (1, 3, 7, 2, 5),
-        17: (1, 13, 0, 1), 19: (0, 1, 2, 13, 9), 23: (0, 1, 2, 5, 20, 19),
-        29: (1, 2, 13), 31: (1, 19, 12, 21), 37: (1, 9, 14, 21), 41: (1, 32, 0, 15),
-        43: (1, 40, 39, 33), 47: (1, 3, 36, 17)}
-
-
-def kills(p, word):
-    """Is every polynomial reachable from START sent to 0 by the pattern?"""
-    E, basis = table(p, False), []
-
-    def new(R):                                 # reduce by the basis; extend it
-        R = dict(R)
-        for key, B in basis:
-            c = R.get(key, 0)
-            if c:
-                R = {k: v % p for k, v in lin((1, R), (-c, B)).items() if v % p}
-        if R:
-            key = min(R)
-            inv = pow(R[key], -1, p)
-            basis.append((key, {k: v*inv % p for k, v in R.items()}))
-    new({k: v % p for k, v in START.items() if v % p})
-    i = 0
-    while i < len(basis):
-        for d in range(p):
-            new(E.step(basis[i][1], d))
-        i += 1
-    for _, R in basis:
-        for d in word:
-            R = E.step(R, d)
-        if R:
-            return False
-    return True
-
-
 def test():
     N = 600
     a = exact_list(N)
     assert a[:9] == [1, 4, 28, 232, 2108, 20464, 210432, 2286960, 26242524]
     try:
-        with open('terms.txt') as f:
+        with open(os.path.join(HERE, 'terms.txt')) as f:
             for line in f:
                 if line.strip():
                     n, v = map(int, line.split())
@@ -248,9 +217,6 @@ def test():
     for n in (401, 500, 600):
         assert leading(n, 30) == (len(str(a[n])), str(a[n])[:30])
     print('ok  digits: n = 401, 500, 600')
-    for p, word in KILL.items():
-        assert kills(p, word)
-        print('ok  p = %d: digits %s of 2n force T(n) = 0' % (p, word), flush=True)
 
 
 if __name__ == '__main__':

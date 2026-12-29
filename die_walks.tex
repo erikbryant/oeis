@@ -3,7 +3,13 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,array}
 \usepackage{enumitem}
+\usepackage{tikz}
 \usepackage{hyperref}
+\hypersetup{
+  pdftitle={Closed Walks of a Rolling Die: Exact Enumeration and Asymptotics},
+  pdfauthor={Erik Bryant},
+  pdfkeywords={rolling cube, lattice walks, exact enumeration, P-recursive sequences, supercongruences}
+}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -31,9 +37,13 @@
 A die sits on a square of the infinite square lattice and is rolled over one of its bottom edges onto a neighboring square, $2n$ times. We count the walks that end on the starting square with the die in exactly its starting orientation. We prove an exact formula expressing the resulting integer sequence $a(n)$ in terms of three sequences, one for each dimension of the irreducible representations of $S_4$. The first is the square of the central binomial coefficient. For the second we give closed forms, a generating function in terms of the arithmetic--geometric mean, a recurrence of order $3$, and an interpretation as a count of closed walks of a chess king. We also prove that, as $n\to\infty$, $a(n)$ is approximated by $\binom{2n}{n}^2/12$ with an error asymptotic to $12^n/(6\pi n)$. For the third we give an explicit triple sum, reduce the generating function to residues on a curve of genus $4$, and derive a differential equation of order $8$. From this we prove explicit linear recurrences with polynomial coefficients for the third sequence and for $a(n)$, of orders $7$ and $14$. Finally, we prove the supercongruence $W(mp^r)\equiv W(mp^{r-1})\pmod{p^{2r}}$ for all primes $p\ge5$, and show that for each prime $5\le p<420$ the multiples of $p$ among the $a(n)$ have density $0$ or $1$, with a simple criterion deciding which. Using Cartier operators on the curve of genus $4$, we reduce this density statement for any prime $p\ge7$ to the divisibility by $p$ of a single term of one explicit sequence.
 \end{abstract}
 
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11A07, 11B37, 14H40, 33C75, 60G50.
+
+\noindent\textbf{Keywords:} rolling cube, lattice walks, exact enumeration, P-recursive sequences, supercongruences, hyperelliptic curves.
+
 \section{The problem}
 
-A cube (a die) sits on one square of the infinite square lattice. A step rolls it over one of its four bottom edges onto the adjacent square: north, south, east or west. All $4^{2n}$ sequences of $2n$ steps are allowed, including immediate reversals and revisits of squares. The term $a(n)$ counts the sequences that end on the starting square with the die in exactly its starting orientation (same top, north and east faces). This sequence is entry A403386 in the On-Line Encyclopedia of Integer Sequences (OEIS)~\cite{oeis}.
+A cube (a die) sits on one square of the infinite square lattice. A step rolls it over one of its four bottom edges onto the adjacent square: north, south, east or west. All $4^{2n}$ sequences of $2n$ steps are allowed, including immediate reversals and revisits of squares. The term $a(n)$ counts the sequences that end on the starting square with the die in exactly its starting orientation (same top, north and east faces). This sequence is entry A403386 in the On-Line Encyclopedia of Integer Sequences (OEIS)~\cite{oeis}, which the present author contributed in December 2026.
 
 If the orientation condition is dropped, the count is $\binom{2n}{n}^2$ (OEIS A002894). The first difference is at $n=2$. Of the $36$ closed $4$-step walks, the $8$ that go once around a unit square (NESW, NWSE, ENWS, ESWN, SENW, SWNE, WNES, WSEN) leave the die twisted, so $a(2)=36-8=28$.
 
@@ -47,7 +57,58 @@ For the loop NESW the net rotation is
 \[
 R_WR_SR_ER_N=\begin{pmatrix}0&0&-1\\1&0&0\\0&-1&0\end{pmatrix}.
 \]
-This is not the identity matrix, so the die comes back twisted and the loop is not counted.
+This is not the identity matrix, so the die comes back twisted and the loop is not counted (Figure~\ref{fig:loop}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round]
+\begin{scope}[xshift=0cm]
+\draw[fill=white] (0,0) rectangle (1,1);
+\draw[fill=black!8] (0,1)--(0.42,1.36)--(1.42,1.36)--(1,1)--cycle;
+\draw[fill=black!20] (1,0)--(1.42,0.36)--(1.42,1.36)--(1,1)--cycle;
+\node at (0.5,0.5) {$5$};
+\node at (0.71,1.18) {$1$};
+\node at (1.21,0.68) {$3$};
+\end{scope}
+\draw[->] (1.65,0.68)--node[above]{$N$}(2.75,0.68);
+\begin{scope}[xshift=3cm]
+\draw[fill=white] (0,0) rectangle (1,1);
+\draw[fill=black!8] (0,1)--(0.42,1.36)--(1.42,1.36)--(1,1)--cycle;
+\draw[fill=black!20] (1,0)--(1.42,0.36)--(1.42,1.36)--(1,1)--cycle;
+\node at (0.5,0.5) {$6$};
+\node at (0.71,1.18) {$5$};
+\node at (1.21,0.68) {$3$};
+\end{scope}
+\draw[->] (4.65,0.68)--node[above]{$E$}(5.75,0.68);
+\begin{scope}[xshift=6cm]
+\draw[fill=white] (0,0) rectangle (1,1);
+\draw[fill=black!8] (0,1)--(0.42,1.36)--(1.42,1.36)--(1,1)--cycle;
+\draw[fill=black!20] (1,0)--(1.42,0.36)--(1.42,1.36)--(1,1)--cycle;
+\node at (0.5,0.5) {$6$};
+\node at (0.71,1.18) {$4$};
+\node at (1.21,0.68) {$5$};
+\end{scope}
+\draw[->] (7.65,0.68)--node[above]{$S$}(8.75,0.68);
+\begin{scope}[xshift=9cm]
+\draw[fill=white] (0,0) rectangle (1,1);
+\draw[fill=black!8] (0,1)--(0.42,1.36)--(1.42,1.36)--(1,1)--cycle;
+\draw[fill=black!20] (1,0)--(1.42,0.36)--(1.42,1.36)--(1,1)--cycle;
+\node at (0.5,0.5) {$4$};
+\node at (0.71,1.18) {$1$};
+\node at (1.21,0.68) {$5$};
+\end{scope}
+\draw[->] (10.65,0.68)--node[above]{$W$}(11.75,0.68);
+\begin{scope}[xshift=12cm]
+\draw[fill=white] (0,0) rectangle (1,1);
+\draw[fill=black!8] (0,1)--(0.42,1.36)--(1.42,1.36)--(1,1)--cycle;
+\draw[fill=black!20] (1,0)--(1.42,0.36)--(1.42,1.36)--(1,1)--cycle;
+\node at (0.5,0.5) {$4$};
+\node at (0.71,1.18) {$5$};
+\node at (1.21,0.68) {$6$};
+\end{scope}
+\end{tikzpicture}
+\caption{The loop NESW, seen from the south-east and above: the faces shown are the top, the south face (front) and the east face (right), and opposite faces add up to $7$. The die is back on its starting square after the fourth roll, but not in its starting orientation.}\label{fig:loop}
+\end{figure}
 
 The other seven loops need no new calculation. A cyclic shift of a closed word (NESW $\to$ ESWN $\to$ SWNE $\to$ WNES) changes the net rotation $g$ to $R\,g\,R^{-1}$, where $R$ is the roll moved from the front to the back of the word, and this is the identity only if $g$ is. The inverse of a closed walk is its reverse with every step flipped; its net rotation is $g^{-1}$, which again is the identity only if $g$ is. The inverse of NESW is ENWS, which is a cyclic shift of NWSE. Hence all eight loops, the four cyclic shifts of NESW and the four of NWSE, leave the die twisted.
 
@@ -67,7 +128,7 @@ a(n) & 1 & 4 & 28 & 232 & 2108 & 20464 & 210432 & 2286960 & 26242524
 \end{array}
 \]
 
-\paragraph{Relation to other work on this sequence.} Two unrefereed preprints, both prompted by the OEIS entry, contain some of our results. The entry conjectured that $a(n)\sim16^n/(12\pi n)$, and reported numerical evidence, at $n=100$ and $n=200$, that the relative error decays geometrically. The earlier preprint, by Zhipeng Liu~\cite{holyliu}, is dated December 17, 2026. It proves the conjecture by an elementary cancellation argument that gives the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ for all $n\ge0$; this part comes with a formalization in Lean. It then derives, by Fourier averaging, the exact formula of Theorem~\ref{thm:formula}, with $W(n)$ and $T(n)$ as the torus averages \eqref{eq:W} and \eqref{eq:T}, and from it $W(n)\sim12^n/(\pi n)$ and the second-order term of $a(n)$ in Proposition~\ref{prop:asym}, which explains the observed decay. The accompanying program also computes $W(n)$ by the second sum in Lemma~\ref{lem:Wdouble}. By these dates, priority for these results belongs to Liu. We found them independently, and learned of that work only on December 29, 2026, after our own proofs were complete.
+\paragraph{Relation to other work on this sequence.} Two unrefereed preprints, both prompted by the OEIS entry, contain some of our results. As first published, the entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$, and reported numerical evidence, at $n=100$ and $n=200$, that the relative error decays geometrically. The earlier preprint, by Zhipeng Liu~\cite{holyliu}, is dated December 17, 2026. It proves the conjecture by an elementary cancellation argument that gives the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ for all $n\ge0$; this part comes with a formalization in Lean, and the OEIS entry now records it as a proof of the conjecture. It then derives, by Fourier averaging, the exact formula of Theorem~\ref{thm:formula}, with $W(n)$ and $T(n)$ as the torus averages \eqref{eq:W} and \eqref{eq:T}, and from it $W(n)\sim12^n/(\pi n)$ and the second-order term of $a(n)$ in Proposition~\ref{prop:asym}, which explains the observed decay. The accompanying program also computes $W(n)$ by the second sum in Lemma~\ref{lem:Wdouble}. By these dates, priority for these results belongs to Liu. We found them independently, and learned of that work only on December 29, 2026, after our own proofs were complete.
 
 The second preprint, by Ratrat~\cite{ratrat}, is dated December 20, 2026. It proves $a(n)=\binom{2n}{n}^2/12+O(\lambda^n)$ for some unspecified $\lambda<16$, and with it the same leading asymptotics. We learned of it after completing our own proof of that statement. It shares our starting point: the action of $S_4$ on the body diagonals, the restriction to $A_4$ after an even number of steps, Fourier averaging over the torus with values in the group algebra of $S_4$, and the observation that the trivial representation contributes $\binom{2n}{n}^2/12$. Ratrat then bounds everything outside the trivial part at once, by a spectral-gap and compactness argument, whereas we split that part into irreducible representations and evaluate each one.
 
@@ -85,7 +146,7 @@ The following are, to our knowledge, new here:
 \[
 \bigl((1,0),R_E\bigr),\quad\bigl((-1,0),R_W\bigr),\quad\bigl((0,1),R_N\bigr),\quad\bigl((0,-1),R_S\bigr).
 \]
-(The rolls are rotations about fixed world axes, so they commute with translations and the product is direct.) A word in these generators represents the identity exactly when the walk that takes its letters in reverse order ends on the starting square in the starting orientation. Reversing words is a bijection, so $a(n)$ is the number of words of length $2n$ that represent the identity. Bishop~\cite{bishop} shows that the generating function of such a sequence is always the diagonal of a rational function, hence D-finite. This guarantees that $a(n)$ satisfies some linear recurrence with polynomial coefficients, but does not provide one. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by the vertices under deterministic or random rolling~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics. Gardner popularized puzzles in which a cube is rolled over a board~\cite{gardner}, and Buchin et al.~\cite{buchin} study their computational complexity. Such puzzles ask for a particular path, usually with labels to match or with each cell visited at most once, rather than for the number of all closed walks. Closest to our question is a discussion on Mathematics Stack Exchange~\cite{mse}, from February and March 2026, of closed tours of the $8\times8$ chessboard that visit every square once and restore the cube. The answers there embed the rolls in $\Z^2\times S_4$ as above, observe that only the $12$ orientations in $A_4$ can occur after an even number of rolls, and expect from this that about one tour in twelve restores the cube. An exhaustive search reported there finds that $422{,}242$ of the $4{,}638{,}576$ tours do, about $9.1\%$; we have confirmed both numbers. Closed walks that may revisit squares are not counted there. In probability, the die is an example of a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; results of this kind concern leading asymptotics, not exact counts. A search of this literature turned up no exact count, other than those of~\cite{holyliu} and~\cite{basilbot}, of the closed walks considered here, in which squares may be revisited freely.
+(The rolls are rotations about fixed world axes, so they commute with translations and the product is direct.) A word in these generators represents the identity exactly when the walk that takes its letters in reverse order ends on the starting square in the starting orientation. Reversing words is a bijection, so $a(n)$ is the number of words of length $2n$ that represent the identity. Bishop~\cite{bishop} shows that the generating function of such a sequence is always the diagonal of a rational function, hence D-finite. This guarantees that $a(n)$ satisfies some linear recurrence with polynomial coefficients, but does not provide one. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by the vertices under deterministic or random rolling~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics. Gardner popularized puzzles in which a cube is rolled over a board~\cite{gardner}, and Buchin et al.~\cite{buchin} study their computational complexity. Such puzzles ask for a particular path, usually with labels to match or with each cell visited at most once, rather than for the number of all closed walks. Closest to our question is a discussion on Mathematics Stack Exchange~\cite{mse}, from February and March 2026, of closed tours of the $8\times8$ chessboard that visit every square once and restore the cube. The answers there embed the rolls in $\Z^2\times S_4$ as above, observe that only the $12$ orientations in $A_4$ can occur after an even number of rolls, and expect from this that about one tour in twelve restores the cube. An exhaustive search reported there finds that $422{,}242$ of the $4{,}638{,}576$ tours do, about $9.1\%$; we have confirmed both numbers with \texttt{verify\_claims.py}. Closed walks that may revisit squares are not counted there. In probability, the die is an example of a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; Baldi, Bougerol and Cr\'epel~\cite{baldi} did so for random walks on compact extensions of $\R^d$. Results of this kind concern leading asymptotics, not exact counts. A search of this literature turned up no exact count, other than those of~\cite{holyliu} and~\cite{basilbot}, of the closed walks considered here, in which squares may be revisited freely.
 
 \section{Summary of results}
 
@@ -274,7 +335,7 @@ We now apply Laplace's method on the torus. Fix small disjoint neighborhoods of 
 W(n)\sim 2\cdot\frac{12^n}{4\pi^2}\int_{\R^2}e^{-n(u^2+v^2)/2}\,du\,dv=\frac{12^n}{\pi n}.
 \]
 
-\emph{Upper bound for the eigenvalues of $M^2$.} The matrix $H=\tfrac12M$ of Section~\ref{sec:contributions} is Hermitian, so its eigenvalues $\mu$ are real and the eigenvalues of $M^2$ are $4\mu^2\ge0$. We show that $|\mu|\le\gamma$ at every point of the torus. Let $v$ be a unit eigenvector and put $X=|v_1|^2$, $Y=|v_2|^2$, $Z=|v_3|^2$, so that $X+Y+Z=1$. Bounding each entry of $\mu=v^*Hv$ and then applying Cauchy--Schwarz to the terms in $\theta$ and to those in $\varphi$,
+\emph{Upper bound for the eigenvalues of $M^2$.} The matrix $\widehat M=\tfrac12M$ of Section~\ref{sec:contributions} is Hermitian, so its eigenvalues $\mu$ are real and the eigenvalues of $M^2$ are $4\mu^2\ge0$. We show that $|\mu|\le\gamma$ at every point of the torus. Let $v$ be a unit eigenvector and put $X=|v_1|^2$, $Y=|v_2|^2$, $Z=|v_3|^2$, so that $X+Y+Z=1$. Bounding each entry of $\mu=v^*\widehat Mv$ and then applying Cauchy--Schwarz to the terms in $\theta$ and to those in $\varphi$,
 \begin{align*}
 |\mu|&\le\bigl(Y|\cos\theta|+2\sqrt{XZ}\,|\sin\theta|\bigr)+\bigl(X|\cos\varphi|+2\sqrt{YZ}\,|\sin\varphi|\bigr)\\
 &\le\sqrt{Y^2+4XZ}+\sqrt{X^2+4YZ}.
@@ -295,9 +356,9 @@ with
 \]
 Since $0\le X\le Y$ and $\beta>0$, we have $\alpha X+\beta Y\ge(\alpha+\beta)X$, and $\alpha+\beta=\frac{35\sqrt5-65}4>0$. So $\Delta\ge0$ and $\mu^2\le\gamma^2$.
 
-\emph{The bound is attained.} At $(\theta,\varphi)=(0,\pi/2)$ the characteristic polynomial of $H$ is $\mu(\mu^2-\mu-1)$, which has the root $\gamma$. So the maximum of the eigenvalues of $M^2$ over the torus is exactly $4\gamma^2$.
+\emph{The bound is attained.} At $(\theta,\varphi)=(0,\pi/2)$ the characteristic polynomial of $\widehat M$ is $\mu(\mu^2-\mu-1)$, which has the root $\gamma$. So the maximum of the eigenvalues of $M^2$ over the torus is exactly $4\gamma^2$.
 
-\emph{The growth of $T(n)$.} Suppose $|\mu|=\gamma$. If $X\le Y$, then $X=0$, since otherwise $\Delta>0$; now $\Delta=0$ forces $Y,Z>0$, and equality in the first two bounds forces $|\cos\theta|=1$ and $|\sin\varphi|=1$. With the case $Y\le X$ this gives exactly eight points of the torus: $\theta\in\{0,\pi\}$, $\varphi=\pm\pi/2$, and the same with the angles exchanged. At each of them only one of the three eigenvalues of $M^2$ equals $4\gamma^2$. Expanding the characteristic polynomial of $H$ at $(u,\pi/2+v)$ to second order gives
+\emph{The growth of $T(n)$.} Suppose $|\mu|=\gamma$. If $X\le Y$, then $X=0$, since otherwise $\Delta>0$; now $\Delta=0$ forces $Y,Z>0$, and equality in the first two bounds forces $|\cos\theta|=1$ and $|\sin\varphi|=1$. With the case $Y\le X$ this gives exactly eight points of the torus: $\theta\in\{0,\pi\}$, $\varphi=\pm\pi/2$, and the same with the angles exchanged. At each of them only one of the three eigenvalues of $M^2$ equals $4\gamma^2$. Expanding the characteristic polynomial of $\widehat M$ at $(u,\pi/2+v)$ to second order gives
 \[
 4\mu^2=4\gamma^2\Bigl(1-\frac{(3-\gamma)u^2+2\gamma v^2}{\gamma(\gamma+2)}+\cdots\Bigr),
 \]
@@ -365,7 +426,7 @@ W(n)=\sum_{k=0}^n\binom nk4^{n-k}K(k).
 \]
 \end{proposition}
 \begin{proof}
-Shifting both underlying angles by $\pi$ replaces $(X,Y)$ by $(-X,-Y)$ and does not change averages, so by \eqref{eq:F} $W(n)$ is the average of $(4+X+Y+XY)^n$. With $X=\zeta+\zeta^{-1}$ and $Y=\omega+\omega^{-1}$, the expression $X+Y+XY$ is the sum of the eight monomials $\zeta^i\omega^j$ with $i,j\in\{-1,0,1\}$, not both $0$, and the average is the constant term. This is the first claim, and expanding in powers of $4$ gives the second.
+Shifting both underlying angles by $\pi$ replaces $(X,Y)$ by $(-X,-Y)$ and does not change averages, so by \eqref{eq:F} $W(n)$ is the average of $(4+X+Y+XY)^n$. With $X=\zeta+\zeta^{-1}$ and $Y=\zeta'+{\zeta'}^{-1}$, the expression $X+Y+XY$ is the sum of the eight monomials $\zeta^i{\zeta'}^j$ with $i,j\in\{-1,0,1\}$, not both $0$, and the average is the constant term. This is the first claim, and expanding in powers of $4$ gives the second.
 \end{proof}
 
 The four rests and the eight moves come from the die itself. Group the $2n$ rolls into $n$ consecutive pairs and view the lattice in coordinates rotated by $45^\circ$. The pairs $NS,SN,EW,WE$ are the four ways of standing still; $NN,SS,EE,WW$ are the four diagonal king moves; and the other eight pairs give the four straight king moves, each in two ways, such as $NE$ and $EN$. In $M^2$ these two contribute $ts$ and $st$ with the same Fourier weight, and $st+ts=-I$, so together they count as a single move with a minus sign. The signs cancel for closed walks, which contain an even number of straight moves.
@@ -455,7 +516,7 @@ Here $z'=16(1-6x)$, $z''=-96$ and $1-z=(1-4x)(1-12x)$. By the chain rule, $f_z=w
 \begin{equation}\label{eq:ode}
 x(1-3x)(1-4x)(1-6x)(1-12x)\,w''+\bigl(2592x^4-1728x^3+402x^2-38x+1\bigr)\,w'-4(1-6x)^3\,w=0 .
 \end{equation}
-(The point $x=1/6$, where $z'=0$, is an apparent singularity: the factor $1-6x$ appears only because of the change of variable.) This was verified symbolically and also checked against the first $40$ coefficients of $w$.
+(The point $x=1/6$, where $z'=0$, is an apparent singularity: the factor $1-6x$ appears only because of the change of variable.) The simplification, and the two computations in Steps~2 and~3, are verified symbolically in \texttt{verify\_claims.py}.
 
 \paragraph{Step 2: coefficient extraction.} Write $w=\sum_n W(n)x^n$. The term $x^kw''$ contributes $(m-k+2)(m-k+1)W(m-k+2)$ to the coefficient of $x^m$, the term $x^kw'$ contributes $(m-k+1)W(m-k+1)$, and $x^kw$ contributes $W(m-k)$. Collecting the coefficient of $x^{n+3}$ in \eqref{eq:ode} gives, for all $n\ge0$,
 \begin{multline}\label{eq:rec4}
@@ -464,7 +525,7 @@ x(1-3x)(1-4x)(1-6x)(1-12x)\,w''+\bigl(2592x^4-1728x^3+402x^2-38x+1\bigr)\,w'-4(1
 \end{multline}
 The coefficients of $x^0,x^1,x^2$ in \eqref{eq:ode} give no recurrence but instead force the starting values: $W(1)=4W(0)$, $W(2)=24$ and $W(3)=184$, given $W(0)=1$.
 
-\paragraph{Step 3: from order 4 to order 3.} Put $u(n)=(L_3W)(n)$. A direct computation (verified symbolically) shows that the left side of \eqref{eq:rec4} equals
+\paragraph{Step 3: from order 4 to order 3.} Put $u(n)=(L_3W)(n)$. A direct computation shows that the left side of \eqref{eq:rec4} equals
 \[
 \frac{u(n+1)-6\,u(n)}{n+3}.
 \]
@@ -533,7 +594,7 @@ the same triple sum without the factor $2n/(j+k)$. Since $\tr g$ is the sum of t
 
 The key observation is that $D$ is symmetric in $\alpha$ and $\beta$ and, written in terms of $\alpha+\beta$ and $\alpha\beta$, is linear in $\alpha\beta$. So on $D=0$ everything can be expressed through the single variable $P=x(\alpha+\beta)$. With $y=x^2$, put
 \begin{align*}
-\omega(P,y)&=1-5P+10yP+3P^2-P^3,\\
+\Omega(P,y)&=1-5P+10yP+3P^2-P^3,\\
 F(P,y)&=(1-3P)(P-2)(P^2-P+2-16y)\\
 &\qquad\times\Bigl[\bigl((1-P)(1+P^2)-4y(1+2P)\bigr)^2-4yP^2(1-3P)^2\Bigr].
 \end{align*}
@@ -546,7 +607,7 @@ and expand $1/\sqrt F$ in powers of $y$; each coefficient is meromorphic near $s
 \begin{theorem}\label{thm:residue}
 For all $n\ge0$,
 \[
-T(n)=2\sum_{s\in\{1,i,-i\}}\operatorname*{Res}_{P=s}\;[y^n]\,\frac{\omega(P,y)}{\sqrt{F(P,y)}} .
+T(n)=2\sum_{s\in\{1,i,-i\}}\operatorname*{Res}_{P=s}\;[y^n]\,\frac{\Omega(P,y)}{\sqrt{F(P,y)}} .
 \]
 \end{theorem}
 \begin{proof}
@@ -577,16 +638,16 @@ The product of these two, multiplied by $1-3P$, is $v^2=F(P,y)$. Finally, $x\,\p
 \[
 xD_x=-P-16y+12yP+2P^2-3P^3-y\,\alpha\beta\,(2-9P).
 \]
-Multiplying by $1-3P$ and substituting \eqref{eq:ab} gives $xD_x(1-3P)=-2\omega$.
+Multiplying by $1-3P$ and substituting \eqref{eq:ab} gives $xD_x(1-3P)=-2\Omega$.
 
 Along $D=0$ we have $d\xi/\xi=d\alpha/(\xi-\xi^{-1})$ and $dP=x\,d\alpha\,(D_\beta-D_\alpha)/D_\beta$, so by the formulas for $xD_x$ and $D_\beta-D_\alpha$
 \[
--\frac{xD_x}{D_\beta(\eta-\eta^{-1})}\,\frac{d\xi}{\xi}=\frac{xD_x\,x^2(1-3P)^2}{y(1-3P)}\,\frac{dP}{v}=-2\,\omega\,\frac{dP}v .
+-\frac{xD_x}{D_\beta(\eta-\eta^{-1})}\,\frac{d\xi}{\xi}=\frac{xD_x\,x^2(1-3P)^2}{y(1-3P)}\,\frac{dP}{v}=-2\,\Omega\,\frac{dP}v .
 \]
 
 \emph{The path of $P$.} As $x\to0$ on $|\xi|=\kappa/x$, $A$ runs once around a circle of radius $\kappa$, and $P=A+x\beta_s$ tends uniformly to $A+B_s(A)$, where $B_s$ is the root of $D_0$ with $B_s(0)=s$. Implicit differentiation gives $\frac d{dA}(A+B_s)=1$ at $A=0$ for $s=1$ and $1\mp\frac i2$ for $s=\pm i$. These are nonzero, so for small $\kappa$ the path winds once around $s$, and we may replace it by a fixed small circle around $s$ on which $F\ne0$ for small $y$. In the same limit $v\to(1-3P)^2AB(B-A)$, which near $A=0$ is $4A$ for $s=1$ and $(8\pm6i)A$ for $s=\pm i$, up to higher order. The branch $\sqrt F$ chosen above is $-4A$ and $-(8\pm6i)A$ to the same order. On each of the three paths $v/\sqrt F$ is continuous with values $\pm1$, hence constant, so $v=-\sqrt F$. Therefore
 \[
-G(y)=\sum_s\frac1{2\pi i}\oint_{|P-s|=\varepsilon}\frac{2\,\omega}{\sqrt F}\,dP .
+G(y)=\sum_s\frac1{2\pi i}\oint_{|P-s|=\varepsilon}\frac{2\,\Omega}{\sqrt F}\,dP .
 \]
 On these circles $1/\sqrt F$ has a uniformly convergent expansion in powers of $y$. Comparing coefficients of $y^n$ gives the theorem.
 \end{proof}
@@ -605,14 +666,14 @@ Work with the forms $A\,dP/v$, $A\in\mathbb Q(y)[P]$, where $v^2=F$, and write $
 \[
 \frac\partial{\partial y}\frac Av=\frac{A_y}v-\frac{AF_y}{2v^3},
 \]
-and since $F$ is squarefree we can write $-\frac12AF_y=aF+bF'$ with $a,b\in\mathbb Q(y)[P]$, where $bF'/v^3=2b'/v-2(b/v)'$. So $\partial/\partial y$ acts on the $9$-dimensional space of polynomials of degree at most $8$. Computing $\omega,\vartheta\omega,\dots,\vartheta^8\omega$ in this space and solving for a linear relation over $\mathbb Q(y)$ gives the polynomials $L_i$, with
+and since $F$ is squarefree we can write $-\frac12AF_y=aF+bF'$ with $a,b\in\mathbb Q(y)[P]$, where $bF'/v^3=2b'/v-2(b/v)'$. So $\partial/\partial y$ acts on the $9$-dimensional space of polynomials of degree at most $8$. Computing $\Omega,\vartheta\Omega,\dots,\vartheta^8\Omega$ in this space and solving for a linear relation over $\mathbb Q(y)$ gives the polynomials $L_i$, with
 \[
-\sum_{i=0}^8L_i(y)\,\vartheta^i\,\frac{\omega}{v}=\frac{\partial}{\partial P}\bigl(\cdots\bigr),
+\sum_{i=0}^8L_i(y)\,\vartheta^i\,\frac{\Omega}{v}=\frac{\partial}{\partial P}\bigl(\cdots\bigr),
 \]
 where the omitted function is $1/v$ times an element of $\mathbb Q(y)[P]$. This is an exact computation (step~2 of \texttt{prove\_recurrences.sage}). Expand in powers of $y$ near $P=s$. The derivative $\vartheta$ commutes with taking residues in $P$, and the residue of a derivative with respect to $P$ is $0$. So Theorem~\ref{thm:residue} gives the claim.
 \end{proof}
 
-The order $8$ has a geometric explanation. Since $\omega$ has degree $3$ in $P$ and the curve $v^2=F$ has genus $4$, $\omega\,dP/v$ is a holomorphic differential. It and its derivatives with respect to $y$ therefore represent classes in the first cohomology of the curve, which has dimension $2\cdot4=8$, so they satisfy a linear relation of order at most $8$. In the same way the integral for $w(x)$ in Section~\ref{sec:W} belongs to a curve of genus $1$, and its equation \eqref{eq:ode} has order $2$.
+The order $8$ has a geometric explanation. Since $\Omega$ has degree $3$ in $P$ and the curve $v^2=F$ has genus $4$, $\Omega\,dP/v$ is a holomorphic differential. It and its derivatives with respect to $y$ therefore represent classes in the first cohomology of the curve, which has dimension $2\cdot4=8$, so they satisfy a linear relation of order at most $8$. In the same way the integral for $w(x)$ in Section~\ref{sec:W} belongs to a curve of genus $1$, and its equation \eqref{eq:ode} has order $2$.
 
 The leading coefficient is
 \[
@@ -633,13 +694,13 @@ For all $n\ge0$, $a(n)$ satisfies a linear recurrence of order $14$ with polynom
 The proofs use one simple principle. Let $S$ and $Q$ be recurrences of orders $r\le q$, with polynomial coefficients $S_i(n)$ and $Q_i(n)$. We say that $S$ \emph{implies} $Q$ if, over the field $\mathbb Q(n)$, the values $s(n+r),\dots,s(n+q)$ computed from arbitrary $s(n),\dots,s(n+r-1)$ by $S$ always satisfy $\sum_iQ_i(n)s(n+i)=0$. After multiplication by $\prod_{j=0}^{q-r}S_r(n+j)$, this says that $r$ polynomials in $n$, of degree at most $\deg Q+(q-r+1)\deg S$, are zero. That can be checked exactly by evaluating them at one more integer than this bound.
 
 \begin{proof}[Proof of Theorem~\ref{thm:Trec}]
-Let $R_7$ and $R_9$ be the two recurrences. Taking coefficients in Theorem~\ref{thm:ode} gives a recurrence $R_{29}$ of order $29$ and degree $8$ that holds for all $n\ge0$. Step~3 of \texttt{prove\_recurrences.sage} verifies exactly that $R_7$ implies $R_{29}$, that $R_7$ implies $R_9$, that $R_7$ holds for $T$ at $n=0,\dots,21$, and that the leading coefficients of $R_7$ and $R_{29}$ have no zeros at integers $n\ge0$. The degree bounds for the two implications are $698$ and $105$, so $699$ and $106$ evaluations suffice.
+Let $R_7$ and $R_9$ be the two recurrences. Taking coefficients in Theorem~\ref{thm:ode} gives a recurrence of order $29$ and degree $8$, which we call $R_{29}$, that holds for all $n\ge0$. Step~3 of \texttt{prove\_recurrences.sage} verifies exactly that $R_7$ implies $R_{29}$, that $R_7$ implies $R_9$, that $R_7$ holds for $T$ at $n=0,\dots,21$, and that the leading coefficients of $R_7$ and $R_{29}$ have no zeros at integers $n\ge0$. The degree bounds for the two implications are $698$ and $105$, so $699$ and $106$ evaluations suffice.
 
 We show by induction that $R_7$ holds at every $n\ge0$. Suppose it holds at $0,\dots,N-1$ with $N\ge22$. Let $t$ be the value that $R_7$ at $N$ assigns to $T(N+7)$. Since $R_7$ implies $R_{29}$, the numbers $T(N-22),\dots,T(N+6),t$ satisfy $R_{29}$ at $N-22$. So do $T(N-22),\dots,T(N+6),T(N+7)$. The leading coefficient of $R_{29}$ is nonzero there, so $T(N+7)=t$, that is, $R_7$ holds at $N$. Finally, $R_9$ holds because $R_7$ implies it.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:arec}]
-By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. They satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of the three implies the order-14 recurrence. The degree bounds are $55$, $63$ and $267$.
+By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. They satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of them implies the order-14 recurrence. The degree bounds are $55$, $63$ and $267$.
 \end{proof}
 
 \subsection{Order and degree}\label{sec:fitted}
@@ -670,11 +731,11 @@ That no smaller degree is possible for these orders is proven. A recurrence vali
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(a) The die is a Markov chain on $\Z^2\times S_4$, and $u_n=a(n)/16^n$ is the probability that it is back at its start after $2n$ rolls. By Proposition~\ref{prop:asym}, $u_n\sim1/(12\pi n)$, so $\sum_nu_n=\infty$, which is the standard criterion for recurrence. For the rate, let $q_n$ be the probability of no return within $2n$ rolls, $U(s)=\sum_nu_ns^n$, and let $F(s)$ be the generating function of first returns. The renewal equation $U=1/(1-F)$ gives
+(a) The die is a Markov chain on $\Z^2\times S_4$, and $u_n=a(n)/16^n$ is the probability that it is back at its start after $2n$ rolls. By Proposition~\ref{prop:asym}, $u_n\sim1/(12\pi n)$, so $\sum_nu_n=\infty$, which is the standard criterion for recurrence. For the rate, let $q_n$ be the probability of no return within $2n$ rolls, $U(s)=\sum_nu_ns^n$, and let $V(s)$ be the generating function of first returns. The renewal equation $U=1/(1-V)$ gives
 \[
-\sum_{n\ge0}q_ns^n=\frac{1-F(s)}{1-s}=\frac1{(1-s)\,U(s)},
+\sum_{n\ge0}q_ns^n=\frac{1-V(s)}{1-s}=\frac1{(1-s)\,U(s)},
 \]
-and $u_n\sim1/(12\pi n)$ gives $U(s)\sim\frac1{12\pi}\ln\frac1{1-s}$ as $s\to1^-$. Since $q_n$ decreases, Karamata's Tauberian theorem~\cite{feller} gives $q_n\sim12\pi/\ln n$.
+and $u_n\sim1/(12\pi n)$ gives $U(s)\sim\frac1{12\pi}\ln\frac1{1-s}$ as $s\to1^-$. Since $q_n$ decreases, Karamata's Tauberian theorem~\cite{feller} gives $q_n\sim12\pi/\ln n$. (The first statement also follows from a general theorem of Moore and Pach~\cite[Proposition~3.1]{moorepach} on symmetric random walks on closed groups of isometries of the plane, applied to the successive times at which the starting bottom face is again at the bottom.)
 
 (b) The eight symmetries of the square act on the letters $E,N,W,S$, and hence on words. Each maps closed walks that restore the die to walks of the same kind, because it conjugates every roll, and so the net rotation, by the corresponding rotation or reflection of space. A nonempty word is not fixed by a rotation of the square, nor by a reflection in a diagonal, since these move every letter. It is fixed by the reflection that exchanges $E$ and $W$ exactly when it uses only $N$ and $S$. Such a word is closed exactly when it has $n$ letters of each kind, and then it restores the die, because all its rolls are about the same axis. So the $2\binom{2n}n$ words that use only $N,S$ or only $E,W$ lie in orbits of size $4$, and all other orbits have size $8$. Hence $a(n)\equiv2\binom{2n}n\pmod8$. By Kummer's theorem $\binom{2n}n$ is divisible by $2$ exactly as often as $n$ has digits $1$ in base $2$, which gives the rest.
 
@@ -698,7 +759,7 @@ with $\gamma_{\mathrm E}$ Euler's constant and $c$ computed from $a(n)$ for $n\l
 \begin{proof}
 (a) Consider the words of length $2mp^r$ counted by $a(mp^r)$. A cyclic shift conjugates the net rotation, so the cyclic group of order $p^r$ generated by the shift by $2m$ letters acts on them. An orbit has $p^r$ elements unless its words are fixed by the subgroup of order $p$, that is, unless they have the form $u^p$ with $u$ of length $2mp^{r-1}$. If $u^p$ closes up on the lattice, so does $u$. The net rotation $g$ of $u$ lies in $A_4$ and has order $1$, $2$ or $3$, so $g^p=e$ with $p\ge5$ implies $g=e$. Hence the words $u^p$ correspond exactly to the words $u$ counted by $a(mp^{r-1})$, and the remaining words fall into orbits of size $p^r$.
 
-(b) By the proof of Proposition~\ref{prop:king}, $W(n)$ is the constant term of $K^n$, where $K=4+X+Y+XY$ is a Laurent polynomial in $\zeta,\omega$ with all exponents in $\{-1,0,1\}$. Modulo $p$ we have $K(\zeta,\omega)^{pn+r}\equiv K(\zeta^p,\omega^p)^n\,K(\zeta,\omega)^r$. The exponents in $K^r$ lie between $-r$ and $r$, and $r<p$, so the only one divisible by $p$ in both variables is $(0,0)$. So the constant term of the product is $W(n)W(r)$.
+(b) By the proof of Proposition~\ref{prop:king}, $W(n)$ is the constant term of $K^n$, where $K=4+X+Y+XY$ is a Laurent polynomial in $\zeta,\zeta'$ with all exponents in $\{-1,0,1\}$. Modulo $p$ we have $K(\zeta,\zeta')^{pn+r}\equiv K(\zeta^p,{\zeta'}^p)^n\,K(\zeta,\zeta')^r$. The exponents in $K^r$ lie between $-r$ and $r$, and $r<p$, so the only one divisible by $p$ in both variables is $(0,0)$. So the constant term of the product is $W(n)W(r)$.
 \end{proof}
 
 The argument of part (a) also applies to the closed king walks of Proposition~\ref{prop:king}, for every prime $p$, because a word $u^p$ is closed exactly when $u$ is; so $W(mp^r)\equiv W(mp^{r-1})\pmod{p^r}$. For $p\ge5$ much more is true. To prove it we need another expression for $W(n)$, in which the only factors other than binomial coefficients are roots of unity.
@@ -735,13 +796,13 @@ Now let $i=pi'$ and $j=pj'$. Then $i+j$ is even exactly when $i'+j'=2u'$ is even
 \[
 \tau(pi',pj')=\omega^{p(j'-i')}\binom{pn}{pi'}\binom{pn}{pj'}\binom{2pu'}{pu'}\binom{2p(n-u')}{p(n-u')} .
 \]
-Call the four binomial coefficients $A',B',C',D'$, and let $A=\binom n{i'}$, $B=\binom n{j'}$, $C=\binom{2u'}{u'}$, $D=\binom{2(n-u')}{n-u'}$, so that $X'=X(1+\varepsilon_X)$ for $X\in\{A,B,C,D\}$ by (ii). Put $P=ABCD$. Then $A'B'C'D'-P$ is a sum of terms $P\prod_{X\in S}\varepsilon_X$ over nonempty sets $S$, so it suffices that $\nu_p(P)+\nu_p(\varepsilon_X)\ge2k+2$ for each $X$. Let $a=\nu_p(i')$ and $c=\nu_p(u')$.
+Call the four binomial coefficients $A',B',C',D'$, and let $A=\binom n{i'}$, $B=\binom n{j'}$, $C=\binom{2u'}{u'}$, $D=\binom{2(n-u')}{n-u'}$, so that $X'=X(1+\varepsilon_X)$ for $X\in\{A,B,C,D\}$ by (ii). Put $\Pi=ABCD$. Then $A'B'C'D'-\Pi$ is a sum of terms $\Pi\prod_{X\in S}\varepsilon_X$ over nonempty sets $S$, so it suffices that $\nu_p(\Pi)+\nu_p(\varepsilon_X)\ge2k+2$ for each $X$. Let $a=\nu_p(i')$ and $c=\nu_p(u')$.
 
 For $X=A$ we may assume $0<i'<n$. If $a\le k$, then $\nu_p(A)\ge k-a$ by (i) and $\nu_p(\varepsilon_A)\ge3+k+a$, which add up to at least $2k+3$. If $a>k$, then $\nu_p(n-i')=k$ and $\nu_p(\varepsilon_A)\ge3+2k+a$. The case $X=B$ is the same.
 
-For $X=C$ and $X=D$ we have $\nu_p(\varepsilon_C)\ge3+3c$ and $\nu_p(\varepsilon_D)\ge3+3\nu_p(n-u')$. If $c\ge k$, then also $\nu_p(n-u')\ge k$, and both bounds are at least $3+3k$. If $c<k$, then $\nu_p(n-u')=c$, so both bounds equal $3+3c$. Since $i'+j'=2u'$, one of $i',j'$, say $i'$, is nonzero with $\nu_p(i')\le c$; then $\nu_p(A)\ge k-c$ by (i). Also $\nu_p(CD)\ge k-c$ by (iii) with $a=u'$ and $b=n-u'$. So $\nu_p(P)\ge2k-2c$, and $\nu_p(P)+3+3c\ge2k+3$.
+For $X=C$ and $X=D$ we have $\nu_p(\varepsilon_C)\ge3+3c$ and $\nu_p(\varepsilon_D)\ge3+3\nu_p(n-u')$. If $c\ge k$, then also $\nu_p(n-u')\ge k$, and both bounds are at least $3+3k$. If $c<k$, then $\nu_p(n-u')=c$, so both bounds equal $3+3c$. Since $i'+j'=2u'$, one of $i',j'$, say $i'$, is nonzero with $\nu_p(i')\le c$; then $\nu_p(A)\ge k-c$ by (i). Also $\nu_p(CD)\ge k-c$ by (iii) with $a=u'$ and $b=n-u'$. So $\nu_p(\Pi)\ge2k-2c$, and $\nu_p(\Pi)+3+3c\ge2k+3$.
 
-Hence the terms with $p\mid i$ and $p\mid j$ sum, modulo $p^{2e}$, to $\sum_{i',j'}\omega^{p(j'-i')}P(i',j')$. As $p\ge5$, $\omega^p$ is $\omega$ or $\bar\omega$. Since $P(i',j')=P(j',i')$, the sum equals $W(n)$ in either case, by Lemma~\ref{lem:Wdouble}.
+Hence the terms with $p\mid i$ and $p\mid j$ sum, modulo $p^{2e}$, to $\sum_{i',j'}\omega^{p(j'-i')}\Pi(i',j')$. As $p\ge5$, $\omega^p$ is $\omega$ or $\bar\omega$. Since $\Pi(i',j')=\Pi(j',i')$, the sum equals $W(n)$ in either case, by Lemma~\ref{lem:Wdouble}.
 \end{proof}
 
 The exponent $2r$ is sharp: for every prime $5\le p\le31$ and every $r$ with $p^r\le3000$, some $m$ gives exactly $\nu_p\bigl(W(mp^r)-W(mp^{r-1})\bigr)=2r$. For $p=3$ the proof breaks down, since $\omega^3=1$, and the congruence is false: $W(6)-W(2)=154992$ is not divisible by $9$. For $p=2$ the congruence modulo $2^{2r}$ holds in the computed range, but the proof above does not apply. By contrast, $T(n)$ and $a(n)$ satisfy the congruence of Proposition~\ref{prop:cong}(a) only modulo $p^r$ in general; for instance $\nu_5\bigl(a(5)-a(1)\bigr)=1$. The central trinomial coefficients $c_k$ satisfy the analogous supercongruence, proved by Pan and Sun~\cite{pansun} with a method that also rests on writing $c_k$ in terms of $\omega$.
@@ -784,7 +845,7 @@ For a polynomial $h(P,y)$ with rational coefficients put
 \[
 \mathcal V_n(h)=2\sum_{s\in\{1,i,-i\}}\operatorname*{Res}_{P=s}\;[y^n]\,\frac{h(P,y)}{\sqrt{F(P,y)}},
 \]
-with the branches of Theorem~\ref{thm:residue}, so that $T(n)=\mathcal V_n(\omega)$. A direct evaluation of the simple poles at $y=0$ gives
+with the branches of Theorem~\ref{thm:residue}, so that $T(n)=\mathcal V_n(\Omega)$. A direct evaluation of the simple poles at $y=0$ gives
 \begin{equation}\label{eq:V0}
 \mathcal V_0(1),\ \mathcal V_0(P),\ \mathcal V_0(P^2),\ \mathcal V_0(P^3)=-\tfrac7{10},\ -\tfrac9{10},\ -\tfrac3{10},\ -\tfrac1{10},
 \end{equation}
@@ -796,7 +857,7 @@ Let $\mathcal P_3\subset\mathbb F_p[P,y]$ be the span of $1,P,P^2,P^3,y,yP$, the
 \[
 \mathcal O=\{h\in\mathcal P_3:\ h(Q_1)=h(Q_2)=0\},\qquad e_*=(1-3P)(2-P).
 \]
-Both $\omega$ and $e_*$ lie in $\mathcal O$.
+Both $\Omega$ and $e_*$ lie in $\mathcal O$.
 
 \begin{theorem}\label{thm:cartier}
 Let $p\ge7$ be prime.
@@ -812,7 +873,7 @@ Let $p\ge7$ be prime.
 \begin{proof}
 (a) Put $Q_0=(1-P)(1+P^2)$ and $g$ as in Section~\ref{sec:curve}. From the definition of $F$,
 \[
-F=g\,Q_0^2\Bigl(1-\frac{16y}{P^2-P+2}\Bigr)\Bigl(1-\frac{y\,k}{Q_0^2}\Bigr),\qquad k=8Q_0(1+2P)+4P^2(1-3P)^2-16y(1+2P)^2 .
+F=g\,Q_0^2\Bigl(1-\frac{16y}{P^2-P+2}\Bigr)\Bigl(1-\frac{y\,\ell}{Q_0^2}\Bigr),\qquad \ell=8Q_0(1+2P)+4P^2(1-3P)^2-16y(1+2P)^2 .
 \]
 Write $P=s+t$ near each $s\in\{1,i,-i\}$. The numbers $g(s)$, $Q_0'(s)$ and $s^2-s+2$ are $4,-2,2$ for $s=1$ and have norms $100,8,2$ for $s=\pm i$, so they are units in $\Z_{(p)}[i]$, and so are the chosen values of $\sqrt{g(s)}$. The coefficients of $(1+z)^{\pm1/2}$ lie in $\Z[\tfrac12]$. Hence $\Psi=1/\sqrt F=\sum_k\Psi_ky^k$ with $\Psi_k\in t^{-2k-1}\Z_{(p)}[i][[t]]$, and every residue in $\mathcal V_n(h)$ lies in $\Z_{(p)}[i]$. Complex conjugation exchanges the branches at $i$ and $-i$, since $\sqrt{g(-i)}=\overline{\sqrt{g(i)}}$, so $\mathcal V_n(h)\in\mathbb Q\cap\Z_{(p)}[i]=\Z_{(p)}$. The dependence only on $h$ modulo $p$ follows by linearity.
 
@@ -820,7 +881,7 @@ For the recursion, use the exact identity $1/\sqrt F=F^{(p-1)/2}\,\Psi^p$ and $\
 \[
 [y^{pm+r}]\frac h{\sqrt F}\equiv\sum_bA_b(P)\,\Psi_{m-b}^p\pmod p .
 \]
-Reduce modulo a prime $\mathfrak p$ of $\Z_{(p)}[i]$ above $p$, with residue field $k$. We use the following fact. If $A\in\mathbb F_p[P]$ and $f\in k((t))$, then $\operatorname{Res}_{t=0}A(s+t)f^p\,dt=\bigl(\operatorname{Res}_{t=0}A_{p-1}(s+t)f\,dt\bigr)^p$, where $A_{p-1}(P)=\sum_ac_{pa+p-1}P^a$ if $A=\sum c_jP^j$. Indeed, $A=\sum_{i<p}P^iA_i(P)^p$ with $A_i=\sum_ac_{pa+i}P^a$, because the coefficients lie in $\mathbb F_p$. The series $(A_if)^p$ contains only powers $t^{pj}$, and $P^i=(s+t)^i$ is a polynomial in $t$ of degree $i$. So for $i<p-1$ no term $t^{-1}$ arises, and for $i=p-1$ only the term $t^{p-1}$ of $(s+t)^{p-1}$, with coefficient $1$, contributes; it gives the $p$-th power of the coefficient of $t^{-1}$ in $A_{p-1}f$. Applying this with $A=A_b$ and $f=\Psi_{m-b}$, and noting that $\sum_b(A_b)_{p-1}\,y^b=\Gamma_rh$, we get
+Reduce modulo a prime $\mathfrak p$ of $\Z_{(p)}[i]$ above $p$, with residue field $\mathbb K$. We use the following fact. If $A\in\mathbb F_p[P]$ and $f\in\mathbb K((t))$, then $\operatorname{Res}_{t=0}A(s+t)f^p\,dt=\bigl(\operatorname{Res}_{t=0}A_{p-1}(s+t)f\,dt\bigr)^p$, where $A_{p-1}(P)=\sum_ac_{pa+p-1}P^a$ if $A=\sum c_jP^j$. Indeed, $A=\sum_{i<p}P^iA_i(P)^p$ with $A_i=\sum_ac_{pa+i}P^a$, because the coefficients lie in $\mathbb F_p$. The series $(A_if)^p$ contains only powers $t^{pj}$, and $P^i=(s+t)^i$ is a polynomial in $t$ of degree $i$. So for $i<p-1$ no term $t^{-1}$ arises, and for $i=p-1$ only the term $t^{p-1}$ of $(s+t)^{p-1}$, with coefficient $1$, contributes; it gives the $p$-th power of the coefficient of $t^{-1}$ in $A_{p-1}f$. Applying this with $A=A_b$ and $f=\Psi_{m-b}$, and noting that $\sum_b(A_b)_{p-1}\,y^b=\Gamma_rh$, we get
 \[
 \operatorname*{Res}_{P=s}[y^{pm+r}]\frac h{\sqrt F}\equiv\Bigl(\operatorname*{Res}_{P=s}[y^m]\frac{\Gamma_rh}{\sqrt F}\Bigr)^p\pmod{\mathfrak p}.
 \]
@@ -872,9 +933,9 @@ Let $p\ge7$ be prime, and suppose that $p\mid H(m)$ for some $m\ge1$ whose leadi
 \begin{proof}
 By Theorem~\ref{thm:cartier}(a), $\mathcal V_m(h)\equiv\mathcal V_0(\Gamma_{m_k}\cdots\Gamma_{m_0}h)$. By parts (b) and (c), $\Gamma_{m_k}\cdots\Gamma_{m_0}e_*=c\,e_*$ for some $c\in\mathbb F_p$, so $H(m)\equiv c\,H(0)=4c$, and $c=0$. Now write $n=n'+rp^i+mp^{i+1}+n''p^{i+k+2}$ with $0\le n'<p^i$. Then
 \[
-T(n)=\mathcal V_n(\omega)\equiv\mathcal V_{n''}\bigl(\Gamma_{m_k}\cdots\Gamma_{m_0}\Gamma_r\Gamma'\omega\bigr),
+T(n)=\mathcal V_n(\Omega)\equiv\mathcal V_{n''}\bigl(\Gamma_{m_k}\cdots\Gamma_{m_0}\Gamma_r\Gamma'\Omega\bigr),
 \]
-where $\Gamma'$ is the product of the operators for the $i$ lowest digits of $n$. By (b), $\Gamma'\omega\in\mathcal O$; by (c), $\Gamma_r\Gamma'\omega$ is a multiple of $e_*$, which $\Gamma_{m_k}\cdots\Gamma_{m_0}$ annihilates. Almost all $n$ contain a given finite block of digits.
+where $\Gamma'$ is the product of the operators for the $i$ lowest digits of $n$. By (b), $\Gamma'\Omega\in\mathcal O$; by (c), $\Gamma_r\Gamma'\Omega$ is a multiple of $e_*$, which $\Gamma_{m_k}\cdots\Gamma_{m_0}$ annihilates. Almost all $n$ contain a given finite block of digits.
 \end{proof}
 
 By Theorem~\ref{thm:cartier}(a) and \eqref{eq:V0}, $H(m)\bmod p$ is computed from the coefficients of $F^{(p-1)/2}$ modulo $p$ alone, without any orbit computation. For example, $7\mid H(36)$ with $36=1+5\cdot7$, and $17\mid H(15)$.
@@ -889,7 +950,7 @@ Here ``almost all $n$'' means all $n$ outside a set of density $0$. For every pr
 \begin{proof}
 Almost all $n$ have a digit greater than $p/2$ in base $p$, and then $p\mid B(n)$. It remains to show that $p\mid T(n)$ for almost all $n$.
 
-For $7\le p<420$, the program \texttt{certify.py} finds, for each $p$, an $m$ with at most two base-$p$ digits, leading digit at least $(p+1)/2$, and $p\mid H(m)$. Theorem~\ref{thm:reduction} then applies.
+For $7\le p<420$, the program \texttt{certify.py} finds, for each $p$, an $m$ (listed in \texttt{certificates.txt}) with at most two base-$p$ digits, leading digit at least $(p+1)/2$, and $p\mid H(m)$. Theorem~\ref{thm:reduction} then applies.
 
 For $p=5$ we use Theorem~\ref{thm:digits} instead. The polynomials that can be reached from $3D-xD_x$ by the operators $\Lambda_d$ are invariant under the symmetries $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$ of $D$ and have bounded degree, and they span a space of dimension $4$. There is a word in the digits whose product of operators is $0$ on this space; it is found and checked by \texttt{divisibility.py}. The base-$5$ digits of $2n$ contain this word for almost all $n$.
 
@@ -913,7 +974,7 @@ Since $B(n)^2/12$ has relative error about $2\,(3/4)^n$, it gives the leading di
 
 \section{Reproducibility}
 
-The following files accompany this paper. They are available at \url{https://github.com/erikbryant/oeis/tree/main/A403386} and were tested with Python~3.13 and the \texttt{passagemath} distribution of SageMath, version 10.8.17.
+The following files accompany this paper. They are available at \url{https://github.com/erikbryant/oeis-A403386} and were tested with Python~3.13, the package versions in \texttt{requirements.txt}, and the \texttt{passagemath} distribution of SageMath, version 10.8.17.
 \begin{itemize}
 \raggedright
 \item \texttt{prove\_recurrences.sage}: the exact computations in the proofs of Theorems~\ref{thm:residue}--\ref{thm:arec} and~\ref{thm:simple} (requires SageMath).
@@ -922,9 +983,10 @@ The following files accompany this paper. They are available at \url{https://git
 \item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming.
 \item \texttt{terms.txt}: the exact values of $a(n)$ for $0\le n\le101$.
 \item \texttt{divisibility.py} and \texttt{dpow.c}: the computation for $p=5$ in the proof of Theorem~\ref{thm:density}, and the dimensions in Section~\ref{sec:cartier} (requires a C compiler).
-\item \texttt{certify.py}: the certificates $m$ for $7\le p<420$ in the proof of Theorem~\ref{thm:density}, and the classification into cases (a) and (b); usage \texttt{python3 certify.py 7 420} (requires \texttt{python-flint}).
+\item \texttt{certify.py} and its output \texttt{certificates.txt}: the certificates $m$ for $7\le p<420$ in the proof of Theorem~\ref{thm:density}, and the classification into cases (a) and (b); usage \texttt{python3 certify.py 7 420} (requires \texttt{python-flint}).
 \item \texttt{compute.py}: exact values of $a(n)$, values and partial sums modulo a prime, and leading digits, with tests (requires \texttt{numpy} and \texttt{mpmath}).
 \item \texttt{fit\_recurrences.py}: the numerical search that found the recurrences, the tables of Section~\ref{sec:fitted}, and the checks up to $n=600$ (requires \texttt{numpy}).
+\item \texttt{verify\_claims.py}: the symbolic steps in the proofs of Proposition~\ref{prop:asym} and Theorems~\ref{thm:Wrec} and~\ref{thm:cartier}, and the numerical claims not covered by the other programs (requires \texttt{sympy} and \texttt{mpmath}).
 \end{itemize}
 
 \section*{Acknowledgments}
@@ -934,6 +996,7 @@ Claude, an AI system developed by Anthropic, was used extensively in this work. 
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{baes} A.~Baes, E.~D.~Demaine, M.~L.~Demaine, E.~Hartung, S.~Langerman, J.~O'Rourke, R.~Uehara, Y.~Uno and A.~Williams, Rolling polyhedra on tessellations, in \emph{11th International Conference on Fun with Algorithms (FUN 2022)}, LIPIcs \textbf{226} (2022), 6:1--6:16.
+\bibitem{baldi} P.~Baldi, P.~Bougerol and P.~Cr\'epel, Th\'eor\`eme central limite local sur les extensions compactes de $\R^d$, \emph{Ann.\ Inst.\ H.~Poincar\'e Sect.~B} \textbf{14} (1978), no.~1, 99--111.
 \bibitem{basilbot} basilbot, \emph{Three laps to get home}, web article with accompanying proof, files dated December 22, 2026, \url{https://basilbot.com/math/rolling-cube/}, accessed December 29, 2026.
 \bibitem{bishop} A.~Bishop, On groups whose cogrowth series is the diagonal of a rational series, \emph{Internat.\ J.~Algebra Comput.} \textbf{34} (2024), no.~8; arXiv:2301.07589.
 \bibitem{buchin} K.~Buchin, M.~Buchin, E.~D.~Demaine, M.~L.~Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian, On rolling cube puzzles, in \emph{Proc.\ 19th Canadian Conference on Computational Geometry (CCCG 2007)}, Ottawa, 2007, 141--144.

@@ -1,9 +1,9 @@
 Copyright (c) 2026 Erik Bryant
 
-The paper (die_walks.tex and die_walks.pdf) and README.md in this folder are
+The paper (die_walks.tex and die_walks.pdf) and README.md are
 licensed under the Creative Commons Attribution 4.0 International License
 (CC BY 4.0). The programs and data files are covered by the MIT License in
-the top folder of this repository. The full CC BY 4.0 text follows.
+the file LICENSE. The full CC BY 4.0 text follows.
 
 ------------------------------------------------------------------------------
 

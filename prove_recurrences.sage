@@ -24,7 +24,7 @@ om = 1 - 5*P + 10*y*P + 3*P^2 - P^3
 N1 = ((1 - P)*(1 + P^2) - 4*y*(1 + 2*P))^2 - 4*P^2*y*(1 - 3*P)^2
 N2 = (P - 2)*(P^2 - P + 2 - 16*y)
 on_curve = lambda f: f in A.ideal(D)     # f = 0 wherever D = 0
-step('x D_x (1-3P) = -2 omega on D = 0', on_curve(x*D.derivative(x)*(1 - 3*P) + 2*om))
+step('x D_x (1-3P) = -2 Omega on D = 0', on_curve(x*D.derivative(x)*(1 - 3*P) + 2*om))
 step('D_b - D_a = -(a-b) y (1-3P)', D.derivative(b) - D.derivative(a) == -(a - b)*y*(1 - 3*P))
 step('N1 = y^2 (1-3P)^2 (a^2-4)(b^2-4) on D = 0',
      on_curve(N1 - y^2*(1 - 3*P)^2*(a^2 - 4)*(b^2 - 4)))
@@ -59,14 +59,14 @@ def d_dy(f):
     return reduce_form(dy(f) + q + 2*dP(c))
 
 G = [d_dy(P^i) for i in range(9)]
-forms = [om]                             # theta^k applied to omega, theta = y d/dy
+forms = [om]                             # theta^k applied to Omega, theta = y d/dy
 for k in range(8):
     f = forms[-1]
     forms.append(y*(dy(f) + sum(f[i]*G[i] for i in range(9))))
 M = matrix(K, [[f[j] for j in range(9)] for f in forms])
 d = [lcm([c.denominator() for c in r]) for r in M.rows()]
 ker = matrix(Ky, 9, 9, lambda i, j: Ky(M[i, j]*d[i])).left_kernel().basis_matrix()
-step('omega satisfies exactly one equation of order <= 8', ker.nrows() == 1)
+step('Omega satisfies exactly one equation of order <= 8', ker.nrows() == 1)
 L = [Ky(ker[0, i]*d[i]) for i in range(9)]
 h = gcd(L); L = [c//h for c in L]
 m = lcm([c.denominator() for p in L for c in p.list()])
@@ -76,7 +76,7 @@ step('order 8, coefficients of degree 29 in y',
      L[8] != 0 and max(p.degree() for p in L) == 29)
 listed = [Ky([ZZ(c) for c in l.split()]) for l in open('ode_T.txt') if l.strip()]
 step('the equation agrees with ode_T.txt', L == listed)
-step('sum L_i theta^i omega is exact', all(c == 0 for c in vector(K, L)*M))
+step('sum L_i theta^i Omega is exact', all(c == 0 for c in vector(K, L)*M))
 
 # ---------------------------------------------------------------- Step 3
 # Recurrences.

@@ -6,9 +6,9 @@ authors:
   - family-names: Bryant
     given-names: Erik
 version: "0.1.0"
-date-released: "2026-12-28"
-repository-code: "https://github.com/erikbryant/oeis"
-url: "https://github.com/erikbryant/oeis/tree/main/A403386"
+date-released: "2026-12-29"
+repository-code: "https://github.com/erikbryant/oeis-A403386"
+url: "https://github.com/erikbryant/oeis-A403386"
 license: MIT
 keywords:
   - integer sequences
@@ -27,5 +27,5 @@ preferred-citation:
   month: 12
   version: "0.1.0"
   notes: "Preprint"
-  url: "https://github.com/erikbryant/oeis/tree/main/A403386"
+  url: "https://github.com/erikbryant/oeis-A403386"
   license: CC-BY-4.0

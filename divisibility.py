@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Divisibility of a(n) by primes p, for almost all n (Theorem "density" of the paper).
+"""Divisibility of a(n) by primes p, for almost all n (the density theorem, Section 6).
 
   python3 divisibility.py [PMAX]   check every prime 5 <= p < PMAX (default 170)
   python3 divisibility.py test     check the digit method against exact T(n)

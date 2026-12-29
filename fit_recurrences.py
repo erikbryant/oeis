@@ -16,11 +16,13 @@ This is how the recurrences were found.  The proofs are in the paper and in
 prove_recurrences.sage.  An empty kernel here does prove that no recurrence or
 equation of that shape exists.  Requires numpy.
 """
+import os
 import sys
 from math import comb, gcd, isqrt
 from multiprocessing import Pool
 import numpy as np
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK_P = 10**9 + 7
 NROOT = 1024            # torus grid; exact for n <= 511, since 2n < NROOT
 
@@ -264,7 +266,7 @@ def reconstruct(kind):
     co = [c//g for c in co]
     P = [co[i*(d + 1):(i + 1)*(d + 1)] for i in range(r + 1)]
     print('largest coefficient has', max(len(str(abs(c))) for c in co), 'digits')
-    with open(f'recurrence_{kind}.txt', 'w') as f:
+    with open(os.path.join(HERE, f'recurrence_{kind}.txt'), 'w') as f:
         for q in P:
             f.write(' '.join(map(str, q)) + '\n')
     seq = T
@@ -273,11 +275,14 @@ def reconstruct(kind):
         tot = [B2(n) + 2*w[n] + 3*T[n] for n in range(501)]
         assert all(x % 12 == 0 for x in tot)
         seq = [x//12 for x in tot]
-    print('exact, n<=500: %d windows, %d failures' % residuals(seq, P), flush=True)
+    exact = residuals(seq, P)
+    print('exact, n<=500: %d windows, %d failures' % exact, flush=True)
     assert CHECK_P not in primes(k)
     a, t = die_counts(600, CHECK_P)
-    print('direct count mod 10^9+7, n<=600: %d windows, %d failures'
-          % residuals(t if kind == 'T' else a, P, CHECK_P))
+    direct = residuals(t if kind == 'T' else a, P, CHECK_P)
+    print('direct count mod 10^9+7, n<=600: %d windows, %d failures' % direct)
+    if exact[1] or direct[1]:
+        sys.exit('the recurrence failed a check')
 
 
 def tables():
