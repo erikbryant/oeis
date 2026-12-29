@@ -1,0 +1,80 @@
+TIMELINE: OEIS A403386, CLOSED WALKS OF A ROLLING DIE
+=====================================================
+
+What the dates mean: "Our work" entries carry the time of the Git commit in
+which the result first appears in github.com/erikbryant/oeis-A403386. The
+work itself was done at or before that time. Commit hashes are in [brackets].
+
+
+December 16 (Wed)
+  15:44  OEIS       A403386 accepted and published. Submitted by Erik Bryant;
+                    the entry carries his name and the date December 8. It
+                    includes the conjecture a(n) ~ 16^n/(12 pi n).
+
+December 17 (Thu)
+  04:21  OTHERS     Zhipeng Liu (holy-liu) posts "Closed walks of a rolling
+                    cube": first public proof of the conjecture, with a Lean
+                    formalization, and the exact formula.
+                    github.com/holy-liu/oeis-a403386  [0cd470f]
+
+December 20 (Sun)
+  10:04  OTHERS     Ratrat posts "Equidistribution of cube orientations along
+                    closed square-lattice walks": proves the conjecture by a
+                    different method.
+                    github.com/RatmmmhSquishyRat/a403386-cube-walks  [9f3ccd8]
+
+December 22 (Tue)
+         OTHERS     basilbot, "Three laps to get home": proves the limit 1/12,
+                    the exact formula, and a sharper error term. The date is
+                    that of the proof files, as given in our paper; the article
+                    is undated.
+                    basilbot.com/math/rolling-cube
+
+December 24 (Thu)
+  11:21  OUR WORK   Paper first posted (title page dated December 23). [8859fc2]
+                    Proven:
+                      - exact formula a(n) = (B(n)^2 + 2W(n) + 3T(n))/12
+                      - a(n) ~ 16^n/(12 pi n)
+                      - W(n): two sums, generating function (AGM), and
+                        recurrence of order 3
+                    Verified numerically, not yet proven:
+                      - recurrences for T(n) (order 9) and a(n) (order 14)
+                    Git tag "first-posted" marks this day's last commit.
+                    [ce1f728]
+
+December 25 (Fri)
+  22:43  OEIS       Entry revised to its current form (revision 17). It now
+                    records Liu's proof, signed December 17.
+
+December 27 (Sun)
+  15:29  OUR WORK   Paper first cites Ratrat, and says we learned of that
+                    work after completing our own proof. [c342b18]
+  17:42  OUR WORK   Walk-by-walk explanation of the formula. [9cabf85]
+
+December 28 (Mon)
+  11:45  OUR WORK   Error term: a(n) - B(n)^2/12 ~ 12^n/(6 pi n).
+                    W(n) counts closed walks of a chess king.
+                    Exact growth bound 6 + 2 sqrt(5) for T(n). [e15422f]
+  14:03  OUR WORK   MILESTONE: recurrences for T(n) (now order 7) and a(n)
+                    (order 14) proven, using a curve of genus 4 and a
+                    differential equation of order 8. [4c392f6]
+  14:18  OUR WORK   Triple sum for T(n), and its exact asymptotics. [6c414c0]
+  14:37  OUR WORK   The die returns infinitely often; the generating function
+                    is not algebraic; the genus-4 Jacobian is simple.
+                    [9b11884]
+  14:54  OUR WORK   Divisibility of a(n) by primes: 5 to 23. [e7d74b4]
+  15:48  OUR WORK   How slowly the die returns; a(n) modulo 8; divisibility
+                    extended to all primes from 5 to 47. [8404053]
+  16:43  OUR WORK   Supercongruence for W(n); divisibility extended to primes
+                    below 170. [4c88152]
+  18:20  OUR WORK   Cartier operators; divisibility extended to primes below
+                    420. [e6394f4]
+
+December 29 (Tue)
+         OUR WORK   We learn of Liu's and basilbot's work.
+  10:13  OUR WORK   Credit to Liu added. [137235b]
+  10:38  OUR WORK   Credit to basilbot added, with a short proof of our own
+                    for the sharper error term they had stated. [b62e397]
+  10:55  OUR WORK   Repo renamed from "oeis" to "oeis-A403386". [e2145e9]
+  12:10  OUR WORK   Added verify_claims.py, certificates.txt and the figure.
+                    [2731e17]
