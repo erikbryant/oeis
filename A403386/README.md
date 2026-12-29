@@ -1,6 +1,6 @@
 # Closed Walks of a Rolling Die: Exact Enumeration and Asymptotics
 
-Erik Bryant · Preprint, December 28, 2026 · **[Read the paper (PDF)](die_walks.pdf)**
+Erik Bryant · Preprint, December 29, 2026 · **[Read the paper (PDF)](die_walks.pdf)**
 
 Put a die on one square of an endless grid and roll it over its edges, 2n times. How many ways are there to end on the starting square with the die facing exactly the way it began?
 
@@ -91,7 +91,12 @@ make                                 # build the PDF (needs latexmk and LuaLaTeX
 
 ## Related work
 
-The estimate $a(n)\sim 16^n/(12\pi n)$ was first proved by Ratrat in [*Equidistribution of cube orientations along closed square-lattice walks*](https://github.com/RatmmmhSquishyRat/a403386-cube-walks) (December 20, 2026). Section 1 of our paper compares the two.
+Two earlier preprints overlap with this one:
+
+- holy-liu, [*Closed walks of a rolling cube*](https://github.com/holy-liu/oeis-a403386) (December 17, 2026), is the earliest proof we know of for the estimate $a(n)\sim 16^n/(12\pi n)$, the exact formula for $a(n)$ and the size of the error. It includes a Lean formalization of the estimate.
+- Ratrat, [*Equidistribution of cube orientations along closed square-lattice walks*](https://github.com/RatmmmhSquishyRat/a403386-cube-walks) (December 20, 2026), proves the estimate by a different method.
+
+Section 1 of our paper compares them with our work and lists what is new here.
 
 ## Status
 
