@@ -29,7 +29,7 @@
 
 \title{Closed Walks of a Rolling Die\\ Need a Curve of Genus 4}
 \author{Erik Bryant}
-\date{First posted December 24, 2026\\ This version: December 29, 2026}
+\date{First posted December 24, 2026\\ This version: December 30, 2026}
 
 \begin{document}
 \maketitle
@@ -705,7 +705,19 @@ By the proof of Theorem~\ref{thm:minimal}, loops act on $X_G$ as on $H$. By Lemm
 \]
 Since the intersection form is nondegenerate, some $x$ has $\langle x,\delta'\rangle\ne0$, so $\langle\delta',\delta\rangle=0$. Changing the path to $c'$ replaces $\delta'$ by its images $\rho\delta'$ under arbitrary loops $\rho$. So $\delta$ is orthogonal to all of these. By Lemma~\ref{lem:irreducible} they span $H$, so $\delta=0$, a contradiction.
 
-For $a(n)$, the proof of Theorem~\ref{thm:minimal} shows that $X_A$ is the direct sum of three pieces, one of which is $X_G$. Projecting onto that piece is compatible with continuation, so if $a(n)$ had a closed form, $X_G$ would again be the image of a space $W$ as above, and the same contradiction follows.
+Now suppose that $a(n)=h_1(n)+\dots+h_m(n)$ for large $n$, again with terms $h_i$ that are pairwise not similar. We first show that again $k=0$ for each of them. The recurrence for $T(n)$ does not help here, because the $h_i$ need not satisfy it, so we use one for $a(n)$. Collect the $11$ values
+\[
+B(n)^2,\quad W(n),\dots,W(n+2),\quad T(n),\dots,T(n+6)
+\]
+in a vector $V(n)$. By the three recurrences, $V(n+1)=Q(n)V(n)$ with a matrix $Q(n)$ of rational functions. By Theorem~\ref{thm:formula}, $(a(n),\dots,a(n+10))=C(n)V(n)$ with another such matrix $C(n)$. The rows of $C(n)$ are linearly independent over the rational functions, since otherwise $a(n)$ would satisfy a recurrence of order less than $11$. So $C(n)$ is invertible for large $n$, and the row that expresses $a(n+11)$ is a combination of the rows of $C(n)$. This combination is a recurrence $R$ of order $11$ for $a(n)$. For large $n$ its solutions $h$ form a space of dimension $11$, and they are exactly the sequences with
+\[
+(h(n),\dots,h(n+10))=C(n)V(n),
+\]
+where $V$ is now any solution of $V(n+1)=Q(n)V(n)$.
+
+As before, each $h_i$ satisfies $R$, so it comes from such a $V\ne0$. In each of the three recurrences the first and the last coefficient have the same degree, and no other coefficient has a higher one. So $Q(n)$ converges to an invertible matrix, and there are constants $c_1,c_2>0$ with $c_1^n\le|V(n)|\le c_2^n$ for large $n$. The entries of $C(n)$ and of its inverse grow at most like powers of $n$, so the largest of $|h_i(n)|,\dots,|h_i(n+10)|$ lies between $c_3^n$ and $c_4^n$ for some $c_3,c_4>0$. If $k>0$ then $h_i$ would grow faster than that, and if $k<0$ it would shrink faster. So $k=0$.
+
+The rest is as for $T(n)$. The generating function $A(y)$ of $a(n)$ is a polynomial plus functions $g_i$ as above, so $(\tau-1)(\tau'-1)=0$ on $X_A$. By the proof of Theorem~\ref{thm:minimal}, $X_A$ is the direct sum of three spaces, each mapped to itself by all loops, and one of them is $X_G$. So $(\tau-1)(\tau'-1)=0$ on $X_G$ as well, which gives the same contradiction.
 \end{proof}
 
 The program \texttt{minimal\_orders.py} checks the facts about colliding roots exactly. It also follows the ten roots around each point $c$ numerically and computes the action on $H$. This confirms the ranks in Lemma~\ref{lem:local}, confirms Lemma~\ref{lem:irreducible} in a way that does not use Theorem~\ref{thm:simple}, and confirms directly that $(\tau-1)(\tau'-1)\ne0$ in the proof of Corollary~\ref{cor:closed}. A search modulo a prime suggests that the recurrence of order $11$ for $a(n)$ has polynomial coefficients of degree $73$. The recurrence of order $14$ in Theorem~\ref{thm:arec}, with degree $27$, is longer but takes only about half as many numbers to write down.
