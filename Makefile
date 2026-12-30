@@ -10,10 +10,8 @@ die_walks.pdf: die_walks.tex appendix.tex
 .PHONY: test
 test:
 	python3 compute.py test
-	python3 divisibility.py test
 	python3 verify_claims.py
 
 .PHONY: clean
 clean:
 	latexmk -C die_walks.tex
-	rm -f dpow

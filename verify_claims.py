@@ -10,13 +10,12 @@ status 1 if any check fails.  Requires sympy and mpmath.
 import os
 import re
 import sys
-from collections import defaultdict
-from math import comb, factorial
+from math import comb
 
 import mpmath
 import sympy as sp
 
-from compute import B2, W_list, a_mod, exact_list, leading
+from compute import B2, W_list, exact_list, leading
 
 failures = []
 
@@ -114,30 +113,6 @@ def order_three_recurrence():
           sp.expand(L3(n + 1, 1) - 6*L3(n, 0) - (n + 3)*rec4) == 0)
 
 
-def curve_facts():
-    P, y, u, w = sp.symbols('P y u w')
-    F = ((1 - 3*P)*(P - 2)*(P**2 - P + 2 - 16*y)
-         * (((1 - P)*(1 + P**2) - 4*y*(1 + 2*P))**2 - 4*y*P**2*(1 - 3*P)**2))
-    R = sp.Rational
-    cones = [((R(1, 3), R(1, 9)), -R(400, 243)*u*(u + 3*w)*(u + 48*w)*(2*u + 15*w)),
-             ((2, R(1, 4)), -200*u*(u - 5*w)*(u - 2*w)*(3*u - 16*w))]
-    ok = True
-    for (p0, y0), cone in cones:
-        terms = sp.Poly(sp.expand(F.subs({P: p0 + u, y: y0 + w})), u, w).terms()
-        low = sum(c*u**i*w**j for (i, j), c in terms if i + j <= 4)
-        ok &= sp.expand(low - cone) == 0
-    check('App. A.3: F vanishes to order 4 at Q_1 and Q_2, with the stated cones', ok)
-
-    g, Q0 = (1 - 3*P)*(P - 2)*(P**2 - P + 2), (1 - P)*(1 + P**2)
-    roots = [(sp.Integer(1), sp.Integer(2)), (sp.I, -3 - sp.I), (-sp.I, -3 + sp.I)]
-    ok = all(sp.expand(r**2 - g.subs(P, s)) == 0 for s, r in roots)
-
-    def V0(h):
-        return sp.simplify(2*sum((h/sp.diff(Q0, P)).subs(P, s)/r for s, r in roots))
-    ok &= [V0(P**k) for k in range(4)] == [R(-7, 10), R(-9, 10), R(-3, 10), R(-1, 10)]
-    check('App. A.3: values V_0(1), V_0(P), V_0(P^2), V_0(P^3)', ok)
-
-
 def correction_terms():
     t, R = sp.symbols('t', positive=True), sp.Rational          # t = 1/n
     series = {'B(n)^2': (16, [1, -R(1, 4), R(1, 32), R(1, 128), -R(5, 2048)],
@@ -153,23 +128,10 @@ def correction_terms():
             total += q*rho**i*m/t*sum(ck*m**k for k, ck in enumerate(c))
         rest = sp.series(sp.together(total), t, 0, 6).removeO()
         # A wrong c_k would leave a nonzero coefficient of t^(k+1).
-        check('App. A.6: correction terms of ' + name, sp.expand(rest) == 0)
+        check('App. A.3: correction terms of ' + name, sp.expand(rest) == 0)
 
 
 # ------------------------------------------------------------- explicit sums
-def S(j, q):
-    return factorial(2*j)*factorial(2*q)//(factorial(j)*factorial(q)*factorial(j + q))
-
-
-def rising(r, m):                                   # binomial(r+m-1, m), as in the paper
-    return 1 if m == 0 else 0 if r == 0 else comb(r + m - 1, m)
-
-
-def quadruples(n):
-    return ((j, k, p, n - j - k - p) for j in range(n + 1) for k in range(n + 1 - j)
-            for p in range(n + 1 - j - k))
-
-
 def explicit_sums():
     W = W_list(80)
 
@@ -187,11 +149,6 @@ def explicit_sums():
                       for m in range((n + 1)//2, n + 1)))
     check('Sec. 3.2: average and single sum agree with W(n), n < 80', ok)
 
-    H = [4*sum(comb(j + k, j)*comb(j + 2*p, 2*p)*rising(k, 2*q)*S(j, q)*S(k, p)
-               for j, k, p, q in quadruples(n)) for n in range(37)]
-    check('App. A.3, A.4: H(0..5), 7 | H(36) and 17 | H(15)',
-          H[:6] == [4*h for h in (1, 6, 44, 356, 3036, 26736)]
-          and H[36] % 7 == 0 and H[15] % 17 == 0)
 
 
 # ----------------------------------------------------------- numerical claims
@@ -223,18 +180,13 @@ def congruences(a):
             inv = pow(pivot[col], -1, p)
             rows = [[(x - r[col]*inv*z) % p for x, z in zip(r, pivot)] for r in rows]
         return all(r[3] == 0 for r in rows)
-    check('App. A.5: (W(pn)-W(n))/(pn)^2 is no fixed combination, 5 <= p <= 17',
+    check('App. A.2: (W(pn)-W(n))/(pn)^2 is no fixed combination, 5 <= p <= 17',
           not any(fits(p) for p in primes(5, 18)))
 
     check('App. A.1: a(n) = 2 binomial(2n,n) mod 8, n <= 1000',
           all((a[n] - 2*comb(2*n, n)) % 8 == 0 for n in range(1, 1001)))
-    check('App. A.4: 7 and 5 divide about 10% and 23% of the a(n), n <= 4000',
-          [round(100*sum(x % p == 0 for x in a)/len(a)) for p in (7, 5)] == [10, 23])
-    value = 13211380
-    check('App. A.2: a(10^18) modulo 5*7*11*13*17*19*23',
-          all(a_mod(10**18, p) == value % p for p in primes(5, 24)))
     digits, first = leading(10**18, 15)
-    check('App. A.6: number of digits and leading digits of a(10^18)',
+    check('App. A.3: number of digits and leading digits of a(10^18)',
           digits == 1204119982655924762 and first == '189943510441313')
     check('Sec. 5.1: proportions 0.1584, 0.0842, 0.08333343 after 16, 40, 100 rolls',
           all(abs(mpmath.mpf(a[n])/comb(2*n, n)**2 - x) < e for n, x, e in
@@ -247,7 +199,6 @@ if __name__ == '__main__':
     a = exact_list(4000)
     eigenvalue_bound()
     order_three_recurrence()
-    curve_facts()
     correction_terms()
     explicit_sums()
     appendix_rule()
