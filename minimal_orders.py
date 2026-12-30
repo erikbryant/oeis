@@ -11,6 +11,11 @@
 3. Modulo a prime: a recurrence of order 11 for a(n) exists, with degree 73.  No
    recurrence of a smaller order than in the theorem fits, up to the degrees shown.
 
+4. Exact: all eight coefficients of the order-7 recurrence have degree 30, with
+   the characteristic polynomial used in the proof that T(n) has no closed form.
+   Numerically, that (tau - 1)(tau' - 1) is not zero on H for the loops around
+   7/64 and (3 - sqrt 5)/8, as that proof shows.
+
 Exits with status 1 if any check fails.  Requires sympy, mpmath and python-flint.
 """
 import sys
@@ -147,6 +152,9 @@ def homology():
         span = bigger
     check('the images of the cycle at y = 7/64 span all of H_1, so the action is irreducible',
           span.shape[1] == 8)
+    product = (group[3] - sp.eye(8))*(group[5] - sp.eye(8))
+    check('(tau - 1)(tau\' - 1) is not zero for the loops around 7/64 and (3 - sqrt 5)/8',
+          product.rank() == 1)
 
 
 # --------------------------------------------------- 3. searches modulo a prime
@@ -183,6 +191,17 @@ def solutions(s, order, degree):
     return unknowns - flint.nmod_mat(rows, PRIME).rank()
 
 
+def recurrence_facts():
+    n, Z = sp.symbols('n Z')
+    rec = load('recurrence_T7.txt')
+    degrees = [max(i for i, c in enumerate(row) if c) for row in rec]
+    chi = sum(row[30]*Z**j for j, row in enumerate(rec))
+    expected = (Z - 1)*(Z - 4)**2*(Z - 9)*(7*Z - 64)*(Z**2 - 12*Z + 16)
+    check('order-7 recurrence: all coefficients have degree 30, with the stated '
+          'characteristic polynomial',
+          degrees == [30]*8 and sp.simplify(chi/expected).is_number)
+
+
 def searches():
     from compute import W_list, exact_list
     count = 2600
@@ -200,6 +219,7 @@ def searches():
 if __name__ == '__main__':
     collisions()
     homology()
+    recurrence_facts()
     searches()
     if failures:
         sys.exit('%d checks failed' % len(failures))
