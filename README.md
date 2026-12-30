@@ -32,10 +32,10 @@ in which each term asks a finer question about the die:
 | $W(n)$ | Are its three axes lined up as they began? | $12^n$ | 3 |
 | $T(n)$ | Is it the right way round? | $(6+2\sqrt5)^n$ | 7 |
 
-- $W(n)$ has a closed form, and its generating function is an elliptic integral.
-- $T(n)$ is an explicit triple sum. It comes from a curve of genus 4 that cannot be reduced to simpler curves, and its generating function satisfies a differential equation of order 8.
+- $W(n)$ is a single sum, and its generating function is an elliptic integral.
+- $T(n)$ is an explicit triple sum. It comes from a curve of genus 4 that is not built from simpler curves, and its generating function satisfies a differential equation of order 8.
 - The orders in the table are the smallest possible. For $a(n)$ the smallest order is $11=1+3+7$; the paper also proves an explicit recurrence of order 14, which is longer but has polynomials of much lower degree.
-- Neither $T(n)$ nor $a(n)$ has a closed form: neither is a sum of a fixed number of terms like $\binom{2n}{n}$ or $5^n/(n+1)$.
+- Neither $T(n)$ nor $a(n)$ has a closed form, in the sense of Petkovšek, Wilf and Zeilberger: neither is a sum of a fixed number of hypergeometric terms, such as $\binom{2n}{n}$ or $5^n/(n+1)$.
 - The generating function of $a(n)$ is not algebraic.
 - About one return in twelve restores the die, with a relative error of about $2\thinspace(3/4)^n$.
 
@@ -43,7 +43,7 @@ The appendix, which the main text does not use, has results on remainders and di
 
 ## Open problem
 
-$T(n)$ has no closed form, but can its triple sum be reduced to a single or double sum, as $W(n)$'s can? Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis-A403386/issues).
+$T(n)$ has no closed form, in the sense above, but can its triple sum be reduced to a single or double sum, as $W(n)$'s can? Ideas and corrections are welcome as [issues](https://github.com/erikbryant/oeis-A403386/issues).
 
 ## Files
 

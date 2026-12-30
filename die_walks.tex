@@ -39,7 +39,7 @@ Roll a die over its edges on the infinite square grid, $2n$ times. In how many w
 \[
 12\,a(n)=\binom{2n}n^2+2\,W(n)+3\,T(n),
 \]
-in which each term on the right asks a finer question about the die: is it back on its square, are its three axes lined up as they began, and is it the right way round? The first term is classical. For the second we find a closed form and a recurrence of order $3$. The third comes from a curve of genus $4$ that cannot be reduced to simpler curves; we find an explicit sum, a differential equation of order $8$ and a recurrence of order $7$. These orders are the smallest possible, and neither $T(n)$ nor $a(n)$ has a closed form. The smallest order of a recurrence for $a(n)$ itself is $11=1+3+7$. The equation also shows that about one return in twelve restores the die, with a relative error of about $2\,(3/4)^n$.
+in which each term on the right asks a finer question about the die: is it back on its square, are its three axes lined up as they began, and is it the right way round? The first term is classical. For the second we find a single sum and a recurrence of order $3$. The third comes from a curve of genus $4$ that is not built from simpler curves; we find an explicit sum, a differential equation of order $8$ and a recurrence of order $7$. These orders are the smallest possible, and neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. The smallest order of a recurrence for $a(n)$ itself is $11=1+3+7$. The equation also shows that about one return in twelve restores the die, with a relative error of about $2\,(3/4)^n$.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11A07, 11B37, 14H40, 33C75, 60G50.
@@ -125,11 +125,11 @@ $T(n)$ & Is it the right way round? & $(6+2\sqrt5)^n$ & $7$ & $4$\\
 \end{center}
 Each question is harder to answer than the one before, and matters less to the size of $a(n)$. The last, which hardly affects the count, is by far the hardest.
 
-Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} puts the pieces back together: it shows how quickly the proportion of returns that restore the die approaches $1/12$, gives a recurrence for $a(n)$, shows which orders are the smallest possible, and shows that $T(n)$ and $a(n)$ have no closed form. Appendix~\ref{app} collects results about remainders and divisibility, which are not used in the main text.
+Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} puts the pieces back together: it shows how quickly the proportion of returns that restore the die approaches $1/12$, gives a recurrence for $a(n)$, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Appendix~\ref{app} collects results about remainders and divisibility, which are not used in the main text.
 
 \paragraph{Relation to other work.} As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and from it the size of the error in Proposition~\ref{prop:asym}. By these dates, priority for these results belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found these results independently, and learned of these works only after our own proofs of them were complete.
 
-To our knowledge, the following are new: the closed form, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; and the absence of a closed form.
+To our knowledge, the following are new: the single sum, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; and the absence of a closed form.
 
 That some recurrence must exist follows from a theorem of Bishop~\cite{bishop}: the rolls generate a subgroup of the virtually abelian group $\Z^2\times S_4$, $a(n)$ counts the words of length $2n$ that represent the identity, and the generating function of such a count is always D-finite. The theorem does not provide a recurrence. The die is also a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; Baldi, Bougerol and Cr\'epel~\cite{baldi} did so for random walks on compact extensions of $\R^d$. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by its vertices~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics~\cite{buchin,gardner}. Closest to our question is a discussion on Mathematics Stack Exchange~\cite{mse} of closed tours of the chessboard that restore the cube, with each square visited once.
 
@@ -248,7 +248,7 @@ We also checked Theorem~\ref{thm:formula} with a program that counts the walks d
 
 \section{Are the axes lined up? The sequence \texorpdfstring{$W(n)$}{W(n)}}\label{sec:W}
 
-The sequence $W(n)=1,4,24,184,1624,\dots$ separates the third-turned returns from the others. Its generating function is an elliptic integral, from which we read off a closed form and a recurrence.
+The sequence $W(n)=1,4,24,184,1624,\dots$ separates the third-turned returns from the others. Its generating function is an elliptic integral, from which we read off a single sum and a recurrence.
 
 \subsection{An elliptic integral}
 
@@ -310,7 +310,7 @@ Since $1/\AGM(1,\sqrt{1-z})={}_2F_1(\tfrac12,\tfrac12;1;z)=\sum_m\binom{2m}m^2(z
 Both sides are analytic at $x=0$ and agree on the interval $0<x<1/12$, so by the identity theorem they have the same Taylor series.
 \end{proof}
 
-\subsection{A closed form and a recurrence}\label{sec:Wrec}
+\subsection{A single sum and a recurrence}\label{sec:Wrec}
 
 Comparing the coefficients of $x^n$ in \eqref{eq:wx} gives a sum with a single index.
 
@@ -360,7 +360,7 @@ using the starting values from Step~2. Therefore $u\equiv0$, which proves Theore
 
 \section{Is it the right way round? The sequence \texorpdfstring{$T(n)$}{T(n)}}\label{sec:T}
 
-The sequence $T(n)=3\,a(n)-h(n)=3,12,84,672,5716,\dots$ compares the restored returns with the half-turned ones. It is much harder to understand than $W(n)$. We write it as an explicit finite sum, reduce it to residues on a single algebraic curve, show that this curve cannot be reduced to simpler ones, and derive a differential equation and a recurrence.
+The sequence $T(n)=3\,a(n)-h(n)=3,12,84,672,5716,\dots$ compares the restored returns with the half-turned ones. It is much harder to understand than $W(n)$. We write it as an explicit finite sum, reduce it to residues on a single algebraic curve, show that it is not built from simpler curves, and derive a differential equation and a recurrence.
 
 \subsection{A constant term}\label{sec:dfinite}
 
@@ -468,15 +468,15 @@ For $n=0$ each of the three residues, with the factor $2$, equals $1$, in agreem
 
 The curve has a geometric meaning. The curve $D=0$ in the $(\xi,\eta)$-torus is preserved by the group of order $8$ generated by $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$, which are symmetries of the walk. The function $P$ is invariant under this group, while $v$ changes sign under each of the three generators. So $P$ and $v$ are functions on the quotient of $D=0$ by the subgroup of order $4$ that fixes $v$, and $v^2=F(P,y)$ is an equation for this quotient. The differential form that computes $T(n)$ descends to it.
 
-\subsection{The curve cannot be simplified}
+\subsection{The Jacobian is simple}
 
 The generating functions of $B(n)^2$ and $W(n)$ are complete elliptic integrals, which belong to curves of genus $1$. One might hope that the curve of genus $4$ is built from such simpler curves, so that $T(n)$ reduces to elliptic integrals after all. It is not.
 
 \begin{theorem}\label{thm:simple}
-The Jacobian of the genus-$4$ curve $v^2=F(P,y)$ over $\overline{\mathbb Q}(y)$ is simple: it is not isogenous to a product of abelian varieties of smaller dimension.
+The Jacobian of the genus-$4$ curve $v^2=F(P,y)$ is geometrically simple: over an algebraic closure of $\mathbb Q(y)$, and hence over an algebraic closure of $\C(y)$, it is not isogenous to a product of abelian varieties of smaller dimension.
 \end{theorem}
 \begin{proof}
-Suppose it were isogenous to a product. Such a decomposition is given by an idempotent in the endomorphism algebra, defined over a finite extension of $\mathbb Q(y)$. Over the integral closure of a suitable localization of $\Z[y]$ the Jacobian is an abelian scheme, its endomorphisms extend to that base, and they reduce injectively at every closed point~\cite[Chapter~I]{faltingschai}. So the decomposition passes to every good reduction, and the Jacobian of each good reduction of the curve over a finite field $\mathbb F_q$ would also be isogenous to a product over some extension $\mathbb F_{q^m}$. The characteristic polynomial of Frobenius of a product is the product of those of the factors, and Frobenius over $\mathbb F_{q^m}$ is the $m$-th power of Frobenius over $\mathbb F_q$. So for some $m\ge1$ the polynomial whose roots are the $m$-th powers of the Frobenius eigenvalues would be reducible over $\mathbb Q$. We exhibit one reduction for which this never happens. Take $p=11$ and $y=6$, where $F$ still has degree $10$ and is squarefree. Counting points over $\mathbb F_{11^k}$ for $k\le4$ gives the characteristic polynomial of Frobenius,
+The second claim follows from the first, because an abelian variety over an algebraically closed field $K$ has the same endomorphisms over every larger algebraically closed field: they are the points of a scheme over $K$ that is unramified and locally of finite type, and such a scheme has no new points over a larger algebraically closed field. For the first claim, suppose the Jacobian were isogenous to a product over an algebraic closure of $\mathbb Q(y)$. Such a decomposition is given by an idempotent in the endomorphism algebra, defined over a finite extension of $\mathbb Q(y)$. Over the integral closure of a suitable localization of $\Z[y]$ the Jacobian is an abelian scheme, its endomorphisms extend to that base, and they reduce injectively at every closed point~\cite[Chapter~I]{faltingschai}. So the decomposition passes to every good reduction, and the Jacobian of each good reduction of the curve over a finite field $\mathbb F_q$ would also be isogenous to a product over some extension $\mathbb F_{q^m}$. The characteristic polynomial of Frobenius of a product is the product of those of the factors, and Frobenius over $\mathbb F_{q^m}$ is the $m$-th power of Frobenius over $\mathbb F_q$. So for some $m\ge1$ the polynomial whose roots are the $m$-th powers of the Frobenius eigenvalues would be reducible over $\mathbb Q$. We exhibit one reduction for which this never happens. Take $p=11$ and $y=6$, where $F$ still has degree $10$ and is squarefree. Counting points over $\mathbb F_{11^k}$ for $k\le4$ gives the characteristic polynomial of Frobenius,
 \[
 t^8+2t^7+8t^6+34t^5-2t^4+374t^3+968t^2+2662t+14641,
 \]
@@ -663,7 +663,7 @@ No subspace of $H$ other than $0$ and $H$ is mapped to itself by all loops in $U
 \begin{proof}
 Let $H_\Q=H_1(C_y,\Q)$. By Deligne~\cite[Section 4.2]{deligne}, $H_\Q$, and hence $H$, is a direct sum of irreducible representations of the fundamental group of $U$. Let $T$ be the map $T_c$ at $c=\frac7{64}$. Since $T-1$ has rank $1$, it is nonzero on exactly one irreducible summand $S$ of $H$, and no other summand is isomorphic to $S$. Since $T$ is defined over $\Q$, every automorphism of $\C$ maps $S$ to a summand with the same property, that is, to $S$ itself. So $S$ comes from a subspace $S_\Q$ of $H_\Q$.
 
-Let $e$ be the projection of $H$ onto $S$ along the other summands. It lies in the center of the algebra $E$ of all linear maps of $H$ that commute with the loops. By the theorem of the fixed part~\cite[Section 4.1]{deligne}, the Hodge structure of the curves $C_y$ induces one on $E$, which is given by an action of the circle group on $E$ by automorphisms of the algebra. The center of $E$ is a product of finitely many copies of $\C$, so it has only finitely many automorphisms, and the circle, being connected, acts on it trivially. Hence $e$ respects the Hodge structure of every $C_y$. By the equivalence between families of abelian varieties and such families of Hodge structures~\cite[4.4.3]{deligne}, a multiple of $e$ is an endomorphism of the Jacobian of $v^2=F(P,y)$ over $\C(y)$. By Theorem~\ref{thm:simple} this Jacobian is simple, also over an algebraic closure, so $e$ is $0$ or $1$. Since $S\ne0$, $S=H$.
+Let $e$ be the projection of $H$ onto $S$ along the other summands. It lies in the center of the algebra $E$ of all linear maps of $H$ that commute with the loops. By the theorem of the fixed part~\cite[Section 4.1]{deligne}, the Hodge structure of the curves $C_y$ induces one on $E$, which is given by an action of the circle group on $E$ by automorphisms of the algebra. The center of $E$ is a product of finitely many copies of $\C$, so it has only finitely many automorphisms, and the circle, being connected, acts on it trivially. Hence $e$ respects the Hodge structure of every $C_y$. By the equivalence between families of abelian varieties and such families of Hodge structures~\cite[4.4.3]{deligne}, a multiple of $e$ is an endomorphism of the Jacobian of $v^2=F(P,y)$ over $\C(y)$. By Theorem~\ref{thm:simple} this Jacobian is simple over an algebraic closure of $\C(y)$, so its endomorphism algebra is a division algebra, whose only idempotents are $0$ and $1$. So $e$ is $0$ or $1$. Since $S\ne0$, $S=H$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:minimal}]
@@ -702,7 +702,7 @@ with a constant $c\ne0$. Hence $h_i(n+1)/h_i(n)=Z_iA_i(n)/B_i(n)$ for monic poly
 \]
 for a polynomial $q_i$. The coefficient of $\vartheta^d$ on the left is $1-Z_iy$. So $g_i$ can be continued along every path that avoids $0$ and $1/Z_i$, and its branches span a space $X_i$ of finite dimension. A loop around any other point can be contracted without crossing $0$ or $1/Z_i$, so it acts on $X_i$ as the identity.
 
-Now $G=q+g_1+\dots+g_m$ with a polynomial $q$. Continue along paths that also avoid the points $1/Z_i$; the loops of $U$ can all be moved off these finitely many points, so this changes nothing in Lemmas~\ref{lem:local} and~\ref{lem:irreducible}. The branches of the tuple $(g_1,\dots,g_m)$ span a subspace $W$ of $X_1\oplus\dots\oplus X_m$, and adding the entries maps $W$ onto $X_G$, compatibly with continuation. Let $\tau$ and $\tau'$ be loops around $c=\frac7{64}$ and $c'=\frac{3-\sqrt5}8$, along any paths. On each $X_i$ at least one of them is the identity, because $1/Z_i$ is at most one of the two points. So $(\tau-1)(\tau'-1)=0$ on $X_1\oplus\dots\oplus X_m$, hence on $W$, hence on $X_G$.
+Now $G=q+g_1+\dots+g_m$ with a polynomial $q$. Continue along paths that also avoid the points $1/Z_i$; the loops of $U$ can all be moved off these finitely many points, so this changes nothing in Lemmas~\ref{lem:local} and~\ref{lem:irreducible}. Let $X_0$ be the line spanned by $q$; every loop acts on it as the identity. The branches of the tuple $(q,g_1,\dots,g_m)$ span a subspace $W$ of $X_0\oplus X_1\oplus\dots\oplus X_m$, and adding the entries maps $W$ onto $X_G$, compatibly with continuation. Let $\tau$ and $\tau'$ be loops around $c=\frac7{64}$ and $c'=\frac{3-\sqrt5}8$, along any paths. On each $X_i$ at least one of them is the identity, because $1/Z_i$ is at most one of the two points, and on $X_0$ both are. So $(\tau-1)(\tau'-1)=0$ on $X_0\oplus\dots\oplus X_m$, hence on $W$, hence on $X_G$.
 
 By the proof of Theorem~\ref{thm:minimal}, loops act on $X_G$ as on $H$. By Lemma~\ref{lem:local}(a), $\tau(x)=x\pm\langle x,\delta\rangle\,\delta$ and $\tau'(x)=x\pm\langle x,\delta'\rangle\,\delta'$ with $\delta,\delta'\ne0$, so
 \[
@@ -717,7 +717,7 @@ The program \texttt{minimal\_orders.py} checks the facts about colliding roots e
 
 \section{An open problem}
 
-By Corollary~\ref{cor:closed}, $T(n)$ cannot be written without a sum. Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? For $W(n)$ a single sum suffices. We know of no obstruction: generating functions of single binomial sums can be periods of families of varieties of any dimension.
+By Corollary~\ref{cor:closed}, $T(n)$ is not a sum of a fixed number of hypergeometric terms. Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? For $W(n)$ a single sum suffices. We know of no obstruction: generating functions of single binomial sums can be periods of families of varieties of any dimension.
 
 \section{Reproducibility}
 
