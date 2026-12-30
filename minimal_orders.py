@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the theorem on the smallest orders (Section 5.4 of the paper).
+"""Checks for the theorem on the smallest orders (Section 5.5 of the paper).
 
   python3 minimal_orders.py
 
