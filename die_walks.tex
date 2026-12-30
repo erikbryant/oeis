@@ -6,7 +6,7 @@
 \usepackage{tikz}
 \usepackage{hyperref}
 \hypersetup{
-  pdftitle={Closed Walks of a Rolling Die: Exact Enumeration and Asymptotics},
+  pdftitle={Closed Walks of a Rolling Die Need a Curve of Genus 4},
   pdfauthor={Erik Bryant},
   pdfkeywords={rolling cube, lattice walks, exact enumeration, P-recursive sequences}
 }
@@ -27,7 +27,7 @@
 \newcommand{\cth}{c_\theta}
 \newcommand{\cph}{c_\varphi}
 
-\title{Closed Walks of a Rolling Die:\\ Exact Enumeration and Asymptotics}
+\title{Closed Walks of a Rolling Die\\ Need a Curve of Genus 4}
 \author{Erik Bryant}
 \date{First posted December 24, 2026\\ This version: December 29, 2026}
 
@@ -52,7 +52,7 @@ A die sits on one square of the infinite square grid. A step rolls it over one o
 \[
 1,\ 4,\ 28,\ 232,\ 2108,\ 20464,\ 210432,\ 2286960,\ 26242524,\ \dots
 \]
-and is entry A403386 in the On-Line Encyclopedia of Integer Sequences (OEIS)~\cite{oeis}, which the present author contributed in December 2026.
+and is entry A403386 in the On-Line Encyclopedia of Integer Sequences (OEIS)~\cite{oeis}, which the author contributed in December 2026.
 
 A die can return without being restored, because rotations about different axes do not commute. Figure~\ref{fig:loop} shows the smallest example, a trip around a $2\times2$ block of squares. There are eight such trips, and they are the reason why only $28$ of the $36$ returns with four rolls restore the die.
 
@@ -127,7 +127,9 @@ Each question is harder to answer than the one before, and matters less to the s
 
 Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} puts the pieces back together: it shows how quickly the proportion of returns that restore the die approaches $1/12$, gives a recurrence for $a(n)$, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Appendix~\ref{app} collects congruences and further terms of the asymptotic expansion, which are not used in the main text.
 
-\paragraph{Relation to other work.} As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and from it the size of the error in Proposition~\ref{prop:asym}. By these dates, priority for these results belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found these results independently, and learned of these works only after our own proofs of them were complete.
+\subsection{Relation to other work}
+
+As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and from it the size of the error in Proposition~\ref{prop:asym}. By these dates, priority for these results belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found these results independently, and learned of these works only after our own proofs of them were complete.
 
 To our knowledge, the following are new: the single sum, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; and the absence of a closed form.
 
@@ -403,6 +405,8 @@ The first two terms contribute $\alpha^{2n}+\beta^{2n}$, whose average is $2\bin
 With Theorems~\ref{thm:formula} and~\ref{thm:Wsum}, this expresses $a(n)$ itself as a finite sum of products of binomial coefficients. The sum is checked for $n\le28$ in \texttt{prove\_recurrences.sage}.
 
 \subsection{Reduction to a curve}\label{sec:curve}
+
+Here is the plan of this subsection in plain words. Equation~\eqref{eq:GT} writes the generating function of $T(n)$ as a double integral over the torus. The inner integral can be done by residues, which leaves a single integral along the curve $D=0$. That curve has a symmetry group of order $8$ coming from the symmetries of the walk, and the coordinate $P=x(\alpha+\beta)$ turns a quotient of it into the hyperelliptic curve $v^2=F(P,y)$ below. On this curve the generating function becomes a sum of three residues, one near each of the points $P=1$, $i$ and $-i$ (Theorem~\ref{thm:residue}). The proof carries out these steps one by one.
 
 The key observation is that $D$ is symmetric in $\alpha$ and $\beta$ and, written in terms of $\alpha+\beta$ and $\alpha\beta$, is linear in $\alpha\beta$. So on $D=0$ everything can be expressed through the single variable $P=x(\alpha+\beta)$. With $y=x^2$, put
 \begin{align*}

@@ -1,4 +1,4 @@
-# Closed Walks of a Rolling Die: Exact Enumeration and Asymptotics
+# Closed Walks of a Rolling Die Need a Curve of Genus 4
 
 Erik Bryant · Preprint, first posted December 24, 2026 · **[Read the paper (PDF)](die_walks.pdf)**
 
