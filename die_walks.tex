@@ -548,30 +548,21 @@ We now apply Laplace's method on the torus. Fix small disjoint neighborhoods of 
 W(n)\sim 2\cdot\frac{12^n}{4\pi^2}\int_{\R^2}e^{-n(u^2+v^2)/2}\,du\,dv=\frac{12^n}{\pi n}.
 \]
 
-\emph{Upper bound for the eigenvalues of $M^2$.} The matrix $\widehat M=\tfrac12M$  is Hermitian, so its eigenvalues $\mu$ are real and the eigenvalues of $M^2$ are $4\mu^2\ge0$. We show that $|\mu|\le\gamma$ at every point of the torus. Let $v$ be a unit eigenvector and put $X=|v_1|^2$, $Y=|v_2|^2$, $Z=|v_3|^2$, so that $X+Y+Z=1$. Bounding each entry of $\mu=v^*\widehat Mv$ and then applying Cauchy--Schwarz to the terms in $\theta$ and to those in $\varphi$,
-\begin{align*}
-|\mu|&\le\bigl(Y|\cos\theta|+2\sqrt{XZ}\,|\sin\theta|\bigr)+\bigl(X|\cos\varphi|+2\sqrt{YZ}\,|\sin\varphi|\bigr)\\
-&\le\sqrt{Y^2+4XZ}+\sqrt{X^2+4YZ}.
-\end{align*}
-The last expression is symmetric in $X$ and $Y$, so we may assume $X\le Y$. By the inequality $(p+q)^2\le(1+s)p^2+(1+\tfrac1s)q^2$ with $s=2/\gamma=\sqrt5-1$,
+\emph{Upper bound for the eigenvalues of $M^2$.} The matrix $\widehat M=\tfrac12M$ is Hermitian, so its eigenvalues $\mu$ are real and the eigenvalues of $M^2$ are $4\mu^2\ge0$. We show that $|\mu|\le\gamma$ at every point of the torus. With $a=\cos\theta$ and $b=\cos\varphi$, the characteristic polynomial of $\widehat M$ is
 \[
-\mu^2\le\sqrt5\,(Y^2+4XZ)+\bigl(1+\tfrac\gamma2\bigr)(X^2+4YZ).
+p(\mu)=\mu^3-(a+b)\,\mu^2+(a^2+ab+b^2-2)\,\mu+(a-a^3)+(b-b^3).
 \]
-Let $\Delta$ be $\gamma^2$ minus the right side; we must show $\Delta\ge0$. Writing $\gamma^2=\gamma^2(X+Y+Z)^2$ and collecting terms, and then completing the square in $Z$,
-\begin{align*}
-\Delta&=\frac\gamma2X^2+\frac{Y^2}{\gamma^2}+\gamma^2Z^2+2\gamma^2XY-\frac6\gamma XZ-2YZ\\
-&=\Bigl(\gamma Z-\frac{Y}{\gamma}-\frac{3X}{\gamma^2}\Bigr)^2+X(\alpha X+\beta Y),
-\end{align*}
-with
+Since $p''(\gamma)=6\gamma-2(a+b)\ge6\gamma-4>0$ and $p''$ increases, $p''>0$ on $[\gamma,\infty)$. With $s=a+b\le2$ and $a^2+ab+b^2\ge\frac34s^2$,
 \[
-\alpha=\frac\gamma2-\frac9{\gamma^4}=\frac{55\sqrt5-125}4<0,\qquad
-\beta=2\gamma^2-\frac6{\gamma^3}=15-5\sqrt5>0 .
+p'(\gamma)\ge\tfrac34s^2-2\gamma s+3\gamma^2-2\ge3-4\gamma+3\gamma^2-2=(3\gamma-1)(\gamma-1)>0,
 \]
-Since $0\le X\le Y$ and $\beta>0$, we have $\alpha X+\beta Y\ge(\alpha+\beta)X$, and $\alpha+\beta=\frac{35\sqrt5-65}4>0$. So $\Delta\ge0$ and $\mu^2\le\gamma^2$.
+because the middle expression decreases for $s\le\frac43\gamma$. So $p$ is increasing on $[\gamma,\infty)$, and no eigenvalue exceeds $\gamma$ if $p(\gamma)\ge0$. Using $\gamma^2=\gamma+1$,
+\[
+f(a,b):=p(\gamma)=1+\gamma ab-a^3+\gamma a^2-\gamma a-b^3+\gamma b^2-\gamma b .
+\]
+We show that $f\ge0$ on the square $[-1,1]^2$, with equality only at $(1,0)$ and $(0,1)$. On the edge $a=1$, $f=b^2(\gamma-b)$, which vanishes only at $b=0$. On the edge $a=-1$, $f=2+2\gamma(1-b)+b^2(\gamma-b)\ge2$. The other two edges follow by symmetry. Inside the square, $f_a-f_b=(a-b)\bigl(\gamma-3(a+b)\bigr)$, so a critical point has $a=b$ or $a+b=\gamma/3$. In the second case $f_a=0$ becomes $3a^2-\gamma a+\gamma-\gamma^2/3=0$, whose discriminant $5\gamma^2-12\gamma=5-7\gamma$ is negative. In the first case $3a^2=3\gamma a-\gamma$, and reducing $f(a,a)=1-2\gamma a+3\gamma a^2-2a^3$ with this relation gives $f(a,a)=\bigl(2-\gamma+(3-\gamma)a\bigr)/3$, which is positive at both roots $a>0$. So $f\ge0$, and $\mu\le\gamma$. Since $p$ changes sign when $(\mu,a,b)$ is replaced by $(-\mu,-a,-b)$, the eigenvalues at $(\theta+\pi,\varphi+\pi)$ are the negatives of those at $(\theta,\varphi)$, so also $\mu\ge-\gamma$.
 
-\emph{The bound is attained.} At $(\theta,\varphi)=(0,\pi/2)$ the characteristic polynomial of $\widehat M$ is $\mu(\mu^2-\mu-1)$, which has the root $\gamma$. So the maximum of the eigenvalues of $M^2$ over the torus is exactly $4\gamma^2$.
-
-\emph{The growth of $T(n)$.} Suppose $|\mu|=\gamma$. If $X\le Y$, then $X=0$, since otherwise $\Delta>0$; now $\Delta=0$ forces $Y,Z>0$, and equality in the first two bounds forces $|\cos\theta|=1$ and $|\sin\varphi|=1$. With the case $Y\le X$ this gives exactly eight points of the torus: $\theta\in\{0,\pi\}$, $\varphi=\pm\pi/2$, and the same with the angles exchanged. At each of them only one of the three eigenvalues of $M^2$ equals $4\gamma^2$. Expanding the characteristic polynomial of $\widehat M$ at $(u,\pi/2+v)$ to second order gives
+\emph{The growth of $T(n)$.} By the above, $\mu=\gamma$ exactly where $(\cos\theta,\cos\varphi)$ is $(1,0)$ or $(0,1)$, and $\mu=-\gamma$ where it is $(-1,0)$ or $(0,-1)$. These are eight points of the torus: $\theta\in\{0,\pi\}$, $\varphi=\pm\pi/2$, and the same with the angles exchanged. At $(1,0)$ we have $p(\mu)=\mu(\mu^2-\mu-1)$, with roots $\gamma$, $0$ and $-1/\gamma$, so the maximum $4\gamma^2$ of the eigenvalues of $M^2$ is attained, and only one of the three eigenvalues equals $4\gamma^2$ at each of the eight points. Expanding the characteristic polynomial of $\widehat M$ at $(u,\pi/2+v)$ to second order gives
 \[
 4\mu^2=4\gamma^2\Bigl(1-\frac{(3-\gamma)u^2+2\gamma v^2}{\gamma(\gamma+2)}+\cdots\Bigr),
 \]
@@ -768,7 +759,6 @@ Claude, an AI system developed by Anthropic, was used extensively in this work. 
 \bibitem{mse} Mathematics Stack Exchange, \emph{Rolling a unit cube on a chessboard}, question 5126147 by coffeemath, February 24, 2026, with answers by Matt, mathmandan, user1728960 and others, \url{https://math.stackexchange.com/questions/5126147/rolling-a-unit-cube-on-a-chessboard}.
 \bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A403386, \url{https://oeis.org/A403386}.
 \bibitem{a094061} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A094061, \url{https://oeis.org/A094061}.
-\bibitem{a168597} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A168597, \url{https://oeis.org/A168597}.
 \bibitem{pansun} H.~Pan and Z.-W.~Sun, Supercongruences for central trinomial coefficients, \emph{Frontiers in Combinatorics and Number Theory} \textbf{2} (2026), 55--62; arXiv:2012.05121.
 \bibitem{ratrat} Ratrat, \emph{Equidistribution of cube orientations along closed square-lattice walks}, version 1.0.0, preprint, December 20, 2026, \url{https://github.com/RatmmmhSquishyRat/a403386-cube-walks}.
 \end{thebibliography}

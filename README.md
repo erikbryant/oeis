@@ -58,8 +58,7 @@ $T(n)$ has no closed form, in the sense above, but can its triple sum be reduced
 | `certify.py`, `certificates.txt` | Divisibility certificates for primes $7\le p<420$ |
 | `verify_claims.py` | Symbolic steps and numerical claims that no other program covers, and a check that the main paper never relies on the appendix |
 | `minimal_orders.py` | Checks for the theorem on the smallest orders and the proof that there is no closed form |
-| `fit_recurrences.py` | The numerical search that found the recurrences |
-| `recurrence_T7.txt`, `recurrence_T.txt` | Recurrences of order 7 and 9 for $T(n)$ |
+| `recurrence_T7.txt` | Recurrence of order 7 for $T(n)$ |
 | `recurrence_a.txt` | Recurrence of order 14 for $a(n)$ |
 | `ode_T.txt` | Differential equation for the generating function of $T(n)$ |
 | `LICENSE`, `LICENSE-paper.txt` | MIT for the programs and data, CC BY 4.0 for the paper and this README |
@@ -71,14 +70,10 @@ In the recurrence files, line $i+1$ lists the coefficients of $p_i(n)$, constant
 
 ```bash
 pip install -r requirements.txt
-make test                            # the quick checks (2 to 3 minutes)
+make test                            # the quick checks (about a minute)
 
 python3 compute.py exact 1000        # one exact value
 python3 compute.py mod 10**18 7      # a(10^18) mod 7
-python3 fit_recurrences.py probe     # lower bounds on order and degree
-python3 fit_recurrences.py tables    # tables of minimal degrees
-python3 fit_recurrences.py T         # rebuild and check recurrence_T.txt
-python3 fit_recurrences.py a         # rebuild and check recurrence_a.txt (slowest)
 
 python3 divisibility.py              # digit operators for primes p < 170 (about 20 minutes)
 python3 minimal_orders.py            # checks for the smallest orders (about 4 minutes)

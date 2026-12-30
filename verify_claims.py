@@ -58,14 +58,27 @@ def appendix_rule():
 
 # ------------------------------------------------------------ symbolic steps
 def eigenvalue_bound():
-    X, Y, Z = sp.symbols('X Y Z')
+    a, b, mu, s_ = sp.symbols('a b mu s')
     g = (1 + sp.sqrt(5))/2
-    delta = (g**2*(X + Y + Z)**2 - sp.sqrt(5)*(Y**2 + 4*X*Z)
-             - (1 + g/2)*(X**2 + 4*Y*Z))
-    alpha, beta = (55*sp.sqrt(5) - 125)/4, 15 - 5*sp.sqrt(5)
-    square = (g*Z - Y/g - 3*X/g**2)**2 + X*(alpha*X + beta*Y)
-    check('Sec. 5.1: completing the square in the bound for the eigenvalues of M^2',
-          sp.simplify(sp.expand(delta - square)) == 0)
+    st, sf = sp.sqrt(1 - a**2), sp.sqrt(1 - b**2)       # sin(theta), sin(phi)
+    M = sp.Matrix([[b, 0, sp.I*st], [0, a, sp.I*sf], [-sp.I*st, -sp.I*sf, 0]])
+    p = mu**3 - (a + b)*mu**2 + (a**2 + a*b + b**2 - 2)*mu + a - a**3 + b - b**3
+    ok = sp.expand((mu*sp.eye(3) - M).det() - p) == 0
+    f = 1 + g*a*b - a**3 + g*a**2 - g*a - b**3 + g*b**2 - g*b
+    ok &= sp.simplify(sp.expand(p.subs(mu, g) - f)) == 0
+    ok &= sp.expand(sp.diff(p, mu, 2).subs(mu, g) - (6*g - 2*(a + b))) == 0
+    low = sp.Rational(3, 4)*s_**2 - 2*g*s_ + 3*g**2 - 2
+    ok &= sp.expand(p.diff(mu).subs(mu, g) - low.subs(s_, a + b) - (a - b)**2/4) == 0
+    ok &= sp.simplify(low.subs(s_, 2) - (3*g - 1)*(g - 1)) == 0
+    ok &= sp.expand(f.subs(a, 1) - b**2*(g - b)) == 0
+    ok &= sp.simplify(sp.expand(f.subs(a, -1) - (2 + 2*g*(1 - b) + b**2*(g - b)))) == 0
+    ok &= sp.simplify(sp.expand(f.diff(a) - f.diff(b) - (a - b)*(g - 3*(a + b)))) == 0
+    ok &= sp.simplify(5*g**2 - 12*g - (5 - 7*g)) == 0 and 5 - 7*g < 0
+    roots = sp.solve(3*a**2 - 3*g*a + g, a)
+    ok &= all(r.is_positive and sp.simplify(f.subs(b, a).subs(a, r)
+                                            - (2 - g + (3 - g)*r)/3) == 0 for r in roots)
+    ok &= sp.expand(p.subs({mu: -mu, a: -a, b: -b}) + p) == 0
+    check('Sec. 5.1: the steps of the bound |mu| <= golden ratio for the eigenvalues', ok)
 
 
 def order_three_recurrence():
@@ -157,25 +170,6 @@ def quadruples(n):
             for p in range(n + 1 - j - k))
 
 
-def face_counts(N):
-    """T_z(n) and T_x(n) for n <= N, counted roll by roll with signed face labels."""
-    walks = {(0, 0, (1, 2, 3)): 1}                  # (top, north, east)
-    tz, tx = [], []
-    for step in range(2*N + 1):
-        if step % 2 == 0:
-            home = [(s, c) for (x, y, s), c in walks.items() if x == y == 0]
-            tz.append(sum(c*((s[0] == 1) - (s[0] == -1)) for s, c in home))
-            tx.append(sum(c*((s[2] == 3) - (s[2] == -3)) for s, c in home))
-        new = defaultdict(int)
-        for (x, y, (t, n, e)), c in walks.items():
-            new[x, y + 1, (-n, t, e)] += c
-            new[x, y - 1, (n, -t, e)] += c
-            new[x + 1, y, (-e, n, t)] += c
-            new[x - 1, y, (e, n, -t)] += c
-        walks = new
-    return tz, tx
-
-
 def explicit_sums():
     W = W_list(80)
 
@@ -186,22 +180,12 @@ def explicit_sums():
         return sum((-1)**k*comb(n, k)*comb(n - k, i)*moment(2*i + k)
                    * moment(2*(n - k - i) + k)
                    for k in range(n + 1) for i in range(n - k + 1))
-    c = [1, 1]
-    for k in range(2, 80):
-        c.append(((2*k - 1)*c[-1] + 3*(k - 1)*c[-2])//k)
     ok = True
     for n in range(80):
         ok &= (W[n] == average(n)
-               == sum(comb(n, k)*3**(n - k)*c[k]**2 for k in range(n + 1))
                == sum(comb(2*m, m)**2*comb(m, n - m)*(-3)**(n - m)
                       for m in range((n + 1)//2, n + 1)))
-    check('Sec. 3.2, App. A.6: average, single and trinomial sums agree with W(n), n < 80', ok)
-
-    tz, tx = face_counts(7)
-    ok = tz == [sum(comb(j + k, j)*rising(j, 2*p)*rising(k, 2*q)*S(j, q)*S(k, p)
-                    for j, k, p, q in quadruples(n)) for n in range(8)]
-    ok &= tz[:6] == [1, 4, 28, 224, 1900, 16656] and tx[:6] == [1, 4, 28, 224, 1908, 16848]
-    check('App. A.6: T_z(n) and T_x(n) against a direct count, n <= 7', ok)
+    check('Sec. 3.2: average and single sum agree with W(n), n < 80', ok)
 
     H = [4*sum(comb(j + k, j)*comb(j + 2*p, 2*p)*rising(k, 2*q)*S(j, q)*S(k, p)
                for j, k, p, q in quadruples(n)) for n in range(37)]
@@ -259,80 +243,6 @@ def congruences(a):
           all(0 <= 12*a[n] - B2(n) <= 11*12**n for n in range(1001)))
 
 
-# --------------------------------------------------------- tours of the 8x8 board
-def closed_tours(size):
-    """(number of closed tours, number that restore the cube), undirected.
-
-    The board is scanned cell by cell.  Every edge that crosses the boundary of
-    the scanned region belongs to a path inside it; the state records which
-    boundary edges are the two ends of one path, and the net rotation of the
-    cube along that path, both edges included."""
-    def roll(s, d):                                 # signed (top, north, east)
-        t, n, e = s
-        return {'N': (-n, t, e), 'S': (n, -t, e), 'E': (-e, n, t), 'W': (e, n, -t)}[d]
-    start = (1, 2, 3)
-    group, index = [start], {start: 0}
-    for g in group:
-        for d in 'NSEW':
-            h = roll(g, d)
-            if h not in index:
-                index[h] = len(group)
-                group.append(h)
-
-    def compose(g, h):                              # first g, then h
-        return index[tuple((1 if x > 0 else -1)*group[g][abs(x) - 1] for x in group[h])]
-    order = range(len(group))
-    table = [[compose(g, h) for h in order] for g in order]
-    # Faces are labels, so a roll d after the state g is compose(g, d).
-    inverse = [next(h for h in order if table[g][h] == 0) for g in order]
-    R = {d: index[roll(start, d)] for d in 'NSEW'}
-    assert all(index[roll(group[g], d)] == table[g][R[d]] for g in order for d in 'NSEW')
-
-    total = restored = 0
-    # Slots 0..size-1 are the edges below each column; slot size is the edge to the
-    # right of the last cell.  A slot holds None or (partner slot, rotation from here
-    # to the partner).
-    states = {(None,)*(size + 1): 1}
-    for row in range(size):
-        for col in range(size):
-            new = defaultdict(int)
-            for state, count in states.items():
-                left, up = state[size], state[col]
-                base = list(state)
-                base[size] = base[col] = None
-
-                def put(slot, partner, g):
-                    base[slot], base[partner] = (partner, g), (slot, inverse[g])
-                right, down = col + 1 < size, row + 1 < size
-                if left and up:
-                    if left[0] == col:              # the path closes
-                        if (row, col) == (size - 1, size - 1):
-                            total += count
-                            restored += count*(left[1] == 0)
-                        continue
-                    # partner of left -> left edge -> this cell -> up edge -> partner of up
-                    put(left[0], up[0], table[inverse[left[1]]][up[1]])
-                    new[tuple(base)] += count
-                elif left or up:
-                    partner, g = left or up
-                    for slot, d, free in ((size, 'E', right), (col, 'S', down)):
-                        if free:
-                            saved = list(base)
-                            put(partner, slot, table[inverse[g]][R[d]])
-                            new[tuple(base)] += count
-                            base[:] = saved
-                elif right and down:                # in from the right, out below
-                    put(size, col, table[R['W']][R['S']])
-                    new[tuple(base)] += count
-            states = new
-    return total, restored
-
-
-def tours():
-    check('App. A.6: closed tours of the 8x8 board: 4638576, of which 422242 restore the cube',
-          closed_tours(8) == (4638576, 422242))
-
-
 if __name__ == '__main__':
     a = exact_list(4000)
     eigenvalue_bound()
@@ -342,7 +252,6 @@ if __name__ == '__main__':
     explicit_sums()
     appendix_rule()
     congruences(a)
-    tours()
     if failures:
         sys.exit('%d checks failed' % len(failures))
     print('All checks passed.')

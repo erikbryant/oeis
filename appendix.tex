@@ -83,7 +83,7 @@ For $X=C$ and $X=D$ we have $\nu_p(\varepsilon_C)\ge3+3c$ and $\nu_p(\varepsilon
 Hence the terms with $p\mid i$ and $p\mid j$ sum, modulo $p^{2e}$, to $\sum_{i',j'}\omega^{p(j'-i')}\Pi(i',j')$. As $p\ge5$, $\omega^p$ is $\omega$ or $\bar\omega$. Since $\Pi(i',j')=\Pi(j',i')$, the sum equals $W(n)$ in either case, by Lemma~\ref{lem:Wdouble}.
 \end{proof}
 
-The exponent $2r$ is sharp: for every prime $5\le p\le31$ and every $r$ with $p^r\le3000$, some $m$ gives exactly $\nu_p\bigl(W(mp^r)-W(mp^{r-1})\bigr)=2r$. For $p=3$ the proof breaks down, since $\omega^3=1$, and the congruence is false: $W(6)-W(2)=154992$ is not divisible by $9$. For $p=2$ the congruence modulo $2^{2r}$ holds in the computed range, but the proof above does not apply. By contrast, $T(n)$ and $a(n)$ satisfy the congruence of Proposition~\ref{prop:cong} only modulo $p^r$ in general; for instance $\nu_5\bigl(a(5)-a(1)\bigr)=1$. The central trinomial coefficients $c_k$ satisfy the analogous supercongruence, proved by Pan and Sun~\cite{pansun} with a method that also rests on writing $c_k$ in terms of $\omega$.
+The exponent $2r$ is sharp: for every prime $5\le p\le31$ and every $r$ with $p^r\le3000$, some $m$ gives exactly $\nu_p\bigl(W(mp^r)-W(mp^{r-1})\bigr)=2r$. For $p=3$ the proof breaks down, since $\omega^3=1$, and the congruence is false: $W(6)-W(2)=154992$ is not divisible by $9$. For $p=2$ the congruence modulo $2^{2r}$ holds in the computed range, but the proof above does not apply. By contrast, $T(n)$ and $a(n)$ satisfy the congruence of Proposition~\ref{prop:cong} only modulo $p^r$ in general; for instance $\nu_5\bigl(a(5)-a(1)\bigr)=1$. The central trinomial coefficients $c_k$, the constant terms of $(x+1+x^{-1})^k$, satisfy the analogous supercongruence, proved by Pan and Sun~\cite{pansun} with a method that also rests on writing $c_k$ in terms of $\omega$.
 
 \subsection{Remainders from digits}\label{app:digits}
 
@@ -244,35 +244,9 @@ So $a(n)\equiv W(n)/6$ for almost all $n$. In case (a), almost all $n$ contain t
 \item \textbf{Divisibility.} Does Theorem~\ref{thm:density} extend to every prime $p\ge5$? By Theorem~\ref{thm:reduction}, it is enough that for each prime $p\ge7$ some $m$ whose leading base-$p$ digit is at least $(p+1)/2$ has $p\mid H(m)$. For $p<420$ such an $m$ with at most two digits always exists. If the values $H(d+sp)\bmod p$ behaved like random residues, the expected number of such $m$ with two digits would be about $p/2$, and the probability that none exists would decay exponentially in $p$. A proof might come from showing that the operators $\Gamma_d$ of Theorem~\ref{thm:cartier} generate a large group of transformations of $\mathcal O$, so that some product moves $e_*$ into the hyperplane that a high digit maps to $0$. The proportion of primes in case (b), $30$ of the $79$ primes from $5$ to $419$, is close to $1/e$, as it would be if the residues $W(r)\bmod p$ for $0\le r<p$ behaved like random numbers.
 \end{enumerate}
 
-\subsection{Material to be evaluated}\label{sec:evaluate}
+\subsection{Correction terms}\label{sec:corrections}
 
-The following results are kept here for now. None of them is used elsewhere.
-
-\paragraph{Another sum for $W(n)$.} Expanding $\Phi^n$ binomially and using independence,
-\[
-W(n)=\sum_{k=0}^n\binom nk 3^{n-k}\,\E[(X-1)^k]\,\E[(Y-1)^k].
-\]
-Since $\E[(X-1)^k]=\CT_\zeta\bigl[(\zeta+\zeta^{-1}-1)^k\bigr]$, the substitution $\zeta\mapsto-\zeta$ (which does not change constant terms) shows that $\E[(X-1)^k]=(-1)^k\,\CT_\zeta\bigl[(\zeta+1+\zeta^{-1})^k\bigr]=(-1)^kc_k$, where $c_k=1,1,3,7,19,51,\dots$ are the central trinomial coefficients (OEIS A002426).
-
-\begin{proposition}\label{prop:trinomial}
-\[
-W(n)=\sum_{k=0}^n\binom nk 3^{n-k}c_k^2 .
-\]
-\end{proposition}
-
-This gives another proof of Theorem~\ref{thm:Wsum}, using a known formula for the squares of the central trinomial coefficients, recorded by P.~Bala in~\cite{a168597}:
-\[
-\sum_{n\ge0}c_n^2\,y^n=\sum_{m\ge0}\binom{2m}{m}^2\frac{y^m}{(1+3y)^{2m+1}} .
-\]
-By Proposition~\ref{prop:trinomial}, $w(x)=\frac1{1-3x}\sum_n c_n^2\,y^n$ with $y=x/(1-3x)$. Since $1+3y=1/(1-3x)$, substituting gives $w(x)=\sum_m\binom{2m}{m}^2x^m(1-3x)^m$ directly.
-
-\paragraph{What $\sigma$ and $\tau$ count.} Follow only the face that starts on top, and write $T_z(n)$ for the number of closed $2n$-step walks that end with it on top, minus the number that end with it at the bottom. While that face points along $\pm z$, every roll tips it onto a side. An east or west roll moves it to $\pm x$, where north and south rolls leave it alone, until the next east or west roll returns it to $\pm z$. Weighting each step by its Fourier factor and its sign, one such excursion has weight $x^2(4-\alpha^2)/(1-x\beta)$, which is $\sigma$, and an excursion through $\pm y$ has weight $\tau$. So $T_z(n)$ is the constant term of the coefficient of $x^{2n}$ in $1/(1-\sigma-\tau)$, and expanding as in the proof of Theorem~\ref{thm:sum} gives
-\[
-T_z(n)=\sum_{j+k+p+q=n}\binom{j+k}{j}\binom{j+2p-1}{2p}\binom{k+2q-1}{2q}\,S(j,q)\,S(k,p),
-\]
-the same triple sum without the factor $2n/(j+k)$. Since $\tr g$ is the sum of the three diagonal entries, $T(n)=T_z(n)+2T_x(n)$, where $T_x(n)$ is defined in the same way for the face that starts facing east. The first values are $T_z(n)=1,4,28,224,1900,16656$ and $T_x(n)=1,4,28,224,1908,16848$; both were checked against a direct count for $n\le7$.
-
-\paragraph{Correction terms.} The next term of the expansion, stated in~\cite{basilbot}, is
+The next term of the expansion, stated in~\cite{basilbot}, is
 \begin{equation}\label{eq:refined}
 \frac{12\,a(n)}{B(n)^2}-1=2\left(\frac34\right)^n\left(1+\frac1{12n}+O\Bigl(\frac1{n^2}\Bigr)\right).
 \end{equation}
@@ -289,25 +263,6 @@ W(n)&\sim\frac{12^n}{\pi n}\Bigl(1-\frac1{6n}+\frac1{8n^2}+\frac{23}{144n^3}+\fr
 \end{align*}
 Since $B(n)^2/12$ has relative error about $2\,(3/4)^n$, it gives the leading digits of $a(n)$ to very high accuracy. For example, $a(10^{18})$ begins with $189943510441313\dots$ and has $1{,}204{,}119{,}982{,}655{,}924{,}762$ digits.
 
-\paragraph{Order and degree.} The recurrences of Theorems~\ref{thm:Trec} and~\ref{thm:arec} are not the only ones: a sequence of this kind satisfies many recurrences, and a lower order usually costs a higher degree. For the orders below we searched all terms $n\le600$ modulo a prime. The table gives the smallest degree for which a recurrence fits.
-\begin{center}
-\small
-\begin{tabular}{@{}l*{11}{r}@{}}
-\toprule
-Order for $T(n)$ & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 15 & 17 & 20 & 24\\
-Min.\ degree & 30 & 19 & 15 & 13 & 12 & 11 & 11 & 10 & 10 & 9 & 9\\
-\midrule
-Order for $a(n)$ & 12 & 13 & 14 & 15 & 16 & 18\\
-Min.\ degree & 42 & 32 & 27 & 24 & 22 & 19\\
-\bottomrule
-\end{tabular}
-\end{center}
-That no smaller degree is possible for these orders is proven. A recurrence valid for all $n\ge0$ satisfies in particular the linear equations given by the terms $n\le600$; for smaller degrees these have only the zero solution modulo a prime, and a nonzero rational solution, scaled to coprime integers, would give a nonzero solution modulo every prime. That a recurrence of the listed degree exists is only checked numerically, except for the recurrences proven in this paper. The smallest possible orders are given in Theorem~\ref{thm:minimal}. As a further check, the recurrences of order $9$ and $14$ hold exactly for all terms up to $n=500$ and, modulo a prime, for the directly counted terms up to $n=600$.
-
-\paragraph{A recurrence of order $9$.} The file \texttt{recurrence\_T.txt} gives a recurrence for $T(n)$ of order $9$ and degree $15$. It is implied by the recurrence of order $7$ in Theorem~\ref{thm:Trec}, in the sense defined there; step~3 of \texttt{prove\_recurrences.sage} verifies this exactly, with degree bound $105$.
-
-\paragraph{Tours of the chessboard.} The discussion~\cite{mse} reports an exhaustive search which finds that $422{,}242$ of the $4{,}638{,}576$ closed tours of the $8\times8$ chessboard restore the cube, about $9.1\%$. We have confirmed both numbers with \texttt{verify\_claims.py}.
-
 \subsection{Programs for the appendix}
 
 \begin{itemize}
@@ -315,6 +270,5 @@ That no smaller degree is possible for these orders is proven. A recurrence vali
 \item \texttt{certify.py} and its output \texttt{certificates.txt}: the certificates $m$ for $7\le p<420$ in the proof of Theorem~\ref{thm:density}, and the classification into cases (a) and (b); usage \texttt{python3 certify.py 7 420} (requires \texttt{python-flint}).
 \item \texttt{divisibility.py} and \texttt{dpow.c}: the computation for $p=5$ in the proof of Theorem~\ref{thm:density}, and the dimensions in Section~\ref{sec:cartier} (requires a C compiler).
 \item \texttt{compute.py}: exact values of $a(n)$, values and partial sums modulo a prime, and leading digits, with tests (requires \texttt{numpy} and \texttt{mpmath}).
-\item \texttt{fit\_recurrences.py}: the numerical search that found the recurrences, the tables in Section~\ref{sec:evaluate}, and the checks up to $n=600$ (requires \texttt{numpy}).
 \item \texttt{verify\_claims.py}: the symbolic steps in the proof of Theorem~\ref{thm:cartier}, and the numerical claims not covered by the other programs.
 \end{itemize}

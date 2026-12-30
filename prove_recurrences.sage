@@ -7,8 +7,7 @@
 #   sage prove_recurrences.sage
 #
 # Needs only SageMath.  Reads ode_T.txt (line i+1: coefficients of L_i(y),
-# constant term first) and recurrence_T7.txt, recurrence_T.txt and
-# recurrence_a.txt (line i+1: coefficients of p_i(n), constant term first,
+# constant term first) and recurrence_T7.txt and recurrence_a.txt (line i+1: coefficients of p_i(n), constant term first,
 # where sum_i p_i(n) s(n+i) = 0).  Stops with an error if any step fails.
 
 def step(text, ok):
@@ -83,11 +82,11 @@ step('sum L_i theta^i Omega is exact', all(c == 0 for c in vector(K, L)*M))
 Zn.<n> = ZZ[]
 read = lambda name: [Zn([ZZ(c) for c in l.split()]) for l in open(name) if l.strip()]
 R29 = [Zn(sum(ZZ(L[i][29 - j])*(n + j)^i for i in range(9))) for j in range(30)]
-R7, P9, P14 = (read('recurrence_%s.txt' % s) for s in ('T7', 'T', 'a'))
+R7, P14 = (read('recurrence_%s.txt' % s) for s in ('T7', 'a'))
 RB = [-4*(2*n + 1)^2, (n + 1)^2]
 RW = [-144*(n + 1)^2*(n + 3), 24*(4*n^3 + 24*n^2 + 46*n + 29),
       -(n + 2)*(19*n^2 + 95*n + 118), (n + 2)*(n + 3)^2]
-for name, S, r, dg in (('R7', R7, 7, 30), ('R9', P9, 9, 15), ('R14', P14, 14, 27)):
+for name, S, r, dg in (('R7', R7, 7, 30), ('R14', P14, 14, 27)):
     step('%s has order %d and degree %d' % (name, r, dg),
          len(S) == r + 1 and max(p.degree() for p in S) == dg)
 for name, S in (('R29', R29), ('R7', R7), ('B^2', RB), ('W', RW)):
@@ -149,7 +148,6 @@ step('the explicit triple sum gives T(1), ..., T(28)',
 step('R7 holds at n = 0, ..., 21',
      all(sum(R7[i](k)*T[k + i] for i in range(8)) == 0 for k in range(22)))
 
-step('R7 implies R9 (order 9, degree 15)', implies(R7, P9))
 step('R14 follows from the recurrences of B^2, W and T',
      implies(RB, P14) and implies(RW, P14) and implies(R7, P14))
 

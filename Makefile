@@ -6,7 +6,7 @@ die_walks.pdf: die_walks.tex appendix.tex
 	rm die_walks.log
 	rm die_walks.out
 
-# The quick checks, two to three minutes in all.  The README lists the slower ones.
+# The quick checks, about a minute in all.  The README lists the slower ones.
 .PHONY: test
 test:
 	python3 compute.py test
