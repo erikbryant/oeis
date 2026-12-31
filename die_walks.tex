@@ -39,7 +39,7 @@ Roll a die over its edges on the infinite square grid, $2n$ times. In how many w
 \[
 12\,a(n)=\binom{2n}n^2+2\,W(n)+3\,T(n),
 \]
-in which each term on the right asks a finer question about the die: is it back on its square, are its three axes lined up as they began, and is it the right way round? The first term is classical. For the second we find a single sum and a recurrence of order $3$. The third comes from a curve of genus $4$ that is not built from simpler curves; we find an explicit sum, a differential equation of order $8$ and a recurrence of order $7$. These orders are the smallest possible, and neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. The smallest order of a recurrence for $a(n)$ itself is $11=1+3+7$. The equation also shows that about one return in twelve restores the die, with a relative error of about $2\,(3/4)^n$.
+in which each term on the right asks a finer question about the die: is it back on its square, are its three axes lined up as they began, and is it the right way round? The first term is classical. For the second we find a single sum and a recurrence of order $3$. The third comes from a curve of genus $4$ that is not built from simpler curves; we find an explicit sum, a differential equation of order $8$ and a recurrence of order $7$. The orders $3$, $8$ and $7$ are the smallest possible, and neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. The smallest order of a recurrence for $a(n)$ itself is $11=1+3+7$. The equation also shows that about one return in twelve restores the die, with a relative error of about $2\,(3/4)^n$.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification:} Primary 05A15; Secondary 05A16, 11A07, 11B37, 14H40, 33C75, 60G50.
@@ -48,7 +48,7 @@ in which each term on the right asks a finer question about the die: is it back 
 
 \section{Introduction}
 
-A die sits on one square of the infinite square grid. A step rolls it over one of its four bottom edges onto the next square: north, south, east or west. All $4^{2n}$ sequences of $2n$ rolls are allowed, including immediate reversals and revisits of squares. We say that the die has \emph{returned} if it is back on its starting square, facing any way, and that it is \emph{restored} if it is back on its starting square and faces exactly as it began. We want the number $a(n)$ of sequences of $2n$ rolls that restore the die. It begins
+A die sits on one square of the infinite square grid. A step rolls it over one of its four bottom edges onto the next square: north, south, east or west. All $4^{2n}$ sequences of $2n$ rolls are allowed, including immediate reversals and revisits of squares. We say that the die has \emph{returned} if it is back on its starting square, facing any way, and that it is \emph{restored} if it is back on its starting square and faces exactly as it began. We want the number $a(n)$ of sequences of $2n$ rolls that restore the die. The sequence $a(n)$ begins
 \[
 1,\ 4,\ 28,\ 232,\ 2108,\ 20464,\ 210432,\ 2286960,\ 26242524,\ \dots
 \]
@@ -111,15 +111,15 @@ How a returned die is turned can be asked in stages, each finer than the last. I
 \begin{equation}\label{eq:main}
 12\,a(n)=B(n)^2+2\,W(n)+3\,T(n),\qquad B(n)=\binom{2n}n .
 \end{equation}
-This paper is about what the three terms are. They behave very differently. In the table, the order is that of the shortest recurrence:
+This paper is about what the three terms are. The three terms behave very differently. In the table, the order is that of the shortest recurrence:
 \begin{center}
 \begin{tabular}{@{}llccc@{}}
 \toprule
 & Question about the die & Growth & Smallest order & Genus of curve\\
 \midrule
-$B(n)^2$ & Is it back on its square? & $16^n$ & $1$ & $1$\\
-$W(n)$ & Are its axes lined up? & $12^n$ & $3$ & $1$\\
-$T(n)$ & Is it the right way round? & $(6+2\sqrt5)^n$ & $7$ & $4$\\
+$B(n)^2$ & Is the die back on its square? & $16^n$ & $1$ & $1$\\
+$W(n)$ & Are the axes of the die lined up? & $12^n$ & $3$ & $1$\\
+$T(n)$ & Is the die the right way round? & $(6+2\sqrt5)^n$ & $7$ & $4$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -131,7 +131,7 @@ Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)
 
 This section describes what others have proven about $a(n)$, and lists what is new in this paper.
 
-As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and from it the size of the error in Proposition~\ref{prop:asym}. By these dates, priority for these results belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found these results independently, and learned of these works only after our own proofs of them were complete.
+As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and uses equation~\eqref{eq:main} to find the size of the error in Proposition~\ref{prop:asym}. By the dates given here, priority for the proof of the conjecture, for equation~\eqref{eq:main} and for the size of the error belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found the results that these works share with ours independently: in each case, we learned of the other work only after completing our own proof.
 
 To our knowledge, the following are new: the single sum, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; and the absence of a closed form.
 
@@ -153,7 +153,7 @@ R_S=R_N^{-1},\quad R_W=R_E^{-1}.
 \]
 A sequence of rolls is a word $w=s_1s_2\cdots s_m$ in the letters $N,E,S,W$, and the \emph{net rotation} of the die is $g_w=R_{s_m}\cdots R_{s_1}$, with later rolls multiplying on the left.
 
-A rotation of the cube permutes its four body diagonals, and this identifies the $24$ rotations of the cube with the group $S_4$; the same encoding is used in~\cite{davis} to study geodesics on the cube. Every roll is a quarter turn, which is an odd permutation of the diagonals. A return takes an even number of rolls, so its net rotation lies in the group $A_4$ of the $12$ even permutations. These are of three kinds:
+A rotation of the cube permutes its four body diagonals, and this identifies the $24$ rotations of the cube with the group $S_4$; the same encoding is used in~\cite{davis} to study geodesics on the cube. Every roll is a quarter turn, which is an odd permutation of the diagonals. A return takes an even number of rolls, so its net rotation lies in the group $A_4$ of the $12$ even permutations. The $12$ even permutations are of three kinds:
 \begin{itemize}
 \item the identity: the die is \emph{restored};
 \item the $3$ half-turns by $180^\circ$ about the line through two opposite faces: the die is \emph{half-turned}, and its three axes are where they began;
@@ -175,7 +175,7 @@ $n$ & All returns & Restored, $a(n)$ & Half-turned, $h(n)$ & Third-turned, $t(n)
 \end{tabular}
 \end{center}
 
-The method below does not give $a(n)$, $h(n)$ or $t(n)$ one at a time. What it gives are three combinations of them, from which all three can be recovered:
+The method below does not give $a(n)$, $h(n)$ or $t(n)$ one at a time. What the method gives are three combinations of these counts, from which $a(n)$, $h(n)$ and $t(n)$ can be recovered:
 \begin{equation}\label{eq:defs}
 \begin{aligned}
 B(n)^2&=a(n)+h(n)+t(n),\\
@@ -183,7 +183,7 @@ W(n)&=a(n)+h(n)-\tfrac12\,t(n),\\
 T(n)&=3\,a(n)-h(n).
 \end{aligned}
 \end{equation}
-The first counts all returns. The second separates the third-turned returns from the others, that is, it asks whether the axes are lined up. The third compares the restored returns with the half-turned ones. The coefficients are traces of matrices, which is what makes these combinations computable.
+The combination $B(n)^2$ counts all returns. The combination $W(n)$ separates the third-turned returns from the others, that is, it asks whether the axes are lined up. The combination $T(n)$ compares the restored returns with the half-turned ones. The coefficients are traces of matrices, which is what makes these combinations computable.
 
 \subsection{Turning rolls into matrices}
 
@@ -209,7 +209,7 @@ Let $\E$ denote the average over both angles $\theta,\varphi\in[0,2\pi]$. The av
 \begin{equation}\label{eq:trace}
 \E\bigl[\tr(M_\rho^{2n})\bigr]=\sum_{w\text{ a return}}\tr\rho(g_w),
 \end{equation}
-with the sum over the returns of $2n$ rolls. This is Fourier inversion on $\Z^2\times S_4$, a common method for random walks on groups; see Diaconis~\cite{diaconis}.
+with the sum over the returns of $2n$ rolls. The step from Lemma~\ref{lem:expansion} to equation~\eqref{eq:trace} is Fourier inversion on $\Z^2\times S_4$, a common method for random walks on groups; see Diaconis~\cite{diaconis}.
 
 \subsection{Proof of the equation for \texorpdfstring{$a(n)$}{a(n)}}
 
@@ -249,7 +249,7 @@ So the half-turned and third-turned returns cancel, and each restored return cou
 
 \emph{The right way round.} Take $\rho(g)=g$, so that $M_\rho=M$. The trace of a rotation by an angle $\psi$ is $1+2\cos\psi$, which is $3$, $-1$ and $0$ for the three kinds of return. So the right side of \eqref{eq:trace} is $3a(n)-h(n)=T(n)$.
 
-\emph{The axes.} A rotation $g$ of the cube permutes the three axes. Write this permutation as a $3\times3$ permutation matrix. It fixes the vector $(1,1,1)$; let $\rho(g)$ be its action on the plane perpendicular to that vector. The trace of the permutation matrix is the number of axes that stay in place, which is $3$, $3$ and $0$ for the three kinds of return, and $\tr\rho(g)$ is one less: $2$, $2$ and $-1$. So the right side of \eqref{eq:trace} is $2W(n)$. A roll east or west exchanges the axes $x$ and $z$, and a roll north or south exchanges $y$ and $z$. On the plane these act as two reflections, $J$ and $K$ say, whose product is a rotation by $120^\circ$, so $J^2=K^2=I$ and $JK+KJ=2\cos(120^\circ)I=-I$. Hence $M_\rho=2\cos\theta\,J+2\cos\varphi\,K$ and
+\emph{The axes.} A rotation $g$ of the cube permutes the three axes. Write this permutation as a $3\times3$ permutation matrix. This matrix fixes the vector $(1,1,1)$; let $\rho(g)$ be the action of the matrix on the plane perpendicular to that vector. The trace of the permutation matrix is the number of axes that stay in place, which is $3$, $3$ and $0$ for the three kinds of return, and $\tr\rho(g)$ is one less: $2$, $2$ and $-1$. So the right side of \eqref{eq:trace} is $2W(n)$. A roll east or west exchanges the axes $x$ and $z$, and a roll north or south exchanges $y$ and $z$. On the plane the two exchanges act as two reflections, $J$ and $K$ say, whose product is a rotation by $120^\circ$, so $J^2=K^2=I$ and $JK+KJ=2\cos(120^\circ)I=-I$. Hence $M_\rho=2\cos\theta\,J+2\cos\varphi\,K$ and
 \[
 M_\rho^2=\bigl(4\cos^2\theta+4\cos^2\varphi-4\cos\theta\cos\varphi\bigr)I=\Phi\,I ,
 \]
@@ -296,7 +296,7 @@ Then
 \begin{equation}\label{eq:quartic}
 \int_{\alpha_3}^{\alpha_2}\frac{dX}{\sqrt{(\alpha_1-X)(\alpha_2-X)(X-\alpha_3)(X-\alpha_4)}}=\frac{\pi}{\AGM(a,b)} .
 \end{equation}
-This is classical (see~\cite{byrd}), and can be checked directly. The substitution
+Formula~\eqref{eq:quartic} is classical (see~\cite{byrd}), and can be checked directly. The substitution
 \[
 \sin^2\psi=\frac{(\alpha_2-\alpha_4)(X-\alpha_3)}{(\alpha_2-\alpha_3)(X-\alpha_4)},\qquad
 \cos^2\psi=\frac{(\alpha_3-\alpha_4)(\alpha_2-X)}{(\alpha_2-\alpha_3)(X-\alpha_4)}
@@ -319,7 +319,7 @@ so
 \[
 w(x)=\frac1{\AGM\!\bigl(1,\sqrt{(1-4x)(1-12x)}\bigr)}.
 \]
-Since $1/\AGM(1,\sqrt{1-z})={}_2F_1(\tfrac12,\tfrac12;1;z)=\sum_m\binom{2m}m^2(z/16)^m$, with $z=16x(1-3x)$ and $1-z=(1-4x)(1-12x)$, this is also the series in \eqref{eq:wx}.
+Since $1/\AGM(1,\sqrt{1-z})={}_2F_1(\tfrac12,\tfrac12;1;z)=\sum_m\binom{2m}m^2(z/16)^m$, with $z=16x(1-3x)$ and $1-z=(1-4x)(1-12x)$, the function $w(x)$ is also equal to the series in \eqref{eq:wx}.
 
 Both sides are analytic at $x=0$ and agree on the interval $0<x<1/12$, so by the identity theorem they have the same Taylor series.
 \end{proof}
@@ -343,7 +343,7 @@ $W(0),W(1),W(2)=1,4,24$ and, for $n\ge0$,
 \end{align*}
 \end{theorem}
 
-Let $L_3$ be the corresponding operator, so that $(L_3W)(n)$ is the left side of this recurrence minus the right side. We first derive a recurrence of order $4$ and then reduce it to $L_3W=0$.
+Let $L_3$ be the operator that corresponds to the recurrence in Theorem~\ref{thm:Wrec}, so that $(L_3W)(n)$ is the left side of the recurrence minus the right side. We first derive a recurrence of order $4$ and then reduce it to $L_3W=0$.
 
 \paragraph{Step 1: the differential equation in $x$.} By Theorem~\ref{thm:elliptic}, $w$ satisfies the hypergeometric equation
 \[
@@ -366,15 +366,15 @@ The coefficients of $x^0,x^1,x^2$ in \eqref{eq:ode} give no recurrence but inste
 \[
 \frac{u(n+1)-6\,u(n)}{n+3}.
 \]
-So \eqref{eq:rec4} says $u(n+1)=6u(n)$, hence $u(n)=6^nu(0)$. By itself this allows a nonzero $u$; the starting values are needed to exclude it. They give
+So \eqref{eq:rec4} says $u(n+1)=6u(n)$, hence $u(n)=6^nu(0)$. The equation $u(n)=6^nu(0)$ alone allows a nonzero $u$; the starting values are needed to exclude that case. The starting values give
 \[
 u(0)=18\,W(3)-236\,W(2)+696\,W(1)-432\,W(0)=18\cdot184-236\cdot24+696\cdot4-432=0,
 \]
 using the starting values from Step~2. Therefore $u\equiv0$, which proves Theorem~\ref{thm:Wrec}.
 
-\section{Is it the right way round? The sequence \texorpdfstring{$T(n)$}{T(n)}}\label{sec:T}
+\section{Is the die the right way round? The sequence \texorpdfstring{$T(n)$}{T(n)}}\label{sec:T}
 
-The sequence $T(n)=3\,a(n)-h(n)=3,12,84,672,5716,\dots$ compares the restored returns with the half-turned ones. It is much harder to understand than $W(n)$. We write it as an explicit finite sum, reduce it to residues on a single algebraic curve, and derive a differential equation and a recurrence.
+The sequence $T(n)=3\,a(n)-h(n)=3,12,84,672,5716,\dots$ compares the restored returns with the half-turned ones. It is much harder to understand than $W(n)$. We write $T(n)$ as an explicit finite sum, reduce $T(n)$ to residues on a single algebraic curve, and derive a differential equation and a recurrence.
 
 \subsection{The generating function of \texorpdfstring{$T(n)$}{T(n)} as a double integral}\label{sec:dfinite}
 
@@ -422,7 +422,7 @@ With Theorems~\ref{thm:formula} and~\ref{thm:Wsum}, this expresses $a(n)$ itself
 
 \subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)}}\label{sec:curve}
 
-This section shows that the numbers $T(n)$ come from a single curve of genus $4$. Here is the plan in plain words. Equation~\eqref{eq:GT} writes the generating function of $T(n)$ as a double integral over the torus. The inner integral can be done by residues, which leaves a single integral along the curve $D=0$. That curve has a symmetry group of order $8$ coming from the symmetries of the walk, and the coordinate $P=x(\alpha+\beta)$ turns a quotient of it into the hyperelliptic curve $v^2=F(P,y)$ below. On this curve the generating function becomes a sum of three residues, one near each of the points $P=1$, $i$ and $-i$ (Theorem~\ref{thm:residue}). The proof carries out these steps one by one.
+This section shows that the numbers $T(n)$ come from a single curve of genus $4$. Here is the plan in plain words. Equation~\eqref{eq:GT} writes the generating function of $T(n)$ as a double integral over the torus. The inner integral can be done by residues, which leaves a single integral along the curve $D=0$. That curve has a symmetry group of order $8$ coming from the symmetries of the walk, and the coordinate $P=x(\alpha+\beta)$ turns a quotient of the curve $D=0$ into the hyperelliptic curve $v^2=F(P,y)$ below. On this curve the generating function becomes a sum of three residues, one near each of the points $P=1$, $i$ and $-i$ (Theorem~\ref{thm:residue}). The proof carries out these steps one by one.
 
 The key observation is that $D$ is symmetric in $\alpha$ and $\beta$ and, written in terms of $\alpha+\beta$ and $\alpha\beta$, is linear in $\alpha\beta$. So on $D=0$ everything can be expressed through the single variable $P=x(\alpha+\beta)$. With $y=x^2$, put
 \begin{align*}
@@ -447,7 +447,7 @@ Let $x>0$ be small. We evaluate \eqref{eq:GT} in four steps.
 
 \emph{Moving the contour.} Fix a small $\kappa>0$. For $|\eta|=1$ and $1\le|\xi|\le\kappa/x$, put $A=x\alpha$. Then $|\beta|\le2$, so $x\beta=O(x)$ uniformly, and \eqref{eq:D} gives $D=(1-A)(1+A^2)+O(x)$. Also $|A|\le2\kappa$ for small $x$, so $D\ne0$. Hence the inner integral is analytic in $\xi$ on this annulus, and we may replace $|\xi|=1$ by $|\xi|=\kappa/x$.
 
-\emph{The inner integral.} As $\eta\to0$, $\beta\to\infty$ and $D$ is dominated by its term $-x^3\beta^3$, so $xD_x/D\to3$ and the integrand has no pole at $\eta=0$. The other poles in $|\eta|<1$ come from the roots of $D$, a cubic in $\beta$. Put $B=x\beta$. As $x\to0$ with $A$ fixed, $D\to D_0=(1-A)(1-B)+A^2(1-A)+B^2(1-B)$, which at $A=0$ is $(1-B)(1+B^2)$. So for small $\kappa$ and $x$ there are three distinct roots $\beta_s$, with $x\beta_s$ near $s\in\{1,i,-i\}$, and each gives exactly one simple pole $\eta_s$ in $|\eta|<1$. Its residue is $-xD_x/\bigl(D_\beta(\eta_s-\eta_s^{-1})\bigr)$.
+\emph{The inner integral.} As $\eta\to0$, $\beta\to\infty$ and $D$ is dominated by its term $-x^3\beta^3$, so $xD_x/D\to3$ and the integrand has no pole at $\eta=0$. The other poles in $|\eta|<1$ come from the roots of $D$, a cubic in $\beta$. Put $B=x\beta$. As $x\to0$ with $A$ fixed, $D\to D_0=(1-A)(1-B)+A^2(1-A)+B^2(1-B)$, which at $A=0$ is $(1-B)(1+B^2)$. So for small $\kappa$ and $x$ there are three distinct roots $\beta_s$, with $x\beta_s$ near $s\in\{1,i,-i\}$, and each gives exactly one simple pole $\eta_s$ in $|\eta|<1$. The residue at $\eta_s$ is $-xD_x/\bigl(D_\beta(\eta_s-\eta_s^{-1})\bigr)$.
 
 \emph{Passing to $P$.} On $D=0$ define
 \[
@@ -466,7 +466,7 @@ Adding $4y(1-3P)$ to both sides gives $y(1-3P)(\alpha\beta+4)=(1-P)(1+P^2)-4y(1+
 y^2(1-3P)^2(\alpha^2-4)(\beta^2-4)&=\bigl((1-P)(1+P^2)-4y(1+2P)\bigr)^2-4yP^2(1-3P)^2,\\
 y(1-3P)(\alpha-\beta)^2&=(P-2)(P^2-P+2-16y).
 \end{align*}
-The product of these two, multiplied by $1-3P$, is $v^2=F(P,y)$. Finally, $x\,\partial/\partial x$ with $\alpha,\beta$ fixed multiplies each term of $D$ by its degree in $x$, where $P$ has degree $1$ and $y$ degree $2$, so
+The product of these two equations, multiplied by $1-3P$, is $v^2=F(P,y)$. Finally, $x\,\partial/\partial x$ with $\alpha,\beta$ fixed multiplies each term of $D$ by its degree in $x$, where $P$ has degree $1$ and $y$ degree $2$, so
 \[
 xD_x=-P-16y+12yP+2P^2-3P^3-y\,\alpha\beta\,(2-9P).
 \]
@@ -477,7 +477,7 @@ Along $D=0$ we have $d\xi/\xi=d\alpha/(\xi-\xi^{-1})$ and $dP=x\,d\alpha\,(D_\be
 -\frac{xD_x}{D_\beta(\eta-\eta^{-1})}\,\frac{d\xi}{\xi}=\frac{xD_x\,x^2(1-3P)^2}{y(1-3P)}\,\frac{dP}{v}=-2\,\Omega\,\frac{dP}v .
 \]
 
-\emph{The path of $P$.} As $x\to0$ on $|\xi|=\kappa/x$, $A$ runs once around a circle of radius $\kappa$, and $P=A+x\beta_s$ tends uniformly to $A+B_s(A)$, where $B_s$ is the root of $D_0$ with $B_s(0)=s$. Implicit differentiation gives $\frac d{dA}(A+B_s)=1$ at $A=0$ for $s=1$ and $1\mp\frac i2$ for $s=\pm i$. These are nonzero, so for small $\kappa$ the path winds once around $s$, and we may replace it by a fixed small circle around $s$ on which $F\ne0$ for small $y$. In the same limit $v\to(1-3P)^2AB(B-A)$, which near $A=0$ is $4A$ for $s=1$ and $(8\pm6i)A$ for $s=\pm i$, up to higher order. The branch $\sqrt F$ chosen above is $-4A$ and $-(8\pm6i)A$ to the same order. On each of the three paths $v/\sqrt F$ is continuous with values $\pm1$, hence constant, so $v=-\sqrt F$. Therefore
+\emph{The path of $P$.} As $x\to0$ on $|\xi|=\kappa/x$, $A$ runs once around a circle of radius $\kappa$, and $P=A+x\beta_s$ tends uniformly to $A+B_s(A)$, where $B_s$ is the root of $D_0$ with $B_s(0)=s$. Implicit differentiation gives $\frac d{dA}(A+B_s)=1$ at $A=0$ for $s=1$ and $1\mp\frac i2$ for $s=\pm i$. These derivatives are nonzero, so for small $\kappa$ the path winds once around $s$, and we may replace it by a fixed small circle around $s$ on which $F\ne0$ for small $y$. In the same limit $v\to(1-3P)^2AB(B-A)$, which near $A=0$ is $4A$ for $s=1$ and $(8\pm6i)A$ for $s=\pm i$, up to higher order. The branch $\sqrt F$ chosen above is $-4A$ and $-(8\pm6i)A$ to the same order. On each of the three paths $v/\sqrt F$ is continuous with values $\pm1$, hence constant, so $v=-\sqrt F$. Therefore
 \[
 G(y)=\sum_s\frac1{2\pi i}\oint_{|P-s|=\varepsilon}\frac{2\,\Omega}{\sqrt F}\,dP .
 \]
@@ -486,7 +486,7 @@ On these circles $1/\sqrt F$ has a uniformly convergent expansion in powers of $
 
 For $n=0$ each of the three residues, with the factor $2$, equals $1$, in agreement with $T(0)=3$.
 
-The curve has a geometric meaning. The curve $D=0$ in the $(\xi,\eta)$-torus is preserved by the group of order $8$ generated by $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$, which are symmetries of the walk. The function $P$ is invariant under this group, while $v$ changes sign under each of the three generators. So $P$ and $v$ are functions on the quotient of $D=0$ by the subgroup of order $4$ that fixes $v$, and $v^2=F(P,y)$ is an equation for this quotient. The differential form that computes $T(n)$ descends to it. This curve is not built from simpler ones: Theorem~\ref{thm:simple} shows that its Jacobian is simple.
+The curve has a geometric meaning. The curve $D=0$ in the $(\xi,\eta)$-torus is preserved by the group of order $8$ generated by $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$, which are symmetries of the walk. The function $P$ is invariant under this group, while $v$ changes sign under each of the three generators. So $P$ and $v$ are functions on the quotient of $D=0$ by the subgroup of order $4$ that fixes $v$, and $v^2=F(P,y)$ is an equation for this quotient. The differential form that computes $T(n)$ descends to the quotient. The curve $v^2=F(P,y)$ is not built from simpler curves: Theorem~\ref{thm:simple} shows that its Jacobian is simple.
 
 \subsection{A differential equation for the generating function of \texorpdfstring{$T(n)$}{T(n)}}\label{sec:ode}
 
@@ -504,10 +504,10 @@ and since $F$ is squarefree we can write $-\frac12AF_y=aF+bF'$ with $a,b\in\math
 \[
 \sum_{i=0}^8L_i(y)\,\vartheta^i\,\frac{\Omega}{v}=\frac{\partial}{\partial P}\bigl(\cdots\bigr),
 \]
-where the omitted function is $1/v$ times an element of $\mathbb Q(y)[P]$. This is an exact computation (step~2 of \texttt{prove\_recurrences.sage}). Expand in powers of $y$ near $P=s$. The derivative $\vartheta$ commutes with taking residues in $P$, and the residue of a derivative with respect to $P$ is $0$. So Theorem~\ref{thm:residue} gives the claim.
+where the omitted function is $1/v$ times an element of $\mathbb Q(y)[P]$. The computation of the polynomials $L_i$ is exact (step~2 of \texttt{prove\_recurrences.sage}). Expand in powers of $y$ near $P=s$. The derivative $\vartheta$ commutes with taking residues in $P$, and the residue of a derivative with respect to $P$ is $0$. So Theorem~\ref{thm:residue} gives the claim.
 \end{proof}
 
-The order $8$ has a geometric explanation. Since $\Omega$ has degree $3$ in $P$ and the curve $v^2=F$ has genus $4$, $\Omega\,dP/v$ is a holomorphic differential. It and its derivatives with respect to $y$ therefore represent classes in the first cohomology of the curve, which has dimension $2\cdot4=8$, so they satisfy a linear relation of order at most $8$. In the same way the integral for $w(x)$ in Section~\ref{sec:W} belongs to a curve of genus $1$, and its equation \eqref{eq:ode} has order $2$.
+The order $8$ has a geometric explanation. Since $\Omega$ has degree $3$ in $P$ and the curve $v^2=F$ has genus $4$, $\Omega\,dP/v$ is a holomorphic differential. The differential $\Omega\,dP/v$ and its derivatives with respect to $y$ therefore represent classes in the first cohomology of the curve, which has dimension $2\cdot4=8$, so they satisfy a linear relation of order at most $8$. In the same way the integral for $w(x)$ in Section~\ref{sec:W} belongs to a curve of genus $1$, and its equation \eqref{eq:ode} has order $2$.
 
 The leading coefficient is
 \[
@@ -523,21 +523,21 @@ This section proves a recurrence that computes each value of $T(n)$ from the sev
 For all $n\ge0$, $T(n)$ satisfies a linear recurrence of order $7$ with polynomial coefficients of degree $30$ and at most $38$ digits (file \texttt{recurrence\_T7.txt}).
 \end{theorem}
 
-The proof, and that of Theorem~\ref{thm:arec} below, uses one simple principle. Let $S$ and $Q$ be recurrences of orders $r\le q$, with polynomial coefficients $S_i(n)$ and $Q_i(n)$. We say that $S$ \emph{implies} $Q$ if, over the field $\mathbb Q(n)$, the values $s(n+r),\dots,s(n+q)$ computed from arbitrary $s(n),\dots,s(n+r-1)$ by $S$ always satisfy $\sum_iQ_i(n)s(n+i)=0$. After multiplication by $\prod_{j=0}^{q-r}S_r(n+j)$, this says that $r$ polynomials in $n$, of degree at most $\deg Q+(q-r+1)\deg S$, are zero. That can be checked exactly by evaluating them at one more integer than this bound.
+The proof, and that of Theorem~\ref{thm:arec} below, uses one simple principle. Let $S$ and $Q$ be recurrences of orders $r\le q$, with polynomial coefficients $S_i(n)$ and $Q_i(n)$. We say that $S$ \emph{implies} $Q$ if, over the field $\mathbb Q(n)$, the values $s(n+r),\dots,s(n+q)$ computed from arbitrary $s(n),\dots,s(n+r-1)$ by $S$ always satisfy $\sum_iQ_i(n)s(n+i)=0$. After multiplication by $\prod_{j=0}^{q-r}S_r(n+j)$, the condition says that $r$ polynomials in $n$, of degree at most $\deg Q+(q-r+1)\deg S$, are zero. Whether these polynomials are zero can be checked exactly by evaluating them at one more integer than the bound on their degree.
 
 \begin{proof}
 Let $R_7$ be this recurrence. Taking coefficients in Theorem~\ref{thm:ode} gives a recurrence of order $29$ and degree $8$, which we call $R_{29}$, that holds for all $n\ge0$. The program \texttt{prove\_recurrences.sage} (step~3) verifies exactly that $R_7$ implies $R_{29}$, that $R_7$ holds for $T$ at $n=0,\dots,21$, and that the leading coefficients of $R_7$ and $R_{29}$ have no zeros at integers $n\ge0$. The degree bound for the implication is $698$, so $699$ evaluations suffice.
 
-We show by induction that $R_7$ holds at every $n\ge0$. Suppose it holds at $0,\dots,N-1$ with $N\ge22$. Let $t$ be the value that $R_7$ at $N$ assigns to $T(N+7)$. Since $R_7$ implies $R_{29}$, the numbers $T(N-22),\dots,T(N+6),t$ satisfy $R_{29}$ at $N-22$. So do $T(N-22),\dots,T(N+6),T(N+7)$. The leading coefficient of $R_{29}$ is nonzero there, so $T(N+7)=t$, that is, $R_7$ holds at $N$.
+We show by induction that $R_7$ holds at every $n\ge0$. Suppose $R_7$ holds at $0,\dots,N-1$ with $N\ge22$. Let $t$ be the value that $R_7$ at $N$ assigns to $T(N+7)$. Since $R_7$ implies $R_{29}$, the numbers $T(N-22),\dots,T(N+6),t$ satisfy $R_{29}$ at $N-22$. So do $T(N-22),\dots,T(N+6),T(N+7)$. The leading coefficient of $R_{29}$ is nonzero there, so $T(N+7)=t$, that is, $R_7$ holds at $N$.
 \end{proof}
 
 \section{Is the die restored? The sequence \texorpdfstring{$a(n)$}{a(n)}}\label{sec:together}
 
-This section uses equation~\eqref{eq:main} to find how fast $a(n)$ grows, a recurrence that it satisfies, and how short such a recurrence can be. It also shows that two simpler descriptions of $a(n)$ do not exist: a polynomial equation for its generating function, and a closed form. Some of the results are about $T(n)$, because those about $a(n)$ depend on them.
+This section uses equation~\eqref{eq:main} to find how fast $a(n)$ grows, a recurrence that it satisfies, and how short such a recurrence can be. It also shows that two simpler descriptions of $a(n)$ do not exist: a polynomial equation for its generating function, and a closed form. Some of the results are about $T(n)$, because the results about $a(n)$ depend on them.
 
 \subsection{About one return in twelve restores the die}\label{sec:twelfth}
 
-After many rolls the die has forgotten how it started, and its $12$ possible orientations become equally likely. So about one return in twelve should restore the die. This section proves it and finds the size of the error, using the fact that the three terms of equation~\eqref{eq:main} grow at different rates.
+After many rolls the die has forgotten how it started, and its $12$ possible orientations become equally likely. So about one return in twelve should restore the die. This section proves that the proportion of returns that restore the die approaches $1/12$, and finds the size of the error, using the fact that the three terms of equation~\eqref{eq:main} grow at different rates.
 
 \begin{proposition}\label{prop:asym}
 Let $\gamma=(1+\sqrt5)/2$. Then $0\le W(n)\le 12^n$ and $0\le T(n)\le 3\,(4\gamma^2)^n$, where $4\gamma^2=6+2\sqrt5\approx10.472$ is the exact maximum over the torus of the largest eigenvalue of $M^2$. Moreover
@@ -550,9 +550,9 @@ a(n)-\frac{B(n)^2}{12}\sim\frac{12^n}{6\pi n},\qquad a(n)\sim\frac{16^n}{12\pi n
 \]
 \end{proposition}
 \begin{proof}
-\emph{The growth of $W(n)$.} It is the average of $\Phi^n$ with $\Phi=4(\cth^2+\cph^2-\cth\cph)$, where $(\cth,\cph)$ ranges over the square $[-1,1]^2$. The quadratic form $\cth^2+\cph^2-\cth\cph$ is positive definite, hence strictly convex, so it takes its maximum over the square only at corners. Its values there are $1$ at $\pm(1,1)$ and $3$ at $\pm(1,-1)$. Therefore $0\le \Phi\le12$, which gives $0\le W(n)\le12^n$, and $\Phi=12$ only at $(\theta,\varphi)=(0,\pi)$ and $(\pi,0)$.
+\emph{The growth of $W(n)$.} The number $W(n)$ is the average of $\Phi^n$ with $\Phi=4(\cth^2+\cph^2-\cth\cph)$, where $(\cth,\cph)$ ranges over the square $[-1,1]^2$. The quadratic form $\cth^2+\cph^2-\cth\cph$ is positive definite, hence strictly convex, so it takes its maximum over the square only at corners. Its values at the corners are $1$ at $\pm(1,1)$ and $3$ at $\pm(1,-1)$. Therefore $0\le \Phi\le12$, which gives $0\le W(n)\le12^n$, and $\Phi=12$ only at $(\theta,\varphi)=(0,\pi)$ and $(\pi,0)$.
 
-We now apply Laplace's method on the torus. Fix small disjoint neighborhoods of these two points. Outside them $\Phi$ is continuous on a compact set and less than $12$, so $\Phi\le12-\delta$ there for some $\delta>0$, and this region contributes at most $(12-\delta)^n=o(12^n/n)$. Near each of the two points, $\Phi=12-6(u^2+v^2)+O\bigl((u^2+v^2)^2\bigr)$, where $u,v$ are the deviations of the two angles, so both maxima are nondegenerate and
+We now apply Laplace's method on the torus. Fix small disjoint neighborhoods of the two points $(0,\pi)$ and $(\pi,0)$. Outside these neighborhoods $\Phi$ is continuous on a compact set and less than $12$, so $\Phi\le12-\delta$ there for some $\delta>0$, and this region contributes at most $(12-\delta)^n=o(12^n/n)$. Near each of the two points, $\Phi=12-6(u^2+v^2)+O\bigl((u^2+v^2)^2\bigr)$, where $u,v$ are the deviations of the two angles, so both maxima are nondegenerate and
 \[
 W(n)\sim 2\cdot\frac{12^n}{4\pi^2}\int_{\R^2}e^{-n(u^2+v^2)/2}\,du\,dv=\frac{12^n}{\pi n}.
 \]
@@ -571,7 +571,7 @@ f(a,b):=p(\gamma)=1+\gamma ab-a^3+\gamma a^2-\gamma a-b^3+\gamma b^2-\gamma b .
 \]
 We show that $f\ge0$ on the square $[-1,1]^2$, with equality only at $(1,0)$ and $(0,1)$. On the edge $a=1$, $f=b^2(\gamma-b)$, which vanishes only at $b=0$. On the edge $a=-1$, $f=2+2\gamma(1-b)+b^2(\gamma-b)\ge2$. The other two edges follow by symmetry. Inside the square, $f_a-f_b=(a-b)\bigl(\gamma-3(a+b)\bigr)$, so a critical point has $a=b$ or $a+b=\gamma/3$. In the second case $f_a=0$ becomes $3a^2-\gamma a+\gamma-\gamma^2/3=0$, whose discriminant $5\gamma^2-12\gamma=5-7\gamma$ is negative. In the first case $3a^2=3\gamma a-\gamma$, and reducing $f(a,a)=1-2\gamma a+3\gamma a^2-2a^3$ with this relation gives $f(a,a)=\bigl(2-\gamma+(3-\gamma)a\bigr)/3$, which is positive at both roots $a>0$. So $f\ge0$, and $\mu\le\gamma$. Since $p$ changes sign when $(\mu,a,b)$ is replaced by $(-\mu,-a,-b)$, the eigenvalues at $(\theta+\pi,\varphi+\pi)$ are the negatives of those at $(\theta,\varphi)$, so also $\mu\ge-\gamma$.
 
-\emph{The growth of $T(n)$.} By the above, $\mu=\gamma$ exactly where $(\cos\theta,\cos\varphi)$ is $(1,0)$ or $(0,1)$, and $\mu=-\gamma$ where it is $(-1,0)$ or $(0,-1)$. These are eight points of the torus: $\theta\in\{0,\pi\}$, $\varphi=\pm\pi/2$, and the same with the angles exchanged. At $(1,0)$ we have $p(\mu)=\mu(\mu^2-\mu-1)$, with roots $\gamma$, $0$ and $-1/\gamma$, so the maximum $4\gamma^2$ of the eigenvalues of $M^2$ is attained, and only one of the three eigenvalues equals $4\gamma^2$ at each of the eight points. Expanding the characteristic polynomial of $\widehat M$ at $(u,\pi/2+v)$ to second order gives
+\emph{The growth of $T(n)$.} By the argument for the upper bound, $\mu=\gamma$ exactly where $(\cos\theta,\cos\varphi)$ is $(1,0)$ or $(0,1)$, and $\mu=-\gamma$ where it is $(-1,0)$ or $(0,-1)$. These conditions give eight points of the torus: $\theta\in\{0,\pi\}$, $\varphi=\pm\pi/2$, and the same with the angles exchanged. At $(1,0)$ we have $p(\mu)=\mu(\mu^2-\mu-1)$, with roots $\gamma$, $0$ and $-1/\gamma$, so the maximum $4\gamma^2$ of the eigenvalues of $M^2$ is attained, and only one of the three eigenvalues equals $4\gamma^2$ at each of the eight points. Expanding the characteristic polynomial of $\widehat M$ at $(u,\pi/2+v)$ to second order gives
 \[
 4\mu^2=4\gamma^2\Bigl(1-\frac{(3-\gamma)u^2+2\gamma v^2}{\gamma(\gamma+2)}+\cdots\Bigr),
 \]
@@ -580,14 +580,14 @@ and the other seven points are equivalent by symmetry. Laplace's method, as for 
 T(n)\sim\frac{8}{4\pi^2}\cdot\frac{\pi}{n}\sqrt{\frac{\gamma(\gamma+2)^2}{2(3-\gamma)}}\;(4\gamma^2)^n=\frac{\sqrt{15+7\sqrt5}}{\pi}\cdot\frac{(4\gamma^2)^n}{n}.
 \]
 
-\emph{Conclusion.} Since $T(n)$ is the average of the sum of the $n$-th powers of the three eigenvalues of $M^2$, we have $0\le T(n)\le3\,(4\gamma^2)^n$. As $4\gamma^2<12$, this is $o(12^n/n)$, and Theorem~\ref{thm:formula} gives the first statement about $a(n)$. By Stirling's formula, $B(n)^2\sim16^n/(\pi n)$, which gives the second.
+\emph{Conclusion.} Since $T(n)$ is the average of the sum of the $n$-th powers of the three eigenvalues of $M^2$, we have $0\le T(n)\le3\,(4\gamma^2)^n$. As $4\gamma^2<12$, the number $T(n)$ is $o(12^n/n)$, and Theorem~\ref{thm:formula} gives the first statement about $a(n)$. By Stirling's formula, $B(n)^2\sim16^n/(\pi n)$, which gives the second statement.
 \end{proof}
 
 The proof also gives the explicit bound
 \[
 0\le a(n)-\frac{B(n)^2}{12}=\frac{2W(n)+3T(n)}{12}\le\frac{11}{12}\,12^n .
 \]
-Dividing by $B(n)^2/12$, the relative error of the estimate $a(n)\approx B(n)^2/12$ is asymptotic to $2\,(3/4)^n$. It comes from $W(n)$ alone: whether the axes are lined up is forgotten more slowly than whether the die is the right way round. After $16$, $40$ and $100$ rolls the proportion of returns that restore the die is $0.1584$, $0.0842$ and $0.08333343$.
+Dividing by $B(n)^2/12$, the relative error of the estimate $a(n)\approx B(n)^2/12$ is asymptotic to $2\,(3/4)^n$. This relative error comes from $W(n)$ alone: whether the axes are lined up is forgotten more slowly than whether the die is the right way round. After $16$, $40$ and $100$ rolls the proportion of returns that restore the die is $0.1584$, $0.0842$ and $0.08333343$.
 
 \subsection{The generating function of \texorpdfstring{$a(n)$}{a(n)} is not algebraic}
 
@@ -608,22 +608,22 @@ This section proves a recurrence for $a(n)$ itself, by combining those for the t
 For all $n\ge0$, $a(n)$ satisfies a linear recurrence of order $14$ with polynomial coefficients of degree $27$ (file \texttt{recurrence\_a.txt}).
 \end{theorem}
 \begin{proof}
-By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. They satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of them implies the order-14 recurrence. The degree bounds are $55$, $63$ and $267$.
+By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. The three sequences satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of the three recurrences implies the order-14 recurrence. The degree bounds are $55$, $63$ and $267$.
 \end{proof}
 
 The recurrences were first found numerically, by fitting them to computed terms modulo many primes and reconstructing integer coefficients; the proofs do not depend on how they were found.
 
 \subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)} is not built from simpler curves}
 
-The generating functions of $B(n)^2$ and $W(n)$ are complete elliptic integrals, which belong to curves of genus $1$. One might hope that the curve of genus $4$ is built from such simpler curves, so that $T(n)$ reduces to elliptic integrals after all. This section proves that it is not.
+The generating functions of $B(n)^2$ and $W(n)$ are complete elliptic integrals, which belong to curves of genus $1$. One might hope that the curve of genus $4$ is built from such simpler curves, so that $T(n)$ reduces to elliptic integrals after all. This section proves that the curve of genus $4$ is not built from simpler curves.
 
-The tool for deciding this is the Jacobian, an object of dimension $4$ attached to the curve. If the curve covered a simpler curve of genus at least $1$, its Jacobian would split into smaller pieces. The theorem says that it does not split.
+The tool for the proof is the Jacobian, an object of dimension $4$ attached to the curve. If the curve covered a simpler curve of genus at least $1$, its Jacobian would split into smaller pieces. Theorem~\ref{thm:simple} says that the Jacobian does not split.
 
 \begin{theorem}\label{thm:simple}
 The Jacobian of the genus-$4$ curve $v^2=F(P,y)$ is geometrically simple: over an algebraic closure of $\mathbb Q(y)$, and hence over an algebraic closure of $\C(y)$, it is not isogenous to a product of abelian varieties of smaller dimension.
 \end{theorem}
 \begin{proof}
-The second claim follows from the first, because an abelian variety over an algebraically closed field $K$ has the same endomorphisms over every larger algebraically closed field: they are the points of a scheme over $K$ that is unramified and locally of finite type, and such a scheme has no new points over a larger algebraically closed field. For the first claim, suppose the Jacobian were isogenous to a product over an algebraic closure of $\mathbb Q(y)$. Such a decomposition is given by an idempotent in the endomorphism algebra, defined over a finite extension of $\mathbb Q(y)$. Over the integral closure of a suitable localization of $\Z[y]$ the Jacobian is an abelian scheme, its endomorphisms extend to that base, and they reduce injectively at every closed point~\cite[Chapter~I]{faltingschai}. So the decomposition passes to every good reduction, and the Jacobian of each good reduction of the curve over a finite field $\mathbb F_q$ would also be isogenous to a product over some extension $\mathbb F_{q^m}$. The characteristic polynomial of Frobenius of a product is the product of those of the factors, and Frobenius over $\mathbb F_{q^m}$ is the $m$-th power of Frobenius over $\mathbb F_q$. So for some $m\ge1$ the polynomial whose roots are the $m$-th powers of the Frobenius eigenvalues would be reducible over $\mathbb Q$. We exhibit one reduction for which this never happens. Take $p=11$ and $y=6$, where $F$ still has degree $10$ and is squarefree. Counting points over $\mathbb F_{11^k}$ for $k\le4$ gives the characteristic polynomial of Frobenius,
+The claim over $\C(y)$ follows from the claim over $\mathbb Q(y)$, because an abelian variety over an algebraically closed field $K$ has the same endomorphisms over every larger algebraically closed field: the endomorphisms are the points of a scheme over $K$ that is unramified and locally of finite type, and such a scheme has no new points over a larger algebraically closed field. For the claim over $\mathbb Q(y)$, suppose the Jacobian were isogenous to a product over an algebraic closure of $\mathbb Q(y)$. Such a decomposition is given by an idempotent in the endomorphism algebra, defined over a finite extension of $\mathbb Q(y)$. Over the integral closure of a suitable localization of $\Z[y]$ the Jacobian is an abelian scheme, its endomorphisms extend to that base, and they reduce injectively at every closed point~\cite[Chapter~I]{faltingschai}. So the decomposition passes to every good reduction, and the Jacobian of each good reduction of the curve over a finite field $\mathbb F_q$ would also be isogenous to a product over some extension $\mathbb F_{q^m}$. The characteristic polynomial of Frobenius of a product is the product of those of the factors, and Frobenius over $\mathbb F_{q^m}$ is the $m$-th power of Frobenius over $\mathbb F_q$. So for some $m\ge1$ the polynomial whose roots are the $m$-th powers of the Frobenius eigenvalues would be reducible over $\mathbb Q$. We exhibit one reduction for which this never happens. Take $p=11$ and $y=6$, where $F$ still has degree $10$ and is squarefree. Counting points over $\mathbb F_{11^k}$ for $k\le4$ gives the characteristic polynomial of Frobenius,
 \[
 t^8+2t^7+8t^6+34t^5-2t^4+374t^3+968t^2+2662t+14641,
 \]
@@ -634,7 +634,7 @@ In particular, the curve behind $T(n)$ does not cover any curve of genus $1$, $2
 
 \subsection{The smallest orders for \texorpdfstring{$W(n)$}{W(n)}, \texorpdfstring{$T(n)$}{T(n)} and \texorpdfstring{$a(n)$}{a(n)}}\label{sec:minimal}
 
-The recurrence of order $14$ is not the shortest one for $a(n)$. The smallest order is $11=1+3+7$: each of the three questions about the die contributes its own part, and nothing can be saved. This section proves this, and finds the smallest orders for the three terms as well. It also finds the smallest orders of differential equations for the generating functions of $T(n)$ and $a(n)$.
+The recurrence of order $14$ is not the shortest one for $a(n)$. The smallest order is $11=1+3+7$: each of the three questions about the die contributes its own part, and nothing can be saved. This section proves that $11$ is the smallest order for $a(n)$, and finds the smallest orders for the three terms as well. It also finds the smallest orders of differential equations for the generating functions of $T(n)$ and $a(n)$.
 
 \begin{theorem}\label{thm:minimal}
 \begin{enumerate}[label=(\alph*)]
@@ -643,7 +643,7 @@ The recurrence of order $14$ is not the shortest one for $a(n)$. The smallest or
 \end{enumerate}
 \end{theorem}
 
-The proof studies what happens to a generating function when it is continued analytically along a loop. All the functions here can be continued along every path in $\C$ that avoids a finite set of points, which we take to include $0$. Continuing $f$ along closed paths gives its \emph{branches}; let $X_f$ be the vector space they span near a base point. If a linear differential equation with polynomial coefficients holds for $f$, it holds for every branch, so its order is at least $\dim X_f$. For a point $c$, let $T_c$ be the linear map of $X_f$ given by continuation along a path to a point near $c$, once around $c$, and back. A different path replaces $T_c$ by a conjugate, so the rank of $T_c-1$ depends only on $c$. It is $0$ if no branch has a singularity at $c$.
+The proof studies what happens to a generating function when it is continued analytically along a loop. All the functions here can be continued along every path in $\C$ that avoids a finite set of points, which we take to include $0$. Continuing $f$ along closed paths gives its \emph{branches}; let $X_f$ be the vector space they span near a base point. If a linear differential equation with polynomial coefficients holds for $f$, it holds for every branch, so its order is at least $\dim X_f$. For a point $c$, let $T_c$ be the linear map of $X_f$ given by continuation along a path to a point near $c$, once around $c$, and back. A different path replaces $T_c$ by a conjugate, so the rank of $T_c-1$ depends only on $c$. The rank is $0$ if no branch has a singularity at $c$.
 
 \begin{lemma}\label{lem:order}
 Let $f(y)=\sum_ns(n)y^n$, and suppose that $\sum_{i=0}^rp_i(n)\,s(n+i)=0$ for all sufficiently large $n$, with polynomials $p_i$ that are not all zero. If $X_f$ has finite dimension, then
@@ -654,7 +654,7 @@ r\ \ge\ \sum_{c\ne0}\operatorname{rank}(T_c-1).
 \begin{proof}
 Let $\vartheta=y\,d/dy$, so that $\vartheta y^n=ny^n$. Multiplying the recurrence by $y^{n+r}$ and summing over $n$ shows that $\sum_iy^{r-i}p_i(\vartheta-i)f$ is a polynomial in $y$. Applying $\prod_{e\le N}(\vartheta-e)$, with $N$ its degree, gives an equation $L'f=0$. Let $d$ be the order of $L'$. The coefficient $\ell(y)$ of $\vartheta^d$ is a nonzero polynomial of degree at most $r$, since the operators $y^{r-i}p_i(\vartheta-i)$ of the highest order contribute different powers of $y$.
 
-For $c\ne0$ let $m_c\ge0$ be the order to which $\ell$ vanishes at $c$. By Malgrange's index theorem~\cite{malgrange}, $L'$ has at least $d-m_c$ linearly independent solutions that are holomorphic at $c$. Continuation around $c$ fixes these, so on the $d$-dimensional space of all solutions near $c$ the map $T_c-1$ has rank at most $m_c$. This space contains the continuations of all elements of $X_f$, so the rank on $X_f$ is at most $m_c$ too. Summing over $c$ gives at most $\deg\ell\le r$.
+For $c\ne0$ let $m_c\ge0$ be the order to which $\ell$ vanishes at $c$. By Malgrange's index theorem~\cite{malgrange}, $L'$ has at least $d-m_c$ linearly independent solutions that are holomorphic at $c$. Continuation around $c$ fixes these solutions, so on the $d$-dimensional space of all solutions near $c$ the map $T_c-1$ has rank at most $m_c$. This space contains the continuations of all elements of $X_f$, so the rank on $X_f$ is at most $m_c$ too. Summing over $c$ gives at most $\deg\ell\le r$.
 \end{proof}
 
 \paragraph{The branches of $G$.} Let $C_y$ be the curve $v^2=F(P,y)$, for $y$ in the set $U$ of all $y\ne0$ for which $F$ has ten different roots. The leading coefficient of $F$ in $P$ is constant, so these roots are the branch points of $C_y$ over the $P$-line. A loop in $U$ moves the roots around each other and returns them to their places, and so acts on the homology $H=H_1(C_y,\C)$, which has dimension $8$. We write $\langle\cdot,\cdot\rangle$ for the intersection form.
@@ -671,9 +671,9 @@ The discriminant of $F$ with respect to $P$ is a constant times
 y^3(y-1)^2(4y-1)^{14}(9y-1)^{12}(64y-7)(16y^2-12y+1).
 \]
 
-(a) These are simple zeros. So exactly two roots collide, their difference is $\sqrt{y-c}$ times a function that is holomorphic and nonzero at $c$, and going around $c$ exchanges them by a half turn. This half turn lifts to the Dehn twist along the closed curve $\delta$ that lies over the segment between the two roots, and a Dehn twist acts on homology by the formula stated~\cite[Chapters 6 and 9]{farb}. A curve over a path from one of the two roots to a third meets $\delta$ exactly once, so $\delta\ne0$.
+(a) The points $\frac7{64}$ and $\frac{3\pm\sqrt5}8$ are simple zeros of the discriminant. So exactly two roots collide, their difference is $\sqrt{y-c}$ times a function that is holomorphic and nonzero at $c$, and going around $c$ exchanges them by a half turn. This half turn lifts to the Dehn twist along the closed curve $\delta$ that lies over the segment between the two roots, and a Dehn twist acts on homology by the formula stated~\cite[Chapters 6 and 9]{farb}. A curve over a path from one of the two roots to a third meets $\delta$ exactly once, so $\delta\ne0$.
 
-(b) Here the colliding roots are as follows: two roots at $P=-1$ for $c=1$; four at $P=\frac13$ for $c=\frac19$; four at $P=2$ and two at $P=0$ for $c=\frac14$. In each case the lowest-order part of $F$ at the point $(P,c)$ splits into different linear factors, so the roots that meet there are holomorphic functions of $y$ with different derivatives at $c$. Going around $c$ therefore turns each group of colliding roots once around, as a rigid body, and does nothing else. In other words, it is the Dehn twist along the boundary of a disc $\Delta$ that contains the group. Because $\Delta$ contains an even number of branch points, two closed curves in $C_y$ lie over its boundary, and the twist lifts to the product of the Dehn twists along them. These two curves together bound the part of $C_y$ over $\Delta$, so up to orientation they have the same class $\delta$. Hence the group contributes $\pm2\langle x,\delta\rangle\,\delta$ to $T_c(x)-x$.
+(b) Here the colliding roots are as follows: two roots at $P=-1$ for $c=1$; four at $P=\frac13$ for $c=\frac19$; four at $P=2$ and two at $P=0$ for $c=\frac14$. In each case the lowest-order part of $F$ at the point $(P,c)$ splits into different linear factors, so the roots that meet there are holomorphic functions of $y$ with different derivatives at $c$. Going around $c$ therefore turns each group of colliding roots once around, as a rigid body, and does nothing else. In other words, the effect on each group is the Dehn twist along the boundary of a disc $\Delta$ that contains the group. Because $\Delta$ contains an even number of branch points, two closed curves in $C_y$ lie over its boundary, and the twist lifts to the product of the Dehn twists along them. These two curves together bound the part of $C_y$ over $\Delta$, so up to orientation they have the same class $\delta$. Hence the group contributes $\pm2\langle x,\delta\rangle\,\delta$ to $T_c(x)-x$.
 
 A path from a root in $\Delta$ to a root outside all the discs, which crosses the boundary of $\Delta$ once and avoids the other discs, lies under a closed curve that meets the curve $\delta$ of $\Delta$ exactly once and does not meet those of the other discs. There are always roots outside the discs. So the classes $\delta$ belonging to different discs are linearly independent, and the rank of $T_c-1$ is the number of discs.
 \end{proof}
@@ -684,7 +684,7 @@ No subspace of $H$ other than $0$ and $H$ is mapped to itself by all loops in $U
 \begin{proof}
 Let $H_\Q=H_1(C_y,\Q)$. By Deligne~\cite[Section 4.2]{deligne}, $H_\Q$, and hence $H$, is a direct sum of irreducible representations of the fundamental group of $U$. Let $T$ be the map $T_c$ at $c=\frac7{64}$. Since $T-1$ has rank $1$, it is nonzero on exactly one irreducible summand $S$ of $H$, and no other summand is isomorphic to $S$. Since $T$ is defined over $\Q$, every automorphism of $\C$ maps $S$ to a summand with the same property, that is, to $S$ itself. So $S$ comes from a subspace $S_\Q$ of $H_\Q$.
 
-Let $e$ be the projection of $H$ onto $S$ along the other summands. It lies in the center of the algebra $E$ of all linear maps of $H$ that commute with the loops. By the theorem of the fixed part~\cite[Section 4.1]{deligne}, the Hodge structure of the curves $C_y$ induces one on $E$, which is given by an action of the circle group on $E$ by automorphisms of the algebra. The center of $E$ is a product of finitely many copies of $\C$, so it has only finitely many automorphisms, and the circle, being connected, acts on it trivially. Hence $e$ respects the Hodge structure of every $C_y$. By the equivalence between families of abelian varieties and such families of Hodge structures~\cite[4.4.3]{deligne}, a multiple of $e$ is an endomorphism of the Jacobian of $v^2=F(P,y)$ over $\C(y)$. By Theorem~\ref{thm:simple} this Jacobian is simple over an algebraic closure of $\C(y)$, so its endomorphism algebra is a division algebra, whose only idempotents are $0$ and $1$. So $e$ is $0$ or $1$. Since $S\ne0$, $S=H$.
+Let $e$ be the projection of $H$ onto $S$ along the other summands. The projection $e$ lies in the center of the algebra $E$ of all linear maps of $H$ that commute with the loops. By the theorem of the fixed part~\cite[Section 4.1]{deligne}, the Hodge structure of the curves $C_y$ induces one on $E$, which is given by an action of the circle group on $E$ by automorphisms of the algebra. The center of $E$ is a product of finitely many copies of $\C$, so it has only finitely many automorphisms, and the circle, being connected, acts on it trivially. Hence $e$ respects the Hodge structure of every $C_y$. By the equivalence between families of abelian varieties and such families of Hodge structures~\cite[4.4.3]{deligne}, a multiple of $e$ is an endomorphism of the Jacobian of $v^2=F(P,y)$ over $\C(y)$. By Theorem~\ref{thm:simple} this Jacobian is simple over an algebraic closure of $\C(y)$, so its endomorphism algebra is a division algebra, whose only idempotents are $0$ and $1$. So $e$ is $0$ or $1$. Since $S\ne0$, $S=H$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:minimal}]
@@ -694,11 +694,11 @@ Let $e$ be the projection of $H$ onto $S$ along the other summands. It lies in t
 \]
 and Lemma~\ref{lem:order} shows that every recurrence for $T(n)$ has order at least $7$. Theorem~\ref{thm:Trec} provides one of order $7$.
 
-\emph{The other two functions.} Let $E(z)={}_2F_1(\frac12,\frac12;1;z)$. Then $\sum_nB(n)^2y^n=E(16y)$ and, by the proof of Theorem~\ref{thm:elliptic}, $w(y)=E(z)$ with $z=16y(1-3y)$. The branches of $E$ span a space with basis $E(z)$, $E(1-z)$. Continuation around $z=0$ fixes $E(z)$ and adds a nonzero multiple of it to $E(1-z)$; around $z=1$ the roles are exchanged. So each of the two maps $T-1$ has rank $1$, and no line is mapped to itself by both. As $y$ goes from $0$ to $\frac1{12}$, $z$ increases from $0$ to $1$, and $dz/dy\ne0$ at both ends. So $X_w$ also has dimension $2$ and is irreducible, and the same holds for $E(16y)$. For $E(16y)$ the only $c\ne0$ with $T_c\ne1$ is $\frac1{16}$. For $w$ they are $\frac1{12}$ and $\frac14$, where $z=1$, and $\frac13$, where $z=0$; there too $dz/dy\ne0$, so each rank is $1$. By Lemma~\ref{lem:order} the orders for $B(n)^2$ and $W(n)$ are at least $1$ and $3$, and recurrences of these orders are known.
+\emph{The other two functions.} Let $E(z)={}_2F_1(\frac12,\frac12;1;z)$. Then $\sum_nB(n)^2y^n=E(16y)$ and, by the proof of Theorem~\ref{thm:elliptic}, $w(y)=E(z)$ with $z=16y(1-3y)$. The branches of $E$ span a space with basis $E(z)$, $E(1-z)$. Continuation around $z=0$ fixes $E(z)$ and adds a nonzero multiple of it to $E(1-z)$; around $z=1$ the roles are exchanged. So each of the two maps $T-1$ has rank $1$, and no line is mapped to itself by both. As $y$ goes from $0$ to $\frac1{12}$, $z$ increases from $0$ to $1$, and $dz/dy\ne0$ at both ends. So $X_w$ also has dimension $2$ and is irreducible, and the same holds for $E(16y)$. For $E(16y)$ the only $c\ne0$ with $T_c\ne1$ is $\frac1{16}$. For $w$ the points $c\ne0$ with $T_c\ne1$ are $\frac1{12}$ and $\frac14$, where $z=1$, and $\frac13$, where $z=0$; there too $dz/dy\ne0$, so each rank is $1$. By Lemma~\ref{lem:order} the orders for $B(n)^2$ and $W(n)$ are at least $1$ and $3$, and recurrences of these orders are known.
 
-\emph{The function for $a(n)$.} Let $A(y)=\sum_na(n)y^n$. By Theorem~\ref{thm:formula}, $12A(y)=E(16y)+2w(y)+3G(y)$. The three functions generate irreducible spaces of dimensions $2$, $2$ and $8$. The first two are not isomorphic, since going around $\frac1{16}$ acts trivially only on the second. So the sum of the three spaces is direct, and the branches of a sum of nonzero elements, one from each, span all of it. Therefore $\dim X_A=2+2+8=12$, and the ranks of $T_c-1$ on $X_A$ add up to at least $1+3+7=11$. This proves the lower bounds.
+\emph{The function for $a(n)$.} Let $A(y)=\sum_na(n)y^n$. By Theorem~\ref{thm:formula}, $12A(y)=E(16y)+2w(y)+3G(y)$. The three functions generate irreducible spaces of dimensions $2$, $2$ and $8$. The first two are not isomorphic, since going around $\frac1{16}$ acts trivially only on the second. So the sum of the three spaces is direct, and the branches of a sum of nonzero elements, one from each space, span the whole direct sum. Therefore $\dim X_A=2+2+8=12$, and the ranks of $T_c-1$ on $X_A$ add up to at least $1+3+7=11$. So a differential equation for $A$ has order at least $12$, and by Lemma~\ref{lem:order} a recurrence for $a(n)$ has order at least $11$.
 
-They are attained. By their recurrences, all shifts of the sequences $B(n)^2$, $W(n)$ and $T(n)$ are, for large $n$, combinations of the $11$ sequences
+The lower bounds for $a(n)$ are attained. By their recurrences, all shifts of the sequences $B(n)^2$, $W(n)$ and $T(n)$ are, for large $n$, combinations of the $11$ sequences
 \[
 B(n)^2,\quad W(n),\dots,W(n+2),\quad T(n),\dots,T(n+6)
 \]
@@ -711,7 +711,7 @@ A search modulo a prime suggests that the recurrence of order $11$ for $a(n)$ ha
 
 Can $T(n)$ or $a(n)$ be written as a sum of a fixed number of simple terms, however large $n$ is? This section makes the question precise and proves that the answer is no.
 
-A \emph{hypergeometric term} is a sequence $h(n)$, nonzero for large $n$, for which $h(n+1)/h(n)$ is a rational function of $n$, with complex coefficients. Examples are $\binom{2n}n$ and $5^n/(n+1)$. Following Petkov\v{s}ek, Wilf and Zeilberger~\cite{aeqb}, a sequence has a \emph{closed form} if, for large $n$, it is the sum of a fixed number of hypergeometric terms. Theorem~\ref{thm:minimal} shows at once that $T(n)$ is not a sum of $6$ or fewer of them, since such a sum satisfies a recurrence of order at most $6$. In fact no number of terms suffices.
+A \emph{hypergeometric term} is a sequence $h(n)$, nonzero for large $n$, for which $h(n+1)/h(n)$ is a rational function of $n$, with complex coefficients. Examples are $\binom{2n}n$ and $5^n/(n+1)$. Following Petkov\v{s}ek, Wilf and Zeilberger~\cite{aeqb}, a sequence has a \emph{closed form} if, for large $n$, it is the sum of a fixed number of hypergeometric terms. Theorem~\ref{thm:minimal} shows at once that $T(n)$ is not a sum of $6$ or fewer hypergeometric terms, since such a sum satisfies a recurrence of order at most $6$. In fact no number of terms suffices.
 
 \begin{corollary}\label{cor:closed}
 Neither $T(n)$ nor $a(n)$ has a closed form.
@@ -729,15 +729,15 @@ with a constant $c\ne0$. Hence $h_i(n+1)/h_i(n)=Z_iA_i(n)/B_i(n)$ for monic poly
 \]
 for a polynomial $q_i$. The coefficient of $\vartheta^d$ on the left is $1-Z_iy$. So $g_i$ can be continued along every path that avoids $0$ and $1/Z_i$, and its branches span a space $X_i$ of finite dimension. A loop around any other point can be contracted without crossing $0$ or $1/Z_i$, so it acts on $X_i$ as the identity.
 
-Now $G=q+g_1+\dots+g_m$ with a polynomial $q$. Continue along paths that also avoid the points $1/Z_i$; the loops of $U$ can all be moved off these finitely many points, so this changes nothing in Lemmas~\ref{lem:local} and~\ref{lem:irreducible}. Let $X_0$ be the line spanned by $q$; every loop acts on it as the identity. The branches of the tuple $(q,g_1,\dots,g_m)$ span a subspace $W$ of $X_0\oplus X_1\oplus\dots\oplus X_m$, and adding the entries maps $W$ onto $X_G$, compatibly with continuation. Let $\tau$ and $\tau'$ be loops around $c=\frac7{64}$ and $c'=\frac{3-\sqrt5}8$, along any paths. On each $X_i$ at least one of them is the identity, because $1/Z_i$ is at most one of the two points, and on $X_0$ both are. So $(\tau-1)(\tau'-1)=0$ on $X_0\oplus\dots\oplus X_m$, hence on $W$, hence on $X_G$.
+Now $G=q+g_1+\dots+g_m$ with a polynomial $q$. Continue along paths that also avoid the points $1/Z_i$; the loops of $U$ can all be moved off these finitely many points, so this changes nothing in Lemmas~\ref{lem:local} and~\ref{lem:irreducible}. Let $X_0$ be the line spanned by $q$; every loop acts on it as the identity. The branches of the tuple $(q,g_1,\dots,g_m)$ span a subspace $W$ of $X_0\oplus X_1\oplus\dots\oplus X_m$, and adding the entries maps $W$ onto $X_G$, compatibly with continuation. Let $\tau$ and $\tau'$ be loops around $c=\frac7{64}$ and $c'=\frac{3-\sqrt5}8$, along any paths. On each $X_i$ at least one of $\tau$ and $\tau'$ is the identity, because $1/Z_i$ is at most one of the two points $c$ and $c'$, and on $X_0$ both loops are the identity. So $(\tau-1)(\tau'-1)=0$ on $X_0\oplus\dots\oplus X_m$, hence on $W$, hence on $X_G$.
 
 By the proof of Theorem~\ref{thm:minimal}, loops act on $X_G$ as on $H$. By Lemma~\ref{lem:local}(a), $\tau(x)=x\pm\langle x,\delta\rangle\,\delta$ and $\tau'(x)=x\pm\langle x,\delta'\rangle\,\delta'$ with $\delta,\delta'\ne0$, so
 \[
 (\tau-1)(\tau'-1)\,x=\pm\langle x,\delta'\rangle\,\langle\delta',\delta\rangle\,\delta .
 \]
-Since the intersection form is nondegenerate, some $x$ has $\langle x,\delta'\rangle\ne0$, so $\langle\delta',\delta\rangle=0$. Changing the path to $c'$ replaces $\delta'$ by its images $\rho\delta'$ under arbitrary loops $\rho$. So $\delta$ is orthogonal to all of these. By Lemma~\ref{lem:irreducible} they span $H$, so $\delta=0$, a contradiction.
+Since the intersection form is nondegenerate, some $x$ has $\langle x,\delta'\rangle\ne0$, so $\langle\delta',\delta\rangle=0$. Changing the path to $c'$ replaces $\delta'$ by its images $\rho\delta'$ under arbitrary loops $\rho$. So $\delta$ is orthogonal to all the images $\rho\delta'$. By Lemma~\ref{lem:irreducible} these images span $H$, so $\delta=0$, a contradiction.
 
-Now suppose that $a(n)=h_1(n)+\dots+h_m(n)$ for large $n$, again with terms $h_i$ that are pairwise not similar. We first show that again $k=0$ for each of them. The recurrence for $T(n)$ does not help here, because the $h_i$ need not satisfy it, so we use one for $a(n)$. Collect the $11$ values
+Now suppose that $a(n)=h_1(n)+\dots+h_m(n)$ for large $n$, again with terms $h_i$ that are pairwise not similar. We first show that again $k=0$ for each $h_i$. The recurrence for $T(n)$ does not help here, because the $h_i$ need not satisfy it, so we use one for $a(n)$. Collect the $11$ values
 \[
 B(n)^2,\quad W(n),\dots,W(n+2),\quad T(n),\dots,T(n+6)
 \]
@@ -752,7 +752,7 @@ As before, each $h_i$ satisfies $R$, so it comes from such a $V\ne0$. In each of
 The rest is as for $T(n)$. The generating function $A(y)$ of $a(n)$ is a polynomial plus functions $g_i$ as above, so $(\tau-1)(\tau'-1)=0$ on $X_A$. By the proof of Theorem~\ref{thm:minimal}, $X_A$ is the direct sum of three spaces, each mapped to itself by all loops, and one of them is $X_G$. So $(\tau-1)(\tau'-1)=0$ on $X_G$ as well, which gives the same contradiction.
 \end{proof}
 
-The program \texttt{minimal\_orders.py} checks the facts about colliding roots exactly. It also follows the ten roots around each point $c$ numerically and computes the action on $H$. This confirms the ranks in Lemma~\ref{lem:local}, confirms Lemma~\ref{lem:irreducible} in a way that does not use Theorem~\ref{thm:simple}, and confirms directly that $(\tau-1)(\tau'-1)\ne0$ in the proof of Corollary~\ref{cor:closed}.
+The program \texttt{minimal\_orders.py} checks the facts about colliding roots exactly. It also follows the ten roots around each point $c$ numerically and computes the action on $H$. The numerical computation confirms the ranks in Lemma~\ref{lem:local}, confirms Lemma~\ref{lem:irreducible} in a way that does not use Theorem~\ref{thm:simple}, and confirms directly that $(\tau-1)(\tau'-1)\ne0$ in the proof of Corollary~\ref{cor:closed}.
 
 \section{Open problem: a simpler sum for \texorpdfstring{$T(n)$}{T(n)}}
 
