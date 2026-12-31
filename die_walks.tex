@@ -48,7 +48,7 @@ in which each term on the right asks a finer question about the die: is it back 
 
 \section{Introduction}
 
-A die sits on one square of the infinite square grid. A step rolls it over one of its four bottom edges onto the next square: north, south, east or west. All $4^{2n}$ sequences of $2n$ rolls are allowed, including immediate reversals and revisits of squares. We say that the die has \emph{returned} if it is back on its starting square, facing any way, and that it is \emph{restored} if it is back on its starting square and faces exactly as it began. We want the number $a(n)$ of sequences of $2n$ rolls that restore the die. The sequence $a(n)$ begins
+A die sits on one square of the infinite square grid. A step rolls it over one of its four bottom edges onto the next square: north, south, east or west. All $4^{2n}$ sequences of $2n$ rolls are allowed, including immediate reversals and revisits of squares. We call such a sequence a \emph{walk}. We say that the die has \emph{returned}, and that the walk is \emph{closed}, if the die is back on its starting square, facing any way. We say that the die is \emph{restored} if it is back on its starting square and faces exactly as it began. We want the number $a(n)$ of sequences of $2n$ rolls that restore the die. The sequence $a(n)$ begins
 \[
 1,\ 4,\ 28,\ 232,\ 2108,\ 20464,\ 210432,\ 2286960,\ 26242524,\ \dots
 \]
@@ -111,7 +111,7 @@ How a returned die is turned can be asked in stages, each finer than the last. I
 \begin{equation}\label{eq:main}
 12\,a(n)=B(n)^2+2\,W(n)+3\,T(n),\qquad B(n)=\binom{2n}n .
 \end{equation}
-This paper is about what the three terms are. The three terms behave very differently. In the table, the order is that of the shortest recurrence:
+This paper is about what the three terms are. The three terms behave very differently. In the table, the order is that of the shortest linear recurrence with polynomial coefficients, and factors such as $1/n$ are left out of the growth:
 \begin{center}
 \begin{tabular}{@{}llccc@{}}
 \toprule
@@ -133,7 +133,7 @@ This section describes what others have proven about $a(n)$, and lists what is n
 
 As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and uses equation~\eqref{eq:main} to find the size of the error in Proposition~\ref{prop:asym}. By the dates given here, priority for the proof of the conjecture, for equation~\eqref{eq:main} and for the size of the error belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found the results that these works share with ours independently: in each case, we learned of the other work only after completing our own proof.
 
-To our knowledge, the following are new: the single sum, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; and the absence of a closed form.
+To our knowledge, the following are new: the single sum, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; and the absence of a closed form, as defined in Section~\ref{sec:closed}.
 
 That some recurrence must exist follows from a theorem of Bishop~\cite{bishop}: the rolls generate a subgroup of the virtually abelian group $\Z^2\times S_4$, $a(n)$ counts the words of length $2n$ that represent the identity, and the generating function of such a count is always D-finite. The theorem does not provide a recurrence. The die is also a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; Baldi, Bougerol and Cr\'epel~\cite{baldi} did so for random walks on compact extensions of $\R^d$. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by its vertices~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics~\cite{buchin,gardner}. Closest to our question is a discussion on Mathematics Stack Exchange~\cite{mse} of closed tours of the chessboard that restore the cube, with each square visited once.
 
@@ -256,7 +256,7 @@ M_\rho^2=\bigl(4\cos^2\theta+4\cos^2\varphi-4\cos\theta\cos\varphi\bigr)I=\Phi\,
 so $\tr(M_\rho^{2n})=2\Phi^n$.
 \end{proof}
 
-We also checked Theorem~\ref{thm:formula} with a program that counts the walks directly, roll by roll, without using any of the theory above. The counts agree exactly for $0\le n\le101$.
+We also checked Theorem~\ref{thm:formula} with a program that directly counts, roll by roll, the walks that restore the die, without using any of the theory above. The counts agree exactly for $0\le n\le101$.
 
 \section{Are the axes lined up? The sequence \texorpdfstring{$W(n)$}{W(n)}}\label{sec:W}
 
@@ -520,7 +520,7 @@ times a constant and a polynomial of degree $22$. The smallest root of $16y^2-12
 This section proves a recurrence that computes each value of $T(n)$ from the seven before it. The proof uses the differential equation of Section~\ref{sec:ode}.
 
 \begin{theorem}\label{thm:Trec}
-For all $n\ge0$, $T(n)$ satisfies a linear recurrence of order $7$ with polynomial coefficients of degree $30$ and at most $38$ digits (file \texttt{recurrence\_T7.txt}).
+For all $n\ge0$, $T(n)$ satisfies a linear recurrence of order $7$, whose coefficients are polynomials in $n$ of degree $30$ with integer coefficients of at most $38$ digits (file \texttt{recurrence\_T7.txt}).
 \end{theorem}
 
 The proof, and that of Theorem~\ref{thm:arec} below, uses one simple principle. Let $S$ and $Q$ be recurrences of orders $r\le q$, with polynomial coefficients $S_i(n)$ and $Q_i(n)$. We say that $S$ \emph{implies} $Q$ if, over the field $\mathbb Q(n)$, the values $s(n+r),\dots,s(n+q)$ computed from arbitrary $s(n),\dots,s(n+r-1)$ by $S$ always satisfy $\sum_iQ_i(n)s(n+i)=0$. After multiplication by $\prod_{j=0}^{q-r}S_r(n+j)$, the condition says that $r$ polynomials in $n$, of degree at most $\deg Q+(q-r+1)\deg S$, are zero. Whether these polynomials are zero can be checked exactly by evaluating them at one more integer than the bound on their degree.
@@ -533,7 +533,7 @@ We show by induction that $R_7$ holds at every $n\ge0$. Suppose $R_7$ holds at $
 
 \section{Is the die restored? The sequence \texorpdfstring{$a(n)$}{a(n)}}\label{sec:together}
 
-This section uses equation~\eqref{eq:main} to find how fast $a(n)$ grows, a recurrence that it satisfies, and how short such a recurrence can be. It also shows that two simpler descriptions of $a(n)$ do not exist: a polynomial equation for its generating function, and a closed form. Some of the results are about $T(n)$, because the results about $a(n)$ depend on them.
+This section uses equation~\eqref{eq:main} to find how fast $a(n)$ grows, a recurrence that it satisfies, and how short such a recurrence can be. It also shows that two simpler descriptions of $a(n)$ do not exist: a polynomial equation for its generating function, and a closed form, as defined in Section~\ref{sec:closed}. Some of the results are about $T(n)$, because the results about $a(n)$ depend on them.
 
 \subsection{About one return in twelve restores the die}\label{sec:twelfth}
 
@@ -617,7 +617,7 @@ The recurrences were first found numerically, by fitting them to computed terms 
 
 The generating functions of $B(n)^2$ and $W(n)$ are complete elliptic integrals, which belong to curves of genus $1$. One might hope that the curve of genus $4$ is built from such simpler curves, so that $T(n)$ reduces to elliptic integrals after all. This section proves that the curve of genus $4$ is not built from simpler curves.
 
-The tool for the proof is the Jacobian, an object of dimension $4$ attached to the curve. If the curve covered a simpler curve of genus at least $1$, its Jacobian would split into smaller pieces. Theorem~\ref{thm:simple} says that the Jacobian does not split.
+The proof uses the Jacobian of the curve. If the curve covered a simpler curve of genus at least $1$, the Jacobian would split into smaller pieces. Theorem~\ref{thm:simple} says that the Jacobian does not split.
 
 \begin{theorem}\label{thm:simple}
 The Jacobian of the genus-$4$ curve $v^2=F(P,y)$ is geometrically simple: over an algebraic closure of $\mathbb Q(y)$, and hence over an algebraic closure of $\C(y)$, it is not isogenous to a product of abelian varieties of smaller dimension.
@@ -711,7 +711,7 @@ A search modulo a prime suggests that the recurrence of order $11$ for $a(n)$ ha
 
 Can $T(n)$ or $a(n)$ be written as a sum of a fixed number of simple terms, however large $n$ is? This section makes the question precise and proves that the answer is no.
 
-A \emph{hypergeometric term} is a sequence $h(n)$, nonzero for large $n$, for which $h(n+1)/h(n)$ is a rational function of $n$, with complex coefficients. Examples are $\binom{2n}n$ and $5^n/(n+1)$. Following Petkov\v{s}ek, Wilf and Zeilberger~\cite{aeqb}, a sequence has a \emph{closed form} if, for large $n$, it is the sum of a fixed number of hypergeometric terms. Theorem~\ref{thm:minimal} shows at once that $T(n)$ is not a sum of $6$ or fewer hypergeometric terms, since such a sum satisfies a recurrence of order at most $6$. In fact no number of terms suffices.
+A \emph{hypergeometric term} is a sequence $s(n)$, nonzero for large $n$, for which $s(n+1)/s(n)$ is a rational function of $n$, with complex coefficients. Examples are $\binom{2n}n$ and $5^n/(n+1)$. Following Petkov\v{s}ek, Wilf and Zeilberger~\cite{aeqb}, a sequence has a \emph{closed form} if, for large $n$, it is the sum of a fixed number of hypergeometric terms. Theorem~\ref{thm:minimal} shows at once that $T(n)$ is not a sum of $6$ or fewer hypergeometric terms, since such a sum satisfies a recurrence of order at most $6$. In fact no number of terms suffices.
 
 \begin{corollary}\label{cor:closed}
 Neither $T(n)$ nor $a(n)$ has a closed form.
@@ -729,7 +729,7 @@ with a constant $c\ne0$. Hence $h_i(n+1)/h_i(n)=Z_iA_i(n)/B_i(n)$ for monic poly
 \]
 for a polynomial $q_i$. The coefficient of $\vartheta^d$ on the left is $1-Z_iy$. So $g_i$ can be continued along every path that avoids $0$ and $1/Z_i$, and its branches span a space $X_i$ of finite dimension. A loop around any other point can be contracted without crossing $0$ or $1/Z_i$, so it acts on $X_i$ as the identity.
 
-Now $G=q+g_1+\dots+g_m$ with a polynomial $q$. Continue along paths that also avoid the points $1/Z_i$; the loops of $U$ can all be moved off these finitely many points, so this changes nothing in Lemmas~\ref{lem:local} and~\ref{lem:irreducible}. Let $X_0$ be the line spanned by $q$; every loop acts on it as the identity. The branches of the tuple $(q,g_1,\dots,g_m)$ span a subspace $W$ of $X_0\oplus X_1\oplus\dots\oplus X_m$, and adding the entries maps $W$ onto $X_G$, compatibly with continuation. Let $\tau$ and $\tau'$ be loops around $c=\frac7{64}$ and $c'=\frac{3-\sqrt5}8$, along any paths. On each $X_i$ at least one of $\tau$ and $\tau'$ is the identity, because $1/Z_i$ is at most one of the two points $c$ and $c'$, and on $X_0$ both loops are the identity. So $(\tau-1)(\tau'-1)=0$ on $X_0\oplus\dots\oplus X_m$, hence on $W$, hence on $X_G$.
+Now $G=q+g_1+\dots+g_m$ with a polynomial $q$. Continue along paths that also avoid the points $1/Z_i$; the loops of $U$ can all be moved off these finitely many points, so this changes nothing in Lemmas~\ref{lem:local} and~\ref{lem:irreducible}. Let $X_0$ be the line spanned by $q$; every loop acts on it as the identity. The branches of the tuple $(q,g_1,\dots,g_m)$ span a subspace $Y$ of $X_0\oplus X_1\oplus\dots\oplus X_m$, and adding the entries maps $Y$ onto $X_G$, compatibly with continuation. Let $\tau$ and $\tau'$ be loops around $c=\frac7{64}$ and $c'=\frac{3-\sqrt5}8$, along any paths. On each $X_i$ at least one of $\tau$ and $\tau'$ is the identity, because $1/Z_i$ is at most one of the two points $c$ and $c'$, and on $X_0$ both loops are the identity. So $(\tau-1)(\tau'-1)=0$ on $X_0\oplus\dots\oplus X_m$, hence on $Y$, hence on $X_G$.
 
 By the proof of Theorem~\ref{thm:minimal}, loops act on $X_G$ as on $H$. By Lemma~\ref{lem:local}(a), $\tau(x)=x\pm\langle x,\delta\rangle\,\delta$ and $\tau'(x)=x\pm\langle x,\delta'\rangle\,\delta'$ with $\delta,\delta'\ne0$, so
 \[
@@ -741,9 +741,9 @@ Now suppose that $a(n)=h_1(n)+\dots+h_m(n)$ for large $n$, again with terms $h_i
 \[
 B(n)^2,\quad W(n),\dots,W(n+2),\quad T(n),\dots,T(n+6)
 \]
-in a vector $V(n)$. By the three recurrences, $V(n+1)=Q(n)V(n)$ with a matrix $Q(n)$ of rational functions. By Theorem~\ref{thm:formula}, $(a(n),\dots,a(n+10))=C(n)V(n)$ with another such matrix $C(n)$. The rows of $C(n)$ are linearly independent over the rational functions, since otherwise $a(n)$ would satisfy a recurrence of order less than $11$. So $C(n)$ is invertible for large $n$, and the row that expresses $a(n+11)$ is a combination of the rows of $C(n)$. This combination is a recurrence $R$ of order $11$ for $a(n)$. For large $n$ its solutions $h$ form a space of dimension $11$, and they are exactly the sequences with
+in a vector $V(n)$. By the three recurrences, $V(n+1)=Q(n)V(n)$ with a matrix $Q(n)$ of rational functions. By Theorem~\ref{thm:formula}, $(a(n),\dots,a(n+10))=C(n)V(n)$ with another such matrix $C(n)$. The rows of $C(n)$ are linearly independent over the rational functions, since otherwise $a(n)$ would satisfy a recurrence of order less than $11$. So $C(n)$ is invertible for large $n$, and the row that expresses $a(n+11)$ is a combination of the rows of $C(n)$. This combination is a recurrence $R$ of order $11$ for $a(n)$. For large $n$ its solutions $s$ form a space of dimension $11$, and they are exactly the sequences with
 \[
-(h(n),\dots,h(n+10))=C(n)V(n),
+(s(n),\dots,s(n+10))=C(n)V(n),
 \]
 where $V$ is now any solution of $V(n+1)=Q(n)V(n)$.
 
