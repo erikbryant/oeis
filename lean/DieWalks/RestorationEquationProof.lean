@@ -1,4 +1,4 @@
-/- The proof of the main equation, following the paper.  Nothing here needs to be trusted. -/
+/- The proof of the restoration equation, following the paper.  Nothing here needs to be trusted. -/
 import DieWalks.Checks
 namespace DieWalks
 
@@ -430,8 +430,8 @@ theorem returns_eq_binom (n : Nat) : (returns n : Int) = (binom (2 * n) n : Int)
   apply sum_map_congr; intro w _
   rw [(after_pos w).1, (after_pos w).2]
 
-/-- The main equation: `12 a(n) = B(n)^2 + 2 W(n) + 3 T(n)`. -/
-theorem main_equation : MainEquation := by
+/-- The restoration equation: `12 a(n) = B(n)^2 + 2 W(n) + 3 T(n)`. -/
+theorem restoration_equation : RestorationEquation := by
   intro n
   have h1 := returns_eq n
   have h2 := W_eq n
@@ -444,5 +444,5 @@ theorem main_equation : MainEquation := by
 #guard (List.range 6).map h == [0, 0, 0, 24, 608, 11040]
 #guard (List.range 6).map t == [0, 0, 8, 144, 2184, 32000]
 
-#print axioms main_equation
+#print axioms restoration_equation
 end DieWalks

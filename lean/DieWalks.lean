@@ -1,3 +1,3 @@
 import DieWalks.Definitions
 import DieWalks.Checks
-import DieWalks.Equation
+import DieWalks.RestorationEquationProof

@@ -62,7 +62,7 @@ def OneInTwelve : Prop :=
   ∀ k : Nat, ∃ N : Nat, ∀ n : Nat, n ≥ N →
     k * (12 * (a n : Int) - returns n).natAbs ≤ returns n
 
-/-! ### The equation 12 a(n) = B(n)^2 + 2 W(n) + 3 T(n)
+/-! ### The restoration equation, 12 a(n) = B(n)^2 + 2 W(n) + 3 T(n)
 
 The paper writes `W(n)` and `T(n)` as averages over two angles θ and φ.  Put
 `ξ = e^{iθ}` and `η = e^{iφ}`.  Then the quantities averaged are polynomials in
@@ -115,8 +115,8 @@ def binom : Nat → Nat → Nat
   | 0, _ + 1 => 0
   | n + 1, k + 1 => binom n k + binom n (k + 1)
 
-/-- The main equation of the paper.  Proved in `Equation.lean`. -/
-def MainEquation : Prop :=
+/-- The restoration equation of the paper.  Proved in `RestorationEquationProof.lean`. -/
+def RestorationEquation : Prop :=
   ∀ n : Nat, 12 * (a n : Int) = (binom (2 * n) n : Int) ^ 2 + 2 * W n + 3 * T n
 
 end DieWalks
