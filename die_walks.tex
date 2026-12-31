@@ -623,6 +623,8 @@ For all $n\ge0$, $a(n)$ satisfies a linear recurrence of order $14$ with polynom
 By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each satisfy the order-14 recurrence. The three sequences satisfy, respectively, $(n+1)^2B(n+1)^2=4(2n+1)^2B(n)^2$, the recurrence of Theorem~\ref{thm:Wrec}, and $R_7$. None of the leading coefficients vanishes at an integer $n\ge0$, and step~3 of \texttt{prove\_recurrences.sage} verifies exactly that each of the three recurrences implies the order-14 recurrence. The degree bounds are $55$, $63$ and $267$.
 \end{proof}
 
+Theorem~\ref{thm:arec} is also proved in Lean, by the same argument. The Lean proof checks each implication as an identity between polynomials instead of by evaluation.
+
 The recurrences were first found numerically, by fitting them to computed terms modulo many primes and reconstructing integer coefficients; the proofs do not depend on how they were found.
 
 \subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)} is not built from simpler curves}

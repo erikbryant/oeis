@@ -11,3 +11,6 @@ import DieWalks.TRelations
 import DieWalks.TRecurrenceCertificate
 import DieWalks.TRecurrenceCheck
 import DieWalks.TRecurrenceProof
+import DieWalks.Computed
+import DieWalks.ARecurrenceCoefficients
+import DieWalks.ARecurrenceProof

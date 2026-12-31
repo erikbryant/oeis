@@ -1,5 +1,12 @@
 name = "die-walks-lean"
 defaultTargets = ["DieWalks"]
 
+# Rebuild when the coefficients change; Lean reads them from this file.
+[[input_file]]
+name = "recurrence_a"
+path = "../recurrence_a.txt"
+text = true
+
 [[lean_lib]]
 name = "DieWalks"
+needs = ["recurrence_a"]

@@ -4,6 +4,7 @@ a(n).  Everything in this file must be read and believed by a person; Lean
 cannot check that it says what we mean.
 -/
 import DieWalks.RecurrenceCoefficients
+import DieWalks.ARecurrenceCoefficients
 namespace DieWalks
 
 /-- The four ways to roll the die over a bottom edge. -/
@@ -169,5 +170,11 @@ Proved in `TRecurrenceProof.lean`. -/
 def TRecurrence : Prop :=
   (∀ n : Nat, ((List.range 8).map fun i => evalPoly (recurrenceT.getD i []) n * T (n + i)).sum = 0) ∧
   ∀ n : Nat, evalPoly (recurrenceT.getD 7 []) n ≠ 0
+
+/-- The recurrence of order 14 for `a(n)`: `q_0(n) a(n) + ... + q_14(n) a(n+14) = 0`.  The leading
+coefficient `q_14(n)` is never 0.  Proved in `ARecurrenceProof.lean`. -/
+def ARecurrence : Prop :=
+  (∀ n : Nat, ((List.range 15).map fun i => evalPoly (recurrenceA.getD i []) n * (a (n + i) : Int)).sum = 0) ∧
+  ∀ n : Nat, evalPoly (recurrenceA.getD 14 []) n ≠ 0
 
 end DieWalks
