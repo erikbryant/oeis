@@ -125,7 +125,7 @@ $T(n)$ & Is the die the right way round? & $(6+2\sqrt5)^n$ & $7$ & $4$\\
 \end{center}
 Each question is harder to answer than the one before, and matters less to the size of $a(n)$. The last, which hardly affects the count, is by far the hardest.
 
-Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} returns to $a(n)$: it shows how quickly the proportion of returns that restore the die approaches $1/12$, gives a recurrence for $a(n)$, shows that the curve behind $T(n)$ is not built from simpler curves, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Appendix~\ref{app} collects congruences and further terms of the asymptotic expansion, which are not used in the main text.
+Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} returns to $a(n)$: it shows how quickly the proportion of returns that restore the die approaches $1/12$, shows that the generating function of $a(n)$ is not algebraic, gives a recurrence for $a(n)$, shows that the curve behind $T(n)$ is not built from simpler curves, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Appendix~\ref{app} collects congruences and further terms of the asymptotic expansion, which are not used in the main text.
 
 \subsection{Relation to other work}
 
@@ -588,6 +588,8 @@ The proof also gives the explicit bound
 0\le a(n)-\frac{B(n)^2}{12}=\frac{2W(n)+3T(n)}{12}\le\frac{11}{12}\,12^n .
 \]
 Dividing by $B(n)^2/12$, the relative error of the estimate $a(n)\approx B(n)^2/12$ is asymptotic to $2\,(3/4)^n$. This relative error comes from $W(n)$ alone: whether the axes are lined up is forgotten more slowly than whether the die is the right way round. After $16$, $40$ and $100$ rolls the proportion of returns that restore the die is $0.1584$, $0.0842$ and $0.08333343$.
+
+The factor $1/n$ in $a(n)\sim16^n/(12\pi n)$ is what rules out an algebraic generating function, in Proposition~\ref{prop:algebraic}.
 
 \subsection{The generating function of \texorpdfstring{$a(n)$}{a(n)} is not algebraic}
 
