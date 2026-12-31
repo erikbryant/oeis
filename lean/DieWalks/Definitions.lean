@@ -134,4 +134,27 @@ def WSum : Prop :=
   ∀ n : Nat, W n = ((List.range (n + 1)).map fun m =>
     (binom (2 * m) m : Int) ^ 2 * binom m (n - m) * (-3) ^ (n - m)).sum
 
+def factorial : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * factorial n
+
+/-- The super Catalan numbers, `(2j)! (2q)! / (j! q! (j+q)!)`. -/
+def superCatalan (j q : Nat) : Rat :=
+  (factorial (2 * j) * factorial (2 * q) : Nat) / (factorial j * factorial q * factorial (j + q) : Nat)
+
+/-- All `(j, k, p, q)` with `j + k + p + q = n` and `j + k ≥ 1`. -/
+def quadruples (n : Nat) : List (Nat × Nat × Nat × Nat) :=
+  let r := List.range (n + 1)
+  (r.flatMap fun j => r.flatMap fun k => r.flatMap fun p => r.map fun q => (j, k, p, q)).filter
+    fun (j, k, p, q) => j + k + p + q = n ∧ j + k ≥ 1
+
+/-- `T(n)` as an explicit sum.  In `r + m - 1` the subtraction stops at 0, so
+`binom (r + m - 1) m` is 1 if `m = 0`, and is 0 if `r = 0 < m`, as the paper requires.
+Proved in `TSumProof.lean`. -/
+def TSum : Prop :=
+  ∀ n : Nat, n ≥ 1 → (T n : Rat) = 2 * binom (2 * n) n + 2 * n *
+    ((quadruples n).map fun (j, k, p, q) =>
+      1 / ((j + k : Nat) : Rat) * binom (j + k) j * binom (j + 2 * p - 1) (2 * p)
+        * binom (k + 2 * q - 1) (2 * q) * superCatalan j q * superCatalan k p).sum
+
 end DieWalks

@@ -424,6 +424,8 @@ The first two terms contribute $\alpha^{2n}+\beta^{2n}$, whose average is $2\bin
 
 With Theorems~\ref{thm:formula} and~\ref{thm:Wsum}, this expresses $a(n)$ itself as a finite sum of products of binomial coefficients. The sum is checked for $n\le28$ in \texttt{prove\_recurrences.sage}.
 
+The formula in Theorem~\ref{thm:sum} is also proved in Lean, by the argument above.
+
 \subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)}}\label{sec:curve}
 
 This section shows that the numbers $T(n)$ come from a single curve of genus $4$. Here is the plan in plain words. Equation~\eqref{eq:GT} writes the generating function of $T(n)$ as a double integral over the torus. The inner integral can be done by residues, which leaves a single integral along the curve $D=0$. That curve has a symmetry group of order $8$ coming from the symmetries of the walk, and the coordinate $P=x(\alpha+\beta)$ turns a quotient of the curve $D=0$ into the hyperelliptic curve $v^2=F(P,y)$ below. On this curve the generating function becomes a sum of three residues, one near each of the points $P=1$, $i$ and $-i$ (Theorem~\ref{thm:residue}). The proof carries out these steps one by one.
