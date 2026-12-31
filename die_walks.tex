@@ -258,6 +258,8 @@ so $\tr(M_\rho^{2n})=2\Phi^n$.
 
 We also checked Theorem~\ref{thm:formula} with a program that directly counts, roll by roll, the walks that restore the die, without using any of the theory above. The counts agree exactly for $0\le n\le101$.
 
+Theorem~\ref{thm:formula} is also proved in Lean. The Lean proof defines $W(n)$ and $T(n)$ as the constant terms of $\Phi^n$ and $\tr(M^{2n})$, written as polynomials in $e^{\pm i\theta}$ and $e^{\pm i\varphi}$; the constant terms equal the averages in \eqref{eq:W} and \eqref{eq:T}.
+
 \section{Are the axes lined up? The sequence \texorpdfstring{$W(n)$}{W(n)}}\label{sec:W}
 
 The sequence $W(n)=1,4,24,184,1624,\dots$ separates the third-turned returns from the others. Its generating function is an elliptic integral, from which we read off a single sum and a recurrence.
@@ -589,6 +591,8 @@ The proof also gives the explicit bound
 \]
 Dividing by $B(n)^2/12$, the relative error of the estimate $a(n)\approx B(n)^2/12$ is asymptotic to $2\,(3/4)^n$. This relative error comes from $W(n)$ alone: whether the axes are lined up is forgotten more slowly than whether the die is the right way round. After $16$, $40$ and $100$ rolls the proportion of returns that restore the die is $0.1584$, $0.0842$ and $0.08333343$.
 
+The limit $1/12$ is also proved in Lean, from the restoration equation and a bound on $T(n)$ that is simpler and weaker than the one in Proposition~\ref{prop:asym}. The estimates in Proposition~\ref{prop:asym} are not proved in Lean.
+
 The factor $1/n$ in $a(n)\sim16^n/(12\pi n)$ is what rules out an algebraic generating function, in Proposition~\ref{prop:algebraic}.
 
 \subsection{The generating function of \texorpdfstring{$a(n)$}{a(n)} is not algebraic}
@@ -771,6 +775,7 @@ The following files accompany this paper. They are available at \url{https://git
 \item \texttt{verify\_claims.py}: the symbolic steps in the proofs of Proposition~\ref{prop:asym} and Theorem~\ref{thm:Wrec}, and numerical checks (requires \texttt{sympy} and \texttt{mpmath}).
 \item \texttt{minimal\_orders.py}: the facts about colliding roots in the proof of Lemma~\ref{lem:local} and the facts about the recurrence used for Corollary~\ref{cor:closed}, with independent checks of both results (requires \texttt{sympy}, \texttt{mpmath} and \texttt{python-flint}).
 \item \texttt{generate\_terms.py}: the direct count of $a(n)$ by dynamic programming; \texttt{terms.txt} holds its output for $0\le n\le101$.
+\item \texttt{lean/}: the proofs in Lean. The file \texttt{DieWalks/Definitions.lean} contains the definitions and the statements, which a reader must compare with this paper; Lean checks the rest.
 \end{itemize}
 
 \section*{Acknowledgments}

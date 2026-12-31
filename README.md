@@ -59,6 +59,7 @@ $T(n)$ has no closed form, in the sense above, but can its triple sum be reduced
 | `recurrence_T7.txt` | Recurrence of order 7 for $T(n)$ |
 | `recurrence_a.txt` | Recurrence of order 14 for $a(n)$ |
 | `ode_T.txt` | Differential equation for the generating function of $T(n)$ |
+| `lean/` | Proofs in Lean; run `lake build` in this folder to check them |
 | `LICENSE`, `LICENSE-paper.txt` | MIT for the programs and data, CC BY 4.0 for the paper and this README |
 | `requirements.txt` | The Python packages used, at the versions tested with Python 3.13 |
 

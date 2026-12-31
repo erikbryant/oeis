@@ -57,7 +57,7 @@ def returns (n : Nat) : Nat := (walks (2 * n)).countP fun w => (after w).x = 0 �
 
 /-- The proportion `a n / returns n` tends to 1/12.  In whole numbers: however
 large `k` is, from some `n` on, `12 * a n` differs from `returns n` by at most
-the fraction `1/k` of `returns n`.  This is a statement, not yet a proof. -/
+the fraction `1/k` of `returns n`.  Proved in `OneInTwelveProof.lean`. -/
 def OneInTwelve : Prop :=
   ∀ k : Nat, ∃ N : Nat, ∀ n : Nat, n ≥ N →
     k * (12 * (a n : Int) - returns n).natAbs ≤ returns n
