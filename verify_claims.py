@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Checks of the paper's symbolic steps and numerical claims that no other
-program covers, of the rule that the main paper never relies on the appendix, and
-that the Lean copy of the recurrence for T(n) matches recurrence_T7.txt.
+program covers, and of the rule that the main paper never relies on the appendix.
 
   python3 verify_claims.py
 
@@ -54,20 +53,6 @@ def appendix_rule():
     check('structure: the main paper cites nothing in the appendix'
           + ''.join('; it cites ' + x for x in sorted(defined & used)),
           bool(defined) and not defined & used)
-
-
-def lean_copy():
-    """Lean needs its own copy of the coefficients in recurrence_T7.txt."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, 'recurrence_T7.txt')) as f:
-        paper = [[int(c) for c in line.split()] for line in f if line.strip()]
-    lean_file = os.path.join(here, 'lean', 'DieWalks', 'RecurrenceCoefficients.lean')
-    with open(lean_file, encoding='utf-8') as f:
-        found = re.search(r'def recurrenceT\b[^=]*:=\s*\[(.*?\])\s*\]', f.read(), re.S)
-    lean = [[int(c) for c in row.split(',')]
-            for row in re.findall(r'\[([^\[\]]*)\]', found.group(1))] if found else []
-    check('structure: RecurrenceCoefficients.lean matches recurrence_T7.txt',
-          len(paper) == 8 and lean == paper)
 
 
 # ------------------------------------------------------------ symbolic steps
@@ -217,7 +202,6 @@ if __name__ == '__main__':
     correction_terms()
     explicit_sums()
     appendix_rule()
-    lean_copy()
     congruences(a)
     if failures:
         sys.exit('%d checks failed' % len(failures))

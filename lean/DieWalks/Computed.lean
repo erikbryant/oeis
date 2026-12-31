@@ -1,5 +1,5 @@
 /- Tools for large tables of integers.  Nothing here needs to be trusted, except that `readTable`
-reads a text file correctly; see `ARecurrenceCoefficients.lean`. -/
+reads a text file correctly; see `RecurrenceCoefficients.lean` and `ARecurrenceCoefficients.lean`. -/
 import Lean
 namespace DieWalks
 open Lean Meta Elab Term
