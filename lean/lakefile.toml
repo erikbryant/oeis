@@ -1,0 +1,5 @@
+name = "die-walks-lean"
+defaultTargets = ["DieWalks"]
+
+[[lean_lib]]
+name = "DieWalks"
