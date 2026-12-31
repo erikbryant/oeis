@@ -374,6 +374,8 @@ u(0)=18\,W(3)-236\,W(2)+696\,W(1)-432\,W(0)=18\cdot184-236\cdot24+696\cdot4-432=
 \]
 using the starting values from Step~2. Therefore $u\equiv0$, which proves Theorem~\ref{thm:Wrec}.
 
+Theorems~\ref{thm:Wsum} and~\ref{thm:Wrec} are also proved in Lean, without the elliptic integral. The Lean proof derives the recurrence from linear relations between the coefficients of $\Phi^n$, viewed as a polynomial in $e^{\pm i\theta}$ and $e^{\pm i\varphi}$, and then shows that the sum in Theorem~\ref{thm:Wsum} satisfies the same recurrence and has the same starting values.
+
 \section{Is the die the right way round? The sequence \texorpdfstring{$T(n)$}{T(n)}}\label{sec:T}
 
 The sequence $T(n)=3\,a(n)-h(n)=3,12,84,672,5716,\dots$ compares the restored returns with the half-turned ones. It is much harder to understand than $W(n)$. We write $T(n)$ as an explicit finite sum, reduce $T(n)$ to residues on a single algebraic curve, and derive a differential equation and a recurrence.

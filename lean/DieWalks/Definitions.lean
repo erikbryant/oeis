@@ -119,4 +119,19 @@ def binom : Nat → Nat → Nat
 def RestorationEquation : Prop :=
   ∀ n : Nat, 12 * (a n : Int) = (binom (2 * n) n : Int) ^ 2 + 2 * W n + 3 * T n
 
+/-- The recurrence for `W(n)`, with its starting values.  Proved in `WRecurrenceProof.lean`. -/
+def WRecurrence : Prop :=
+  W 0 = 1 ∧ W 1 = 4 ∧ W 2 = 24 ∧ ∀ n : Nat,
+    ((n : Int) + 2) * (n + 3) ^ 2 * W (n + 3) =
+      (n + 2) * (19 * n ^ 2 + 95 * n + 118) * W (n + 2)
+        - 24 * (4 * n ^ 3 + 24 * n ^ 2 + 46 * n + 29) * W (n + 1)
+        + 144 * (n + 1) ^ 2 * (n + 3) * W n
+
+/-- `W(n)` as a single sum, over `m` from 0 to `n`.  The paper starts at `m = ⌈n/2⌉`;
+the terms before that are 0, because `binom m (n - m) = 0` when `m < n - m`.
+Proved in `WSumProof.lean`. -/
+def WSum : Prop :=
+  ∀ n : Nat, W n = ((List.range (n + 1)).map fun m =>
+    (binom (2 * m) m : Int) ^ 2 * binom m (n - m) * (-3) ^ (n - m)).sum
+
 end DieWalks
