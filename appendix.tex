@@ -5,11 +5,13 @@
 \setcounter{theorem}{0}\renewcommand{\thetheorem}{A.\arabic{theorem}}\renewcommand{\theHtheorem}{A.\arabic{theorem}}
 \setcounter{lemma}{0}\renewcommand{\thelemma}{A.\arabic{lemma}}\renewcommand{\theHlemma}{A.\arabic{lemma}}
 
-\section{Congruences and correction terms}\label{app}
+\section{Congruences and sharper estimates}\label{app}
 
 This appendix collects congruences for $a(n)$ and $W(n)$, and further terms of the asymptotic expansion. Nothing here is used in the main text.
 
-\subsection{Congruences}\label{app:start}
+\subsection{Congruences for \texorpdfstring{$a(n)$}{a(n)} and \texorpdfstring{$W(n)$}{W(n)}}\label{app:start}
+
+This section proves three patterns in remainders: one for $a(n)$ modulo $8$, one for $a(n)$ modulo powers of a prime $p\ge5$, and a stronger one of the second kind for $W(n)$.
 
 \begin{proposition}\label{prop:eight}
 $a(n)\equiv2\binom{2n}{n}\pmod8$ for all $n\ge1$. Hence $8\mid a(n)$ unless $n$ is a power of $2$, and $a(2^k)\equiv4\pmod8$.
@@ -85,13 +87,13 @@ Hence the terms with $p\mid i$ and $p\mid j$ sum, modulo $p^{2e}$, to $\sum_{i',
 
 The exponent $2r$ is sharp: for every prime $5\le p\le31$ and every $r$ with $p^r\le3000$, some $m$ gives exactly $\nu_p\bigl(W(mp^r)-W(mp^{r-1})\bigr)=2r$. For $p=3$ the proof breaks down, since $\omega^3=1$, and the congruence is false: $W(6)-W(2)=154992$ is not divisible by $9$. For $p=2$ the congruence modulo $2^{2r}$ holds in the computed range, but the proof above does not apply. By contrast, $T(n)$ and $a(n)$ satisfy the congruence of Proposition~\ref{prop:cong} only modulo $p^r$ in general; for instance $\nu_5\bigl(a(5)-a(1)\bigr)=1$. The central trinomial coefficients $c_k$, the constant terms of $(x+1+x^{-1})^k$, satisfy the analogous supercongruence, proved by Pan and Sun~\cite{pansun} with a method that also rests on writing $c_k$ in terms of $\omega$.
 
-\subsection{An open problem}
+\subsection{Open problems about the congruences for \texorpdfstring{$W(n)$}{W(n)}}
 
-Pan and Sun~\cite{pansun} evaluate $(c_{pn}-c_n)/(pn)^2$ modulo $p$. Is there a similar evaluation for $(W(pn)-W(n))/(pn)^2$? It is not a fixed linear combination of $W(n-1)$, $W(n)$ and $W(n+1)$ modulo $p$ for $5\le p\le17$. Does Theorem~\ref{thm:super} also hold for $p=2$, as it does for $2^r\le3000$?
+This section asks two questions that Theorem~\ref{thm:super} leaves open. The first concerns the central trinomial coefficients $c_k$, defined at the end of Section~\ref{app:start}. Pan and Sun~\cite{pansun} evaluate $(c_{pn}-c_n)/(pn)^2$ modulo $p$. Is there a similar evaluation for $(W(pn)-W(n))/(pn)^2$? It is not a fixed linear combination of $W(n-1)$, $W(n)$ and $W(n+1)$ modulo $p$ for $5\le p\le17$. Does Theorem~\ref{thm:super} also hold for $p=2$, as it does for $2^r\le3000$?
 
-\subsection{Correction terms}\label{sec:corrections}
+\subsection{Sharper estimates for \texorpdfstring{$a(n)$}{a(n)}}\label{sec:corrections}
 
-The next term of the expansion, stated in~\cite{basilbot}, is
+Proposition~\ref{prop:asym} gives the leading term of the error in the estimate $a(n)\approx B(n)^2/12$. This section proves the next term, which was stated in~\cite{basilbot}, and gives further terms for $B(n)^2$ and $W(n)$. With the next term, the relative error is
 \begin{equation}\label{eq:refined}
 \frac{12\,a(n)}{B(n)^2}-1=2\left(\frac34\right)^n\left(1+\frac1{12n}+O\Bigl(\frac1{n^2}\Bigr)\right).
 \end{equation}
@@ -109,6 +111,8 @@ W(n)&\sim\frac{12^n}{\pi n}\Bigl(1-\frac1{6n}+\frac1{8n^2}+\frac{23}{144n^3}+\fr
 Since $B(n)^2/12$ has relative error about $2\,(3/4)^n$, it gives the leading digits of $a(n)$ to very high accuracy. For example, $a(10^{18})$ begins with $189943510441313\dots$ and has $1{,}204{,}119{,}982{,}655{,}924{,}762$ digits.
 
 \subsection{Programs for the appendix}
+
+These programs compute or check the results of this appendix.
 
 \begin{itemize}
 \raggedright

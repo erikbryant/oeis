@@ -125,9 +125,11 @@ $T(n)$ & Is it the right way round? & $(6+2\sqrt5)^n$ & $7$ & $4$\\
 \end{center}
 Each question is harder to answer than the one before, and matters less to the size of $a(n)$. The last, which hardly affects the count, is by far the hardest.
 
-Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} puts the pieces back together: it shows how quickly the proportion of returns that restore the die approaches $1/12$, gives a recurrence for $a(n)$, shows that the curve behind $T(n)$ is not built from simpler curves, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Appendix~\ref{app} collects congruences and further terms of the asymptotic expansion, which are not used in the main text.
+Section~\ref{sec:equation} proves the equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} returns to $a(n)$: it shows how quickly the proportion of returns that restore the die approaches $1/12$, gives a recurrence for $a(n)$, shows that the curve behind $T(n)$ is not built from simpler curves, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Appendix~\ref{app} collects congruences and further terms of the asymptotic expansion, which are not used in the main text.
 
 \subsection{Relation to other work}
+
+This section describes what others have proven about $a(n)$, and lists what is new in this paper.
 
 As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives equation~\eqref{eq:main}, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and from it the size of the error in Proposition~\ref{prop:asym}. By these dates, priority for these results belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives equation~\eqref{eq:main} and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found these results independently, and learned of these works only after our own proofs of them were complete.
 
@@ -135,9 +137,13 @@ To our knowledge, the following are new: the single sum, generating function and
 
 That some recurrence must exist follows from a theorem of Bishop~\cite{bishop}: the rolls generate a subgroup of the virtually abelian group $\Z^2\times S_4$, $a(n)$ counts the words of length $2n$ that represent the identity, and the generating function of such a count is always D-finite. The theorem does not provide a recurrence. The die is also a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; Baldi, Bougerol and Cr\'epel~\cite{baldi} did so for random walks on compact extensions of $\R^d$. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by its vertices~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics~\cite{buchin,gardner}. Closest to our question is a discussion on Mathematics Stack Exchange~\cite{mse} of closed tours of the chessboard that restore the cube, with each square visited once.
 
-\section{The equation}\label{sec:equation}
+\section{An equation for \texorpdfstring{$a(n)$}{a(n)}}\label{sec:equation}
+
+This section defines $W(n)$ and $T(n)$ and proves equation~\eqref{eq:main}.
 
 \subsection{Three kinds of return}
+
+This section shows that a returned die can face in at most $12$ ways, sorts these into three kinds, and defines $W(n)$ and $T(n)$ by the numbers of returns of each kind.
 
 Take world axes $x$ (east), $y$ (north) and $z$ (up). The four rolls turn the die by the matrices
 \[
@@ -179,7 +185,9 @@ T(n)&=3\,a(n)-h(n).
 \end{equation}
 The first counts all returns. The second separates the third-turned returns from the others, that is, it asks whether the axes are lined up. The third compares the restored returns with the half-turned ones. The coefficients are traces of matrices, which is what makes these combinations computable.
 
-\subsection{Weights and matrices}
+\subsection{Turning rolls into matrices}
+
+This section shows how to count returns with matrices. Each roll becomes a matrix, and equation~\eqref{eq:trace} turns the powers of a weighted sum of these matrices into a count of the returns, in which each return is weighted according to its net rotation.
 
 Give each roll east the weight $e^{i\theta}$, west $e^{-i\theta}$, north $e^{i\varphi}$ and south $e^{-i\varphi}$. Let $\rho$ assign to each rotation of the cube a square matrix, in such a way that $\rho(gg')=\rho(g)\rho(g')$, and put
 \[
@@ -203,7 +211,9 @@ Let $\E$ denote the average over both angles $\theta,\varphi\in[0,2\pi]$. The av
 \end{equation}
 with the sum over the returns of $2n$ rolls. This is Fourier inversion on $\Z^2\times S_4$, a common method for random walks on groups; see Diaconis~\cite{diaconis}.
 
-\subsection{The equation}
+\subsection{Proof of the equation for \texorpdfstring{$a(n)$}{a(n)}}
+
+This section proves equation~\eqref{eq:main}, and writes each of its three terms as an average over two angles.
 
 \begin{theorem}\label{thm:formula}
 For all $n\ge0$,
@@ -252,7 +262,9 @@ We also checked Theorem~\ref{thm:formula} with a program that counts the walks d
 
 The sequence $W(n)=1,4,24,184,1624,\dots$ separates the third-turned returns from the others. Its generating function is an elliptic integral, from which we read off a single sum and a recurrence.
 
-\subsection{An elliptic integral}
+\subsection{The generating function of \texorpdfstring{$W(n)$}{W(n)} is an elliptic integral}
+
+This section proves a formula for the generating function of $W(n)$ in terms of the arithmetic--geometric mean, which makes it an elliptic integral.
 
 By \eqref{eq:W}, $W(n)$ is the average of $\Phi^n$, where $\Phi=4(\cth^2+\cph^2-\cth\cph)$ with $\cth=\cos\theta$ and $\cph=\cos\varphi$. Substitute $\theta=s+t$, $\varphi=s-t$; this is a measure-preserving double cover of the torus. Put $X=2\cos 2s=\zeta+\zeta^{-1}$ with $\zeta=e^{2is}$, and $Y=2\cos2t$. The double-angle and sum-to-product formulas give $4(\cth^2+\cph^2)=4+2(\cos2\theta+\cos2\varphi)=4+XY$ and $4\cth\cph=2(\cos 2s+\cos 2t)=X+Y$, so
 \begin{equation}\label{eq:F}
@@ -312,9 +324,9 @@ Since $1/\AGM(1,\sqrt{1-z})={}_2F_1(\tfrac12,\tfrac12;1;z)=\sum_m\binom{2m}m^2(z
 Both sides are analytic at $x=0$ and agree on the interval $0<x<1/12$, so by the identity theorem they have the same Taylor series.
 \end{proof}
 
-\subsection{A single sum and a recurrence}\label{sec:Wrec}
+\subsection{A single sum and a recurrence for \texorpdfstring{$W(n)$}{W(n)}}\label{sec:Wrec}
 
-Comparing the coefficients of $x^n$ in \eqref{eq:wx} gives a sum with a single index.
+This section uses the generating function in Theorem~\ref{thm:elliptic} to prove two ways of computing $W(n)$: a sum with a single index, and a recurrence of order $3$. Comparing the coefficients of $x^n$ in \eqref{eq:wx} gives the sum.
 
 \begin{theorem}\label{thm:Wsum}
 \[
@@ -364,7 +376,9 @@ using the starting values from Step~2. Therefore $u\equiv0$, which proves Theore
 
 The sequence $T(n)=3\,a(n)-h(n)=3,12,84,672,5716,\dots$ compares the restored returns with the half-turned ones. It is much harder to understand than $W(n)$. We write it as an explicit finite sum, reduce it to residues on a single algebraic curve, and derive a differential equation and a recurrence.
 
-\subsection{A constant term}\label{sec:dfinite}
+\subsection{The generating function of \texorpdfstring{$T(n)$}{T(n)} as a double integral}\label{sec:dfinite}
+
+This section writes the generating function of $T(n)$ as a double integral, equation~\eqref{eq:GT}. Section~\ref{sec:sum} uses the determinant $D(x)$ found on the way, and Section~\ref{sec:curve} starts from the integral.
 
 Write $\xi=e^{i\theta}$, $\eta=e^{i\varphi}$, $\alpha=2\cos\theta=\xi+\xi^{-1}$ and $\beta=2\cos\varphi=\eta+\eta^{-1}$. Expanding the determinant for the matrix $M$ in \eqref{eq:T},
 \begin{equation}\label{eq:D}
@@ -375,7 +389,9 @@ Since $-xD_x/D=\sum_{m\ge1}\tr(M^m)x^m$, where $D_x=\partial D/\partial x$, and 
 G(x^2)=\frac1{(2\pi i)^2}\oint_{|\xi|=1}\oint_{|\eta|=1}\Bigl(3-\frac{xD_x}{D}\Bigr)\frac{d\eta}\eta\,\frac{d\xi}\xi .
 \end{equation}
 
-\subsection{An explicit sum}\label{sec:sum}
+\subsection{An explicit sum for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:sum}
+
+This section proves that $T(n)$ is an explicit finite sum of nonnegative terms.
 
 For $j,q\ge0$ let
 \[
@@ -404,9 +420,9 @@ The first two terms contribute $\alpha^{2n}+\beta^{2n}$, whose average is $2\bin
 
 With Theorems~\ref{thm:formula} and~\ref{thm:Wsum}, this expresses $a(n)$ itself as a finite sum of products of binomial coefficients. The sum is checked for $n\le28$ in \texttt{prove\_recurrences.sage}.
 
-\subsection{Reduction to a curve}\label{sec:curve}
+\subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)}}\label{sec:curve}
 
-Here is the plan of this subsection in plain words. Equation~\eqref{eq:GT} writes the generating function of $T(n)$ as a double integral over the torus. The inner integral can be done by residues, which leaves a single integral along the curve $D=0$. That curve has a symmetry group of order $8$ coming from the symmetries of the walk, and the coordinate $P=x(\alpha+\beta)$ turns a quotient of it into the hyperelliptic curve $v^2=F(P,y)$ below. On this curve the generating function becomes a sum of three residues, one near each of the points $P=1$, $i$ and $-i$ (Theorem~\ref{thm:residue}). The proof carries out these steps one by one.
+This section shows that the numbers $T(n)$ come from a single curve of genus $4$. Here is the plan in plain words. Equation~\eqref{eq:GT} writes the generating function of $T(n)$ as a double integral over the torus. The inner integral can be done by residues, which leaves a single integral along the curve $D=0$. That curve has a symmetry group of order $8$ coming from the symmetries of the walk, and the coordinate $P=x(\alpha+\beta)$ turns a quotient of it into the hyperelliptic curve $v^2=F(P,y)$ below. On this curve the generating function becomes a sum of three residues, one near each of the points $P=1$, $i$ and $-i$ (Theorem~\ref{thm:residue}). The proof carries out these steps one by one.
 
 The key observation is that $D$ is symmetric in $\alpha$ and $\beta$ and, written in terms of $\alpha+\beta$ and $\alpha\beta$, is linear in $\alpha\beta$. So on $D=0$ everything can be expressed through the single variable $P=x(\alpha+\beta)$. With $y=x^2$, put
 \begin{align*}
@@ -472,7 +488,9 @@ For $n=0$ each of the three residues, with the factor $2$, equals $1$, in agreem
 
 The curve has a geometric meaning. The curve $D=0$ in the $(\xi,\eta)$-torus is preserved by the group of order $8$ generated by $\xi\mapsto\xi^{-1}$, $\eta\mapsto\eta^{-1}$ and $\xi\leftrightarrow\eta$, which are symmetries of the walk. The function $P$ is invariant under this group, while $v$ changes sign under each of the three generators. So $P$ and $v$ are functions on the quotient of $D=0$ by the subgroup of order $4$ that fixes $v$, and $v^2=F(P,y)$ is an equation for this quotient. The differential form that computes $T(n)$ descends to it. This curve is not built from simpler ones: Theorem~\ref{thm:simple} shows that its Jacobian is simple.
 
-\subsection{The differential equation}
+\subsection{A differential equation for the generating function of \texorpdfstring{$T(n)$}{T(n)}}\label{sec:ode}
+
+Let $G(y)=\sum_{n\ge0}T(n)y^n$ be the generating function of $T(n)$. This section proves that $G$ satisfies a linear differential equation of order $8$, and explains where the order $8$ comes from.
 
 \begin{theorem}\label{thm:ode}
 Let $\vartheta=y\,d/dy$. There are explicit polynomials $L_0,\dots,L_8\in\Z[y]$ of degree $29$, with coefficients of at most $38$ digits (file \texttt{ode\_T.txt}), such that $\sum_{i=0}^8L_i(y)\,\vartheta^iG=0$.
@@ -497,7 +515,9 @@ L_8=(y-1)(9y-1)(64y-7)(4y-1)^2(16y^2-12y+1)
 \]
 times a constant and a polynomial of degree $22$. The smallest root of $16y^2-12y+1$ is $(3-\sqrt5)/8=1/(6+2\sqrt5)$, the radius of convergence of $G$ found in Proposition~\ref{prop:asym} by a different argument.
 
-\subsection{The recurrence}
+\subsection{A recurrence for \texorpdfstring{$T(n)$}{T(n)}}
+
+This section proves a recurrence that computes each value of $T(n)$ from the seven before it. The proof uses the differential equation of Section~\ref{sec:ode}.
 
 \begin{theorem}\label{thm:Trec}
 For all $n\ge0$, $T(n)$ satisfies a linear recurrence of order $7$ with polynomial coefficients of degree $30$ and at most $38$ digits (file \texttt{recurrence\_T7.txt}).
@@ -511,11 +531,13 @@ Let $R_7$ be this recurrence. Taking coefficients in Theorem~\ref{thm:ode} gives
 We show by induction that $R_7$ holds at every $n\ge0$. Suppose it holds at $0,\dots,N-1$ with $N\ge22$. Let $t$ be the value that $R_7$ at $N$ assigns to $T(N+7)$. Since $R_7$ implies $R_{29}$, the numbers $T(N-22),\dots,T(N+6),t$ satisfy $R_{29}$ at $N-22$. So do $T(N-22),\dots,T(N+6),T(N+7)$. The leading coefficient of $R_{29}$ is nonzero there, so $T(N+7)=t$, that is, $R_7$ holds at $N$.
 \end{proof}
 
-\section{Putting the pieces back together}\label{sec:together}
+\section{Is the die restored? The sequence \texorpdfstring{$a(n)$}{a(n)}}\label{sec:together}
 
-\subsection{One return in twelve}\label{sec:twelfth}
+This section uses equation~\eqref{eq:main} to find how fast $a(n)$ grows, a recurrence that it satisfies, and how short such a recurrence can be. It also shows that two simpler descriptions of $a(n)$ do not exist: a polynomial equation for its generating function, and a closed form. Some of the results are about $T(n)$, because those about $a(n)$ depend on them.
 
-After many rolls the die has forgotten how it started, and its $12$ possible orientations become equally likely. So about one return in twelve should restore the die. Equation~\eqref{eq:main} shows this, because its three terms grow at different rates.
+\subsection{About one return in twelve restores the die}\label{sec:twelfth}
+
+After many rolls the die has forgotten how it started, and its $12$ possible orientations become equally likely. So about one return in twelve should restore the die. This section proves it and finds the size of the error, using the fact that the three terms of equation~\eqref{eq:main} grow at different rates.
 
 \begin{proposition}\label{prop:asym}
 Let $\gamma=(1+\sqrt5)/2$. Then $0\le W(n)\le 12^n$ and $0\le T(n)\le 3\,(4\gamma^2)^n$, where $4\gamma^2=6+2\sqrt5\approx10.472$ is the exact maximum over the torus of the largest eigenvalue of $M^2$. Moreover
@@ -567,9 +589,9 @@ The proof also gives the explicit bound
 \]
 Dividing by $B(n)^2/12$, the relative error of the estimate $a(n)\approx B(n)^2/12$ is asymptotic to $2\,(3/4)^n$. It comes from $W(n)$ alone: whether the axes are lined up is forgotten more slowly than whether the die is the right way round. After $16$, $40$ and $100$ rolls the proportion of returns that restore the die is $0.1584$, $0.0842$ and $0.08333343$.
 
-\subsection{No algebraic equation}
+\subsection{The generating function of \texorpdfstring{$a(n)$}{a(n)} is not algebraic}
 
-Is there a simpler description of $a(n)$ than the recurrence below? One kind can be ruled out.
+Is there a simpler description of $a(n)$ than the recurrence below? This section rules out one kind: a polynomial equation for the generating function.
 
 \begin{proposition}\label{prop:algebraic}
 The generating function $\sum_na(n)x^n$ is not algebraic: it satisfies no polynomial equation with coefficients that are polynomials in $x$.
@@ -580,6 +602,8 @@ If the coefficients of an algebraic function satisfy $f_n\sim C\rho^nn^s$ with $
 
 \subsection{A recurrence for \texorpdfstring{$a(n)$}{a(n)}}\label{sec:a}
 
+This section proves a recurrence for $a(n)$ itself, by combining those for the three terms of equation~\eqref{eq:main}.
+
 \begin{theorem}\label{thm:arec}
 For all $n\ge0$, $a(n)$ satisfies a linear recurrence of order $14$ with polynomial coefficients of degree $27$ (file \texttt{recurrence\_a.txt}).
 \end{theorem}
@@ -589,9 +613,11 @@ By Theorem~\ref{thm:formula} it is enough that $B(n)^2$, $W(n)$ and $T(n)$ each 
 
 The recurrences were first found numerically, by fitting them to computed terms modulo many primes and reconstructing integer coefficients; the proofs do not depend on how they were found.
 
-\subsection{The Jacobian is simple}
+\subsection{The curve behind \texorpdfstring{$T(n)$}{T(n)} is not built from simpler curves}
 
-The generating functions of $B(n)^2$ and $W(n)$ are complete elliptic integrals, which belong to curves of genus $1$. One might hope that the curve of genus $4$ is built from such simpler curves, so that $T(n)$ reduces to elliptic integrals after all. It is not.
+The generating functions of $B(n)^2$ and $W(n)$ are complete elliptic integrals, which belong to curves of genus $1$. One might hope that the curve of genus $4$ is built from such simpler curves, so that $T(n)$ reduces to elliptic integrals after all. This section proves that it is not.
+
+The tool for deciding this is the Jacobian, an object of dimension $4$ attached to the curve. If the curve covered a simpler curve of genus at least $1$, its Jacobian would split into smaller pieces. The theorem says that it does not split.
 
 \begin{theorem}\label{thm:simple}
 The Jacobian of the genus-$4$ curve $v^2=F(P,y)$ is geometrically simple: over an algebraic closure of $\mathbb Q(y)$, and hence over an algebraic closure of $\C(y)$, it is not isogenous to a product of abelian varieties of smaller dimension.
@@ -606,9 +632,9 @@ which is irreducible over $\mathbb Q$. The polynomial of the $m$-th powers of it
 
 In particular, the curve behind $T(n)$ does not cover any curve of genus $1$, $2$ or $3$, such as the elliptic curve behind $W(n)$.
 
-\subsection{These orders are the smallest possible}\label{sec:minimal}
+\subsection{The smallest orders for \texorpdfstring{$W(n)$}{W(n)}, \texorpdfstring{$T(n)$}{T(n)} and \texorpdfstring{$a(n)$}{a(n)}}\label{sec:minimal}
 
-The recurrence of order $14$ is not the shortest one for $a(n)$. The smallest order is $11=1+3+7$: each of the three questions about the die contributes its own part, and nothing can be saved.
+The recurrence of order $14$ is not the shortest one for $a(n)$. The smallest order is $11=1+3+7$: each of the three questions about the die contributes its own part, and nothing can be saved. This section proves this, and finds the smallest orders for the three terms as well. It also finds the smallest orders of differential equations for the generating functions of $T(n)$ and $a(n)$.
 
 \begin{theorem}\label{thm:minimal}
 \begin{enumerate}[label=(\alph*)]
@@ -679,6 +705,12 @@ B(n)^2,\quad W(n),\dots,W(n+2),\quad T(n),\dots,T(n+6)
 whose coefficients are rational functions of $n$. So the $12$ sequences $a(n),\dots,a(n+11)$ are linearly dependent over the rational functions, which gives a recurrence of order at most $11$. In the same way $A$ and its first $12$ derivatives are combinations of $2+2+8=12$ functions, which gives a differential equation of order at most $12$.
 \end{proof}
 
+A search modulo a prime suggests that the recurrence of order $11$ for $a(n)$ has polynomial coefficients of degree $73$. The recurrence of order $14$ in Theorem~\ref{thm:arec}, with degree $27$, is longer but takes only about half as many numbers to write down.
+
+\subsection{\texorpdfstring{$T(n)$}{T(n)} and \texorpdfstring{$a(n)$}{a(n)} have no closed form}\label{sec:closed}
+
+Can $T(n)$ or $a(n)$ be written as a sum of a fixed number of simple terms, however large $n$ is? This section makes the question precise and proves that the answer is no.
+
 A \emph{hypergeometric term} is a sequence $h(n)$, nonzero for large $n$, for which $h(n+1)/h(n)$ is a rational function of $n$, with complex coefficients. Examples are $\binom{2n}n$ and $5^n/(n+1)$. Following Petkov\v{s}ek, Wilf and Zeilberger~\cite{aeqb}, a sequence has a \emph{closed form} if, for large $n$, it is the sum of a fixed number of hypergeometric terms. Theorem~\ref{thm:minimal} shows at once that $T(n)$ is not a sum of $6$ or fewer of them, since such a sum satisfies a recurrence of order at most $6$. In fact no number of terms suffices.
 
 \begin{corollary}\label{cor:closed}
@@ -720,9 +752,9 @@ As before, each $h_i$ satisfies $R$, so it comes from such a $V\ne0$. In each of
 The rest is as for $T(n)$. The generating function $A(y)$ of $a(n)$ is a polynomial plus functions $g_i$ as above, so $(\tau-1)(\tau'-1)=0$ on $X_A$. By the proof of Theorem~\ref{thm:minimal}, $X_A$ is the direct sum of three spaces, each mapped to itself by all loops, and one of them is $X_G$. So $(\tau-1)(\tau'-1)=0$ on $X_G$ as well, which gives the same contradiction.
 \end{proof}
 
-The program \texttt{minimal\_orders.py} checks the facts about colliding roots exactly. It also follows the ten roots around each point $c$ numerically and computes the action on $H$. This confirms the ranks in Lemma~\ref{lem:local}, confirms Lemma~\ref{lem:irreducible} in a way that does not use Theorem~\ref{thm:simple}, and confirms directly that $(\tau-1)(\tau'-1)\ne0$ in the proof of Corollary~\ref{cor:closed}. A search modulo a prime suggests that the recurrence of order $11$ for $a(n)$ has polynomial coefficients of degree $73$. The recurrence of order $14$ in Theorem~\ref{thm:arec}, with degree $27$, is longer but takes only about half as many numbers to write down.
+The program \texttt{minimal\_orders.py} checks the facts about colliding roots exactly. It also follows the ten roots around each point $c$ numerically and computes the action on $H$. This confirms the ranks in Lemma~\ref{lem:local}, confirms Lemma~\ref{lem:irreducible} in a way that does not use Theorem~\ref{thm:simple}, and confirms directly that $(\tau-1)(\tau'-1)\ne0$ in the proof of Corollary~\ref{cor:closed}.
 
-\section{An open problem}
+\section{Open problem: a simpler sum for \texorpdfstring{$T(n)$}{T(n)}}
 
 By Corollary~\ref{cor:closed}, $T(n)$ is not a sum of a fixed number of hypergeometric terms. Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? For $W(n)$ a single sum suffices. We know of no obstruction: generating functions of single binomial sums can be periods of families of varieties of any dimension.
 
