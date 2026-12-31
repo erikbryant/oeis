@@ -537,6 +537,8 @@ Let $R_7$ be this recurrence. Taking coefficients in Theorem~\ref{thm:ode} gives
 We show by induction that $R_7$ holds at every $n\ge0$. Suppose $R_7$ holds at $0,\dots,N-1$ with $N\ge22$. Let $t$ be the value that $R_7$ at $N$ assigns to $T(N+7)$. Since $R_7$ implies $R_{29}$, the numbers $T(N-22),\dots,T(N+6),t$ satisfy $R_{29}$ at $N-22$. So do $T(N-22),\dots,T(N+6),T(N+7)$. The leading coefficient of $R_{29}$ is nonzero there, so $T(N+7)=t$, that is, $R_7$ holds at $N$.
 \end{proof}
 
+Theorem~\ref{thm:Trec} is also proved in Lean, without the differential equation. The Lean proof adds up about $200$ linear relations between averages of the coefficients of $\alpha^a\beta^b/D^2$, with multipliers found by computer algebra. The sum is a recurrence of order $8$, from which $R_7$ follows by induction.
+
 \section{Is the die restored? The sequence \texorpdfstring{$a(n)$}{a(n)}}\label{sec:together}
 
 This section uses the restoration equation~\eqref{eq:restoration} to find how fast $a(n)$ grows, a recurrence that it satisfies, and how short such a recurrence can be. It also shows that two simpler descriptions of $a(n)$ do not exist: a polynomial equation for its generating function, and a closed form, as defined in Section~\ref{sec:closed}. Some of the results are about $T(n)$, because the results about $a(n)$ depend on them.

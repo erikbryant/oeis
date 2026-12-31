@@ -3,6 +3,7 @@ The definition of a(n), OEIS A403386, and the statements we want to prove about
 a(n).  Everything in this file must be read and believed by a person; Lean
 cannot check that it says what we mean.
 -/
+import DieWalks.RecurrenceCoefficients
 namespace DieWalks
 
 /-- The four ways to roll the die over a bottom edge. -/
@@ -156,5 +157,17 @@ def TSum : Prop :=
     ((quadruples n).map fun (j, k, p, q) =>
       1 / ((j + k : Nat) : Rat) * binom (j + k) j * binom (j + 2 * p - 1) (2 * p)
         * binom (k + 2 * q - 1) (2 * q) * superCatalan j q * superCatalan k p).sum
+
+/-- The value of a polynomial, given by its coefficients, constant term first. -/
+def evalPoly : List Int → Int → Int
+  | [], _ => 0
+  | c :: p, z => c + z * evalPoly p z
+
+/-- The recurrence of order 7 for `T(n)`: `p_0(n) T(n) + ... + p_7(n) T(n+7) = 0`.  The leading
+coefficient `p_7(n)` is never 0, so the recurrence determines `T(n+7)`.
+Proved in `TRecurrenceProof.lean`. -/
+def TRecurrence : Prop :=
+  (∀ n : Nat, ((List.range 8).map fun i => evalPoly (recurrenceT.getD i []) n * T (n + i)).sum = 0) ∧
+  ∀ n : Nat, evalPoly (recurrenceT.getD 7 []) n ≠ 0
 
 end DieWalks

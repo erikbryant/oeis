@@ -6,3 +6,8 @@ import DieWalks.WRecurrenceProof
 import DieWalks.WSumProof
 import DieWalks.PowerSeries
 import DieWalks.TSumProof
+import DieWalks.RecurrenceCoefficients
+import DieWalks.TRelations
+import DieWalks.TRecurrenceCertificate
+import DieWalks.TRecurrenceCheck
+import DieWalks.TRecurrenceProof
