@@ -1,10 +1,10 @@
 die_walks.pdf: die_walks.tex appendix.tex
 	latexmk -lualatex -interaction=nonstopmode -halt-on-error $<
-	rm die_walks.aux
-	rm die_walks.fdb_latexmk
-	rm die_walks.fls
-	rm die_walks.log
-	rm die_walks.out
+	rm -f die_walks.aux
+	rm -f die_walks.fdb_latexmk
+	rm -f die_walks.fls
+	rm -f die_walks.log
+	rm -f die_walks.out
 
 # The quick checks, about a minute in all.  The README lists the slower ones.
 .PHONY: test
