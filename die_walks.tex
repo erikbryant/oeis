@@ -125,7 +125,7 @@ $T(n)$ & Is the die the right way round? & $(6+2\sqrt5)^n$ & $7$ & $4$\\
 \end{center}
 Each question is harder to answer than the one before, and matters less to the size of $a(n)$. The last, which hardly affects the count, is by far the hardest.
 
-Section~\ref{sec:equation} proves the restoration equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} returns to $a(n)$: it shows how quickly the proportion of returns that restore the die approaches $1/12$, shows that the generating function of $a(n)$ is not algebraic, gives a recurrence for $a(n)$, shows that the curve behind $T(n)$ is not built from simpler curves, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Appendix~\ref{app} collects congruences and further terms of the asymptotic expansion, which are not used in the main text.
+Section~\ref{sec:equation} proves the restoration equation. Section~\ref{sec:W} treats $W(n)$ and Section~\ref{sec:T} treats $T(n)$. Section~\ref{sec:together} returns to $a(n)$: it shows how quickly the proportion of returns that restore the die approaches $1/12$, shows that the generating function of $a(n)$ is not algebraic, gives a recurrence for $a(n)$, shows that the curve behind $T(n)$ is not built from simpler curves, shows which orders are the smallest possible, and shows that neither $T(n)$ nor $a(n)$ is a sum of a fixed number of hypergeometric terms. Section~\ref{sec:simpler} shows that the generating function of $T(n)$ is not a hypergeometric function composed with a rational function, which rules out a single sum of the kind found for $W(n)$. Appendix~\ref{app} collects congruences and further terms of the asymptotic expansion, which are not used in the main text.
 
 \subsection{Relation to other work}
 
@@ -133,7 +133,7 @@ This section describes what others have proven about $a(n)$, and lists what is n
 
 As first published, the OEIS entry contained the author's conjecture that $a(n)\sim16^n/(12\pi n)$. Three unrefereed works followed. Zhipeng Liu~\cite{holyliu} (December 17, 2026) proves the conjecture, with the explicit bound $|12\,a(n)-\binom{2n}{n}^2|\le12\,(159/10)^n$ and a formalization in Lean; the OEIS entry now records this proof. Liu then derives the restoration equation, with $W(n)$ and $T(n)$ as the averages \eqref{eq:W} and \eqref{eq:T}, and uses the restoration equation to find the size of the error in Proposition~\ref{prop:asym}. By the dates given here, priority for the proof of the conjecture, for the restoration equation and for the size of the error belongs to Liu. Ratrat~\cite{ratrat} (December 20, 2026) proves the conjecture by bounding everything except the first term at once. The site basilbot~\cite{basilbot} (files dated December 22, 2026) proves the limit $1/12$, derives the restoration equation and the size of the error, and states without proof the maximum $6+2\sqrt5$ of Proposition~\ref{prop:asym}. We found the results that these works share with ours independently: in each case, we learned of the other work only after completing our own proof.
 
-To our knowledge, the following are new: the single sum, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; and the absence of a closed form, as defined in Section~\ref{sec:closed}.
+To our knowledge, the following are new: the single sum, generating function and recurrence of $W(n)$ as a part of $a(n)$; the explicit sum for $T(n)$, its curve, its differential equation and its recurrence; the exact growth of $T(n)$; the recurrence for $a(n)$; the smallest orders; the absence of a closed form, as defined in Section~\ref{sec:closed}; and the fact that the generating function of $T(n)$ is not a hypergeometric function composed with a rational function or its inverse.
 
 That some recurrence must exist follows from a theorem of Bishop~\cite{bishop}: the rolls generate a subgroup of the virtually abelian group $\Z^2\times S_4$, $a(n)$ counts the words of length $2n$ that represent the identity, and the generating function of such a count is always D-finite. The theorem does not provide a recurrence. The die is also a random walk with finitely many internal states, for which Kr\'amli and Sz\'asz~\cite{kramli} proved local limit theorems; Baldi, Bougerol and Cr\'epel~\cite{baldi} did so for random walks on compact extensions of $\R^d$. Other questions about rolling polyhedra have been studied as well: which tiles of a tessellation a polyhedron can reach~\cite{baes}, and the set of points visited by its vertices~\cite{hegyvari,moorepach}. Rolling cubes are also a classic subject of recreational mathematics~\cite{buchin,gardner}. Closest to our question is a discussion on Mathematics Stack Exchange~\cite{mse} of closed tours of the chessboard that restore the cube, with each square visited once.
 
@@ -768,9 +768,77 @@ The rest is as for $T(n)$. The generating function $A(y)$ of $a(n)$ is a polynom
 
 The program \texttt{minimal\_orders.py} checks the facts about colliding roots exactly. It also follows the ten roots around each point $c$ numerically and computes the action on $H$. The numerical computation confirms the ranks in Lemma~\ref{lem:local}, confirms Lemma~\ref{lem:irreducible} in a way that does not use Theorem~\ref{thm:simple}, and confirms directly that $(\tau-1)(\tau'-1)\ne0$ in the proof of Corollary~\ref{cor:closed}.
 
-\section{Open problem: a simpler sum for \texorpdfstring{$T(n)$}{T(n)}}
+\section{Toward a simpler sum for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:simpler}
 
-By Corollary~\ref{cor:closed}, $T(n)$ is not a sum of a fixed number of hypergeometric terms. Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? For $W(n)$ a single sum suffices. We know of no obstruction: generating functions of single binomial sums can be periods of families of varieties of any dimension.
+By Corollary~\ref{cor:closed}, $T(n)$ is not a sum of a fixed number of hypergeometric terms. This section asks whether the triple sum in Theorem~\ref{thm:sum} can be reduced to a single or double sum, as the sum for $W(n)$ was. It proves that the method that gives $W(n)$ its single sum cannot work for $T(n)$, records computations that found no reduction, and states what remains open.
+
+\subsection{The generating function of \texorpdfstring{$T(n)$}{T(n)} is not a hypergeometric function in disguise}\label{sec:nopullback}
+
+This section proves that $G(y)=\sum_nT(n)y^n$ is not obtained from a hypergeometric function of order $8$ by a rational substitution, nor by the inverse of one. The single sum for $W(n)$ comes from exactly such a substitution: by Theorem~\ref{thm:elliptic}, $w(x)={}_2F_1(\tfrac12,\tfrac12;1;z)$ with $z=16x(1-3x)$.
+
+The proof compares the ways the branches of the functions change around their singular points, as in Section~\ref{sec:minimal}. For a point $c$, write $T_c$ for the map of continuation once around $c$ on the $8$-dimensional space $X_G$ of branches of $G$. By the proof of Theorem~\ref{thm:minimal}, $X_G$ is the space of solutions of the equation in Theorem~\ref{thm:ode}. Let $S$ be the set of the five points $1$, $\frac19$, $\frac7{64}$ and $\frac{3\pm\sqrt5}8$.
+
+\begin{lemma}\label{lem:types}
+\begin{enumerate}[label=(\alph*)]
+\item For $c\in S$, $T_c$ is unipotent and $T_c-1$ has rank $1$. So the Jordan blocks of $T_c$ have sizes $2,1,1,1,1,1,1$.
+\item $T_{1/4}$ is unipotent, with Jordan blocks of sizes $2,2,1,1,1,1$.
+\item $T_0$ is unipotent, with Jordan blocks of sizes $2,2,2,1,1$.
+\item $T_\infty$ has the eigenvalue $1$ with multiplicity $2$ and the eigenvalue $-1$ with multiplicity $6$, and each of the two eigenvalues has a Jordan block of size at least $2$.
+\end{enumerate}
+In particular, no $T_c$ at these eight points is a multiple of the identity.
+\end{lemma}
+\begin{proof}
+(a) and (b) restate Lemma~\ref{lem:local}. For $c=\frac14$ the map is a product of Dehn twists along two curves that lie over disjoint discs, so $(T_c-1)^2=0$, which with rank $2$ gives the block sizes. (c) For small $y\ne0$ the circles around $1$, $i$ and $-i$ each enclose two roots of $F$, which meet at $y=0$; the factor $y^3$ of the discriminant shows that each pair is exchanged by a half turn. As in the proof of Lemma~\ref{lem:local}, $T_0$ is the product of the Dehn twists along the three curves over these circles, whose classes are linearly independent and have zero intersection with each other. So $T_0-1$ has rank $3$ and $(T_0-1)^2=0$. (d) In the variable $1/y$, the indicial polynomial at $y=\infty$ of the equation in Theorem~\ref{thm:ode}, read off from the coefficients of $y^{29}$ in the polynomials $L_i$, is a constant times $(s-1)^2(2s-1)^2(2s-3)^2(2s-5)^2$. The eigenvalues of $T_\infty$ are the numbers $e^{2\pi is}$ for the eight roots $s$. A double root of the indicial polynomial forces a solution with a logarithm, which gives a Jordan block of size at least $2$ for each eigenvalue.
+\end{proof}
+
+Recall the facts about a generalized hypergeometric equation of order $8$ that is irreducible~\cite{beukersheckman}: its solutions are singular only at $0$, $1$ and $\infty$, and continuation around $1$ is a \emph{pseudo-reflection}, that is, it fixes every vector of a hyperplane.
+
+\begin{theorem}\label{thm:nopullback}
+Let $K$ be a solution of an irreducible generalized hypergeometric equation of order $8$, or a combination of its derivatives with rational coefficients, and let $r$ be an algebraic function. Then neither of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item $G(y)=r(y)\,K(\varphi(y))$ for a rational function $\varphi$.
+\item $G(\psi(t))=r(t)\,K(t)$ for a rational function $\psi$, that is, $G(y)=r\,K(\varphi(y))$ with $\varphi$ a branch of the inverse of $\psi$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Taking a power of an invertible matrix, or multiplying it by a nonzero number, does not change the sizes of its Jordan blocks. A pseudo-reflection $R$, and $\lambda R^e$ for every number $\lambda$, has an eigenvalue whose eigenvectors form a space of dimension at least $7$. By Lemma~\ref{lem:types}, this dimension is $5$ for $T_0$ and $6$ for $T_{1/4}$, and at most $6$ for $T_\infty$ and every power of it.
+
+(a) Suppose that $G=r\cdot(K\circ\varphi)$, and let $d$ be the degree of $\varphi$. Near a point $c$ where $\varphi$ takes the value $z_0$ with multiplicity $e$, $T_c$ is conjugate to $\lambda$ times the $e$-th power of the continuation of $K$ around $z_0$, where $\lambda$ is a root of unity that comes from $r$. If $z_0\notin\{0,1,\infty\}$, $T_c$ is then a multiple of the identity, so each of the eight points of Lemma~\ref{lem:types} lies over $0$, $1$ or $\infty$. By the first paragraph, the points $0$, $\frac14$ and $\infty$ do not lie over $1$. The points $0$ and $\frac14$ have different Jordan block sizes, so they lie over different points; replacing $z$ by $1/z$ if necessary, $\varphi(0)=0$ and $\varphi(\frac14)=\infty$. Every point over $0$ or $\infty$ is then a singular point whose Jordan blocks have the sizes of those of $T_0$ or of $T_{1/4}$. The points of $S$ do not, so every point over $0$ or $\infty$ is $0$, $\frac14$ or $\infty$. The points of $S$ have block sizes different from both, so they lie over $1$. There $\lambda$ times a power of a pseudo-reflection is unipotent and not the identity, so the pseudo-reflection is itself unipotent, and no power of it is the identity. So every point over $1$ is a singular point with the block sizes of Lemma~\ref{lem:types}(a), that is, a point of $S$. Hence $\varphi^{-1}(1)=S$ and $\varphi^{-1}(\{0,\infty\})=\{0,\frac14,\infty\}$.
+
+The zeros of $\varphi$ lie in $\{0,\infty\}$ and its poles in $\{\frac14,\infty\}$, so $\varphi=\kappa\,y^a/(4y-1)^b$ with $a\ne b$ and $d=\max(a,b)$. Since $\varphi^{-1}(1)$ has five points, $d\ge5$. The $2d$ zeros and poles lie at three points, so the ramification over $0$ and $\infty$ is $2d-3$, and the Riemann--Hurwitz formula leaves at most $1$ for the ramification over $1$. Therefore $d\in\{5,6\}$, and $\kappa y^a-(4y-1)^b$ is a constant times $p(y)$ or $p(y)(y-s)$ with $s\in S$, where
+\[
+p(y)=(y-1)(9y-1)(64y-7)(16y^2-12y+1)
+\]
+has the roots $S$. A direct computation, with $s$ treated as an unknown, shows that neither $p(y)$ nor $p(y)(y-s)$ has the form $Ay^a+B(4y-1)^b$ with $AB\ne0$. This contradiction proves (a).
+
+(b) Suppose that $G\circ\psi=r\cdot K$. Near a point $t_0$ where $\psi$ takes the value $c$ with multiplicity $e$, $T_c^{\,e}$ is conjugate to $\lambda$ times the continuation of $K$ around $t_0$. For $c\in\{0,\frac14,\infty\}$ the map $T_c^{\,e}$ is not a multiple of the identity and, by the first paragraph, not $\lambda$ times a pseudo-reflection. So every point of $\psi^{-1}(\{0,\frac14,\infty\})$ is $0$ or $\infty$. But the preimages of three different values are disjoint and not empty, so they contain at least three points. This contradiction proves (b).
+\end{proof}
+
+Theorem~\ref{thm:nopullback} rules out every sum of the form $T(n)=\sum_m h(m)\,[y^n]\,r(y)\varphi(y)^m$ in which $h$ is a hypergeometric term whose quotient $h(m+1)/h(m)$ has numerator and denominator of degree $8$, and $\varphi$ is rational or the inverse of a rational function. Such sums include the single sums obtained as for $W(n)$ and those obtained by Lagrange inversion, and also double sums when $[y^n]\varphi(y)^m$ is itself a single sum. A hypergeometric term with a quotient of lower degree cannot occur, since $X_G$ has dimension $8$. The theorem does not rule out quotients of higher degree, or substitutions along curves of positive genus.
+
+\subsection{Computations that found no reduction}\label{sec:searches}
+
+This section records computations that looked for a simpler sum and found none. They are evidence, not proofs, and are kept here for a future attempt.
+
+\emph{The partial collapse.} Fix $j,k\ge1$ in Theorem~\ref{thm:sum} and sum over $p+q=m$. This inner sum is the coefficient of $y^m$ in $f(j,k)\,f(k,j)$, where, by a quadratic transformation of ${}_2F_1$,
+\[
+f(j,k)=\sum_{q\ge0}\binom{k+2q-1}{2q}S(j,q)\,y^q=\binom{2j}{j}(1+t)^k\,{}_2F_1(k,k-j;j+1;t),\qquad y=\frac{t}{(1+t)^2}.
+\]
+For $k\le j$ this ${}_2F_1$ is a polynomial in $t$ of degree $j-k$, and for $k>j$ Euler's transformation makes it $(1-t)^{2j+1-2k}$ times a polynomial of degree $k-j-1$. So for fixed $j$ and $k$ the inner sum is a hypergeometric term in $m$, as we checked for $1\le j,k\le5$. But the form of this term depends on $j-k$, and the inner sum is not a hypergeometric term in $j$, nor in $k$. So the remaining sum over $j$ and $k$ is not a sum of hypergeometric terms, and no double sum results.
+
+\emph{Other directions.} Summing the terms of Theorem~\ref{thm:sum} along each of the $33$ lines in the directions $v\in\{-2,\dots,2\}^4$ with coordinate sum $0$, which keep $n$ fixed, never gave a hypergeometric term in the remaining indices.
+
+\emph{Splitting $T(n)$.} Let $R_{ii}(n)=\E\bigl[(M^{2n})_{ii}\bigr]$ for the matrix $M$ of \eqref{eq:T}. By the symmetry exchanging $\theta$ and $\varphi$, $R_{11}=R_{22}$, so $T(n)=2R_{11}(n)+R_{33}(n)$, where
+\[
+R_{11}(n)=1,4,28,224,1908,\dots,\qquad R_{33}(n)=1,4,28,224,1900,\dots.
+\]
+Searches modulo a prime found shortest recurrences of order $7$ for both, of degree $30$ for $R_{11}$ and $28$ for $R_{33}$, no simpler than the recurrence for $T(n)$. The three terms of Theorem~\ref{thm:residue} are not integers: the term for $s=1$ begins $1,4,30,253,\frac{8971}4$.
+
+\emph{Constant terms.} Many classical double sums are constant terms $\operatorname{CT}(\Lambda^n)$, where $\Lambda$ is a monomial times a product of four binomial factors in two variables; three factors give single sums. We tested $6\,223\,980$ such $\Lambda$, with factors $(a+bz^d)^e$ in which $d$ is one of $12$ vectors in $\{-2,\dots,2\}^2$, $(a,b)$ is one of $(1,\pm1)$, $(1,\pm2)$, $(2,\pm1)$, $e\in\{1,2\}$, and one factor has $d=(1,0)$. Up to replacing $\Lambda$ by a multiple, none matched the first five terms of $R_{11}(n)$, $R_{33}(n)$ or $T(n)-2\binom{2n}n$. The same search finds $B(n)^2$ in many ways.
+
+\subsection{What remains open}
+
+Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? Theorem~\ref{thm:nopullback} excludes the most familiar ways of obtaining one, but we know of no general obstruction: no known invariant of a sequence detects how many summations it needs, and generating functions of single binomial sums can be periods of families of varieties of any dimension.
 
 \section{Reproducibility}
 
@@ -799,6 +867,7 @@ Claude, an AI system developed by Anthropic, was used extensively in this work. 
 \bibitem{baes} A.~Baes, E.~D.~Demaine, M.~L.~Demaine, E.~Hartung, S.~Langerman, J.~O'Rourke, R.~Uehara, Y.~Uno and A.~Williams, Rolling polyhedra on tessellations, in \emph{11th International Conference on Fun with Algorithms (FUN 2022)}, LIPIcs \textbf{226} (2022), 6:1--6:16.
 \bibitem{baldi} P.~Baldi, P.~Bougerol and P.~Cr\'epel, Th\'eor\`eme central limite local sur les extensions compactes de $\R^d$, \emph{Ann.\ Inst.\ H.~Poincar\'e Sect.~B} \textbf{14} (1978), no.~1, 99--111.
 \bibitem{basilbot} basilbot, \emph{Three laps to get home}, web article with accompanying proof, files dated December 22, 2026, \url{https://basilbot.com/math/rolling-cube/}, accessed December 29, 2026.
+\bibitem{beukersheckman} F.~Beukers and G.~Heckman, Monodromy for the hypergeometric function ${}_nF_{n-1}$, \emph{Invent.\ Math.} \textbf{95} (1989), 325--354.
 \bibitem{bishop} A.~Bishop, On groups whose cogrowth series is the diagonal of a rational series, \emph{Internat.\ J.~Algebra Comput.} \textbf{34} (2024), no.~8; arXiv:2301.07589.
 \bibitem{buchin} K.~Buchin, M.~Buchin, E.~D.~Demaine, M.~L.~Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian, On rolling cube puzzles, in \emph{Proc.\ 19th Canadian Conference on Computational Geometry (CCCG 2007)}, Ottawa, 2007, 141--144.
 \bibitem{byrd} P.~F.~Byrd and M.~D.~Friedman, \emph{Handbook of Elliptic Integrals for Engineers and Scientists}, 2nd ed., Springer, 1971.
