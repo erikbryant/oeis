@@ -195,8 +195,24 @@ def congruences(a):
           all(0 <= 12*a[n] - B2(n) <= 11*12**n for n in range(1001)))
 
 
+def rational_surface():
+    P, y, W, rho = sp.symbols('P y W rho')
+    F = ((1 - 3*P)*(P - 2)*(P**2 - P + 2 - 16*y)
+         * (((1 - P)*(1 + P**2) - 4*y*(1 + 2*P))**2 - 4*y*P**2*(1 - 3*P)**2))
+    K = (1 - 3*P)*(P - 2)
+    check('The surface behind T(n) is rational: the factors of F', sp.expand(
+        F - K*(P**2 - P + 2 - 16*y)*((1 - P)**2 - 4*y)
+        * ((1 + P**2)**2 - 4*(1 + 2*P)**2*y)) == 0)
+    Z = (W**2 + rho**2)/(1 + W**2)
+    point = {P: (rho/Z - 1)/2}
+    y_, v_ = (P**2 - P + 2 - K*Z)/16, K**2*(1 - Z)*W/4
+    check('The surface behind T(n) is rational: the coordinates W, rho',
+          sp.cancel(sp.together((F.subs(y, y_) - v_**2).subs(point))) == 0)
+
+
 if __name__ == '__main__':
     a = exact_list(4000)
+    rational_surface()
     eigenvalue_bound()
     order_three_recurrence()
     correction_terms()

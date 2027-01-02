@@ -29,7 +29,7 @@
 
 \title{Closed Walks of a Rolling Die\\ Need a Curve of Genus 4}
 \author{Erik Bryant}
-\date{First posted December 24, 2026\\ This version: December 31, 2026}
+\date{First posted December 24, 2026\\ This version: January 1, 2027}
 
 \begin{document}
 \maketitle
@@ -770,7 +770,7 @@ The program \texttt{minimal\_orders.py} checks the facts about colliding roots e
 
 \section{Toward a simpler sum for \texorpdfstring{$T(n)$}{T(n)}}\label{sec:simpler}
 
-By Corollary~\ref{cor:closed}, $T(n)$ is not a sum of a fixed number of hypergeometric terms. This section asks whether the triple sum in Theorem~\ref{thm:sum} can be reduced to a single or double sum, as the sum for $W(n)$ was. It proves that the method that gives $W(n)$ its single sum cannot work for $T(n)$, records computations that found no reduction, and states what remains open.
+By Corollary~\ref{cor:closed}, $T(n)$ is not a sum of a fixed number of hypergeometric terms. This section asks whether the triple sum in Theorem~\ref{thm:sum} can be reduced to a single or double sum, as the sum for $W(n)$ was. It proves that the method that gives $W(n)$ its single sum cannot work for $T(n)$, records computations that found no reduction, shows that $T(n)$ comes from a single rational function of two variables, and states what remains open.
 
 \subsection{The generating function of \texorpdfstring{$T(n)$}{T(n)} is not a hypergeometric function in disguise}\label{sec:nopullback}
 
@@ -836,9 +836,38 @@ Searches modulo a prime found shortest recurrences of order $7$ for both, of deg
 
 \emph{Constant terms.} Many classical double sums are constant terms $\operatorname{CT}(\Lambda^n)$, where $\Lambda$ is a monomial times a product of four binomial factors in two variables; three factors give single sums. We tested $6\,223\,980$ such $\Lambda$, with factors $(a+bz^d)^e$ in which $d$ is one of $12$ vectors in $\{-2,\dots,2\}^2$, $(a,b)$ is one of $(1,\pm1)$, $(1,\pm2)$, $(2,\pm1)$, $e\in\{1,2\}$, and one factor has $d=(1,0)$. Up to replacing $\Lambda$ by a multiple, none matched the first five terms of $R_{11}(n)$, $R_{33}(n)$ or $T(n)-2\binom{2n}n$. The same search finds $B(n)^2$ in many ways.
 
+\subsection{The surface behind \texorpdfstring{$T(n)$}{T(n)} is rational}\label{sec:rational}
+
+This section proves that $T(n)$ can be written with the $n$-th power of a single rational function of two variables. For the corresponding sequence of the octahedron no such formula exists, because there the curves together form a K3 surface~\cite{octahedron}. For the die this obstruction to a double sum is absent.
+
+\begin{proposition}\label{prop:rational}
+Let $K=(1-3P)(P-2)$. The surface $v^2=F(P,y)$, in the three variables $P,y,v$, is rational over $\Q$: with coordinates $W$ and $\rho$, the surface is given by
+\[
+Z=\frac{W^2+\rho^2}{1+W^2},\qquad P=\frac12\Bigl(\frac{\rho}{Z}-1\Bigr),\qquad y=\frac{P^2-P+2-KZ}{16},\qquad v=\frac{K^2(1-Z)W}4 .
+\]
+For all $n\ge0$,
+\[
+T(n)=\sum_{s\in\{1,i,-i\}}\frac1{(2\pi i)^2}\oint_{|P-s|=\varepsilon}\oint_{|y|=\delta}\frac{2\,\Omega}{v}\,\frac1{y^{n+1}}\,dy\,dP ,
+\]
+with $0<\delta\ll\varepsilon\ll1$ and $v=\sqrt F$ as in Theorem~\ref{thm:residue}. So in the coordinates $W$ and $\rho$, $T(n)$ is a sum of three integrals of $\Phi\Lambda^n$ over tori, with the rational functions $\Lambda=1/y$ and $\Phi$ independent of $n$.
+\end{proposition}
+\begin{proof}
+The bracket in the definition of $F$ is a difference of squares after all, and
+\[
+F=(1-3P)(P-2)\,(P^2-P+2-16y)\,\bigl((1-P)^2-4y\bigr)\,\bigl((1+P^2)^2-4(1+2P)^2y\bigr).
+\]
+So for fixed $P$, $F$ is a cubic in $y$ with three rational roots. With $y=(P^2-P+2-KZ)/16$ and $r=1+2P$,
+\[
+P^2-P+2-16y=KZ,\quad (1-P)^2-4y=-\tfrac K4(1-Z),\quad (1+P^2)^2-4r^2y=-\tfrac K4(1-r^2Z).
+\]
+Hence $F=\frac{K^4}{16}\,Z(1-Z)(1-r^2Z)$. Put $\rho=rZ$ and $v=\frac{K^2}4(1-Z)W$. Then $v^2=F$ becomes $(1-Z)W^2=Z-\rho^2$, which is linear in $Z$ and gives the formula for $Z$. Conversely $W$ and $\rho$ are rational functions of $P$, $y$ and $v$.
+
+The integral is Theorem~\ref{thm:residue}, with the coefficient of $y^n$ written as an integral. For small $\varepsilon$ and $\delta$ the two sides of the change of coordinates are regular on the three tori, since there $K$, $Z$, $1-Z$ and $1+W^2=(1-\rho^2)/(1-Z)$ are not zero.
+\end{proof}
+
 \subsection{What remains open}
 
-Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? Theorem~\ref{thm:nopullback} excludes the most familiar ways of obtaining one, but we know of no general obstruction: no known invariant of a sequence detects how many summations it needs, and generating functions of single binomial sums can be periods of families of varieties of any dimension.
+Can the triple sum in Theorem~\ref{thm:sum} be reduced to a single or double sum? Theorem~\ref{thm:nopullback} excludes the most familiar ways of obtaining one, but we know of no general obstruction: the obstruction that applies to the octahedron is absent by Proposition~\ref{prop:rational}, no known invariant of a sequence detects how many summations it needs, and generating functions of single binomial sums can be periods of families of varieties of any dimension.
 
 \section{Reproducibility}
 
@@ -889,6 +918,7 @@ Claude, an AI system developed by Anthropic, was used extensively in this work. 
 
 \bibitem{moorepach} K.~Moore and J.~Pach, On traces of randomly rolling polytopes, arXiv:2608.05721, 2026.
 \bibitem{mse} Mathematics Stack Exchange, \emph{Rolling a unit cube on a chessboard}, question 5126147 by coffeemath, February 24, 2026, with answers by Matt, mathmandan, user1728960 and others, \url{https://math.stackexchange.com/questions/5126147/rolling-a-unit-cube-on-a-chessboard}.
+\bibitem{octahedron} E.~Bryant, Closed walks of a rolling octahedron need a curve of genus 2, preprint, 2026, \url{https://github.com/erikbryant/oeis-octahedron}.
 \bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A403386, \url{https://oeis.org/A403386}.
 \bibitem{a094061} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A094061, \url{https://oeis.org/A094061}.
 \bibitem{pansun} H.~Pan and Z.-W.~Sun, Supercongruences for central trinomial coefficients, \emph{Frontiers in Combinatorics and Number Theory} \textbf{2} (2026), 55--62; arXiv:2012.05121.
